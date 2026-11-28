@@ -63,33 +63,204 @@ const products=[
 {id:'coffee',name:'Filter Coffee',brand:'Cothas',unit:'200 g',price:115,emoji:'☕',keywords:['coffee','filter coffee']},
 {id:'bread',name:'White Bread',brand:'Modern',unit:'400 g',price:38,emoji:'🍞',keywords:['bread']}
 ];
-const cart={}; let recognition=null; let listening=false;
-const $=id=>document.getElementById(id); const rupees=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-function renderCatalog(){ $('catalog').innerHTML=products.slice(0,8).map(p=>`<article class="product"><div class="product-visual">${p.emoji}</div><h4>${p.name}</h4><div class="meta">${p.brand} · ${p.unit}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="addProduct('${p.id}',1,true)">+</button></div></article>`).join(''); }
-function renderCart(){const items=Object.values(cart);$('cartCount').textContent=items.reduce((s,x)=>s+x.qty,0);$('cartSubtitle').textContent=items.length?`· ${items.length} ${items.length===1?'item':'items'}`:'· Nothing added yet';$('cartList').innerHTML=items.length?items.map(x=>`<div class="cart-item"><div class="cart-emoji">${x.product.emoji}</div><div class="cart-info"><strong>${x.product.name}</strong><small>${rupees(x.product.price)} · ${x.product.unit}</small></div><div class="qty"><button onclick="changeQty('${x.product.id}',-1)" aria-label="Decrease">−</button><span>${x.qty}</span><button onclick="changeQty('${x.product.id}',1)" aria-label="Increase">+</button></div></div>`).join(''):'<div class="empty">Your cart is waiting for its first item.</div>';const total=items.reduce((s,x)=>s+x.product.price*x.qty,0);$('cartTotal').textContent=rupees(total);$('checkoutBtn').disabled=!items.length;$('orderSuccess').style.display='none';}
-function addProduct(id,qty=1,notify=false){const p=products.find(x=>x.id===id);if(!p)return;if(cart[id])cart[id].qty+=qty;else cart[id]={product:p,qty};renderCart();if(notify) {addBubble(`${p.name} added to your cart.`,'bot');showToast(`${p.name} added`);speak(`${p.name} added to your cart`);}}
-function changeQty(id,d){if(!cart[id])return;cart[id].qty+=d;if(cart[id].qty<=0)delete cart[id];renderCart();}
-function addBubble(text,who='bot'){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;$('chatLog').appendChild(b);$('chatLog').scrollTop=$('chatLog').scrollHeight;}
-function showToast(text){const t=$('toast');t.textContent=text;t.style.display='block';clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.style.display='none',2400);}
-function speak(text){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=1;speechSynthesis.speak(u);}catch(e){}}
-function normalize(s){return s.toLowerCase().replace(/[₹,]/g,' ').replace(/\b(please|kindly|can you|could you|add|buy|get|need|want|put|some|for me|to my cart|in my cart|my cart|cart|under|within|budget|rupees|rs)\b/g,' ').replace(/\s+/g,' ').trim();}
-function findProduct(text){const t=text.toLowerCase();return products.find(p=>p.keywords.some(k=>t.includes(k)))||null;}
-function parseQty(text,p){const t=text.toLowerCase();let m=t.match(/\b(\d+)\s*(?:x|pcs?|packets?|packs?|kg|kgs?|litres?|liters?|l|g|grams?|ml)\b/);if(m)return Math.max(1,Math.min(20,parseInt(m[1])));const words={'one':1,'a':1,'two':2,'three':3,'four':4,'five':5};for(const [w,n] of Object.entries(words)){if(new RegExp('\\b'+w+'\\b').test(t)&&p.id!=='dosa')return n;}return 1;}
-function processRequest(raw){const text=raw.trim();if(!text)return;addBubble(text,'user');$('requestInput').value='';const lower=text.toLowerCase();let added=[];
-// Recipe shorthand: choose useful ingredients for common requests.
-if(/dosa|dosai/.test(lower)&&/ingredient|make|prepare|for|batter/.test(lower)){const ids=['dosa','onion','tomato','salt'];ids.forEach(id=>{addProduct(id,id==='dosa'?1:1);added.push(products.find(p=>p.id===id).name)});}
-else if(/sambar/.test(lower)){['toor','onion','tomato','salt'].forEach(id=>{addProduct(id,1);added.push(products.find(p=>p.id===id).name)});}
-else if(/daily essentials|essentials/.test(lower)){['rice','toor','oil','salt'].forEach(id=>{addProduct(id,1);added.push(products.find(p=>p.id===id).name)});}
-else {const matched=products.filter(p=>p.keywords.some(k=>lower.includes(k)));if(matched.length){matched.forEach(p=>{const q=parseQty(text,p);addProduct(p.id,q);added.push(`${p.name}${q>1?' × '+q:''}`)});}else if(/under|budget/.test(lower)){['rice','toor','oil'].forEach(id=>{addProduct(id,1);added.push(products.find(p=>p.id===id).name)});} }
-let response;if(added.length){response='Added '+added.join(', ')+'. You can adjust quantities in your cart.';const budget=text.match(/(?:under|below|within|budget(?: of)?)\s*(?:₹|rs\.?\s*)?(\d{2,5})/i);if(budget){const cap=Number(budget[1]);let total=Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);if(total>cap){response+=` Your current cart is ${rupees(total)}, above your ${rupees(cap)} budget. Try removing or reducing items.`;}else response+=` Your cart is within the ${rupees(cap)} budget.`;}}
-else response='I couldn’t match that request to the demo catalogue. Try milk, rice, dal, dosa ingredients, or bananas.';
-addBubble(response,'bot');speak(response);$('cartPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+const cart={}; 
+let recognition=null; 
+let listening=false;
+
+const $=id=>document.getElementById(id); 
+const rupees=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+function renderCatalog(){ 
+    $('catalog').innerHTML=products.slice(0,8).map(p=>`<article class="product"><div class="product-visual">${p.emoji}</div><h4>${p.name}</h4><div class="meta">${p.brand} · ${p.unit}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="addProduct('${p.id}',1,true)">+</button></div></article>`).join(''); 
+}
+
+function renderCart(){
+    const items=Object.values(cart);
+    $('cartCount').textContent=items.reduce((s,x)=>s+x.qty,0);
+    $('cartSubtitle').textContent=items.length?`· ${items.length} ${items.length===1?'item':'items'}`:'· Nothing added yet';
+    $('cartList').innerHTML=items.length?items.map(x=>`<div class="cart-item"><div class="cart-emoji">${x.product.emoji}</div><div class="cart-info"><strong>${x.product.name}</strong><small>${rupees(x.product.price)} · ${x.product.unit}</small></div><div class="qty"><button onclick="changeQty('${x.product.id}',-1)" aria-label="Decrease">−</button><span>${x.qty}</span><button onclick="changeQty('${x.product.id}',1)" aria-label="Increase">+</button></div></div>`).join(''):'<div class="empty">Your cart is waiting for its first item.</div>';
+    const total=items.reduce((s,x)=>s+x.product.price*x.qty,0);
+    $('cartTotal').textContent=rupees(total);
+    $('checkoutBtn').disabled=!items.length;
+    $('orderSuccess').style.display='none';
+}
+
+function addProduct(id,qty=1,notify=false){
+    const p=products.find(x=>x.id===id);
+    if(!p)return;
+    if(cart[id])cart[id].qty+=qty;
+    else cart[id]={product:p,qty};
+    renderCart();
+    if(notify) {
+        addBubble(`${p.name} added to your cart.`,'bot');
+        showToast(`${p.name} added`);
+        speak(`${p.name} added to your cart`);
+    }
+}
+
+function changeQty(id,d){
+    if(!cart[id])return;
+    cart[id].qty+=d;
+    if(cart[id].qty<=0)delete cart[id];
+    renderCart();
+}
+
+function addBubble(text,who='bot'){
+    const b=document.createElement('div');
+    b.className='bubble '+who;
+    b.textContent=text;
+    $('chatLog').appendChild(b);
+    $('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+
+function showToast(text){
+    const t=$('toast');
+    t.textContent=text;
+    t.style.display='block';
+    clearTimeout(showToast.timer);
+    showToast.timer=setTimeout(()=>t.style.display='none',2400);
+}
+
+function speak(text){
+    if(!('speechSynthesis'in window))return;
+    try{
+        speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='en-IN';
+        u.rate=1;
+        speechSynthesis.speak(u);
+    }catch(e){}
+}
+
+function normalize(s){
+    return s.toLowerCase().replace(/[₹,]/g,' ').replace(/\b(please|kindly|can you|could you|add|buy|get|need|want|put|some|for me|to my cart|in my cart|my cart|cart|under|within|budget|rupees|rs)\b/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function findProduct(text){
+    const t=text.toLowerCase();
+    return products.find(p=>p.keywords.some(k=>t.includes(k)))||null;
+}
+
+function parseQty(text){
+    const t=text.toLowerCase();
+    const m=t.match(/\b(\d+)\s*(?:x|pcs?|packets?|packs?|kg|kgs?|litres?|liters?|l|g|grams?|ml)?\b/);
+    if(m) return Math.max(1, Math.min(20, parseInt(m[1])));
+    if(/\btwo|2\b/.test(t)) return 2;
+    if(/\bthree|3\b/.test(t)) return 3;
+    if(/\bfour|4\b/.test(t)) return 4;
+    if(/\bfive|5\b/.test(t)) return 5;
+    return 1;
+}
+
+function processRequest(raw){
+    const text=raw.trim();
+    if(!text)return;
+    addBubble(text,'user');
+    $('requestInput').value='';
+    const lower=text.toLowerCase();
+    let added=[];
+    let qty=parseQty(text);
+
+    const budgetMatch = lower.match(/(?:under|below|within|budget(?: of)?)\s*(?:₹|rs\.?\s*)?(\d{2,5})/i);
+    const budgetLimit = budgetMatch ? parseInt(budgetMatch[1]) : null;
+
+    if(/dosa|dosai/.test(lower)){
+        ['dosa','onion','tomato','salt'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
+    } else if(/sambar/.test(lower)){
+        ['toor','onion','tomato','salt'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
+    } else if(/daily essentials|essentials|grocery/.test(lower)){
+        ['rice','toor','oil','salt','atta'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
+    } else {
+        const matched = products.filter(p => p.keywords.some(k => lower.includes(k)));
+        if(matched.length){
+            matched.forEach(p => {
+                addProduct(p.id, qty);
+                added.push(`${p.name} (${qty})`);
+            });
+        }
+    }
+
+    let response;
+    if(added.length){
+        response = `Added ${added.join(', ')}.`;
+        if(budgetLimit){
+            let total = Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);
+            if(total > budgetLimit){
+                response += ` Note: Your cart total (${rupees(total)}) is over your ${rupees(budgetLimit)} budget!`;
+            } else {
+                response += ` Total is ${rupees(total)}, safely under your ${rupees(budgetLimit)} budget.`;
+            }
+        }
+    } else {
+        response = 'I didn\'t catch that item. Try saying "Add milk", "Dosa ingredients", or "Daily essentials".';
+    }
+
+    addBubble(response,'bot');
+    speak(response);
+    $('cartPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 $('requestForm').addEventListener('submit',e=>{e.preventDefault();processRequest($('requestInput').value)});
 document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>processRequest(b.dataset.request)));
-$('checkoutBtn').addEventListener('click',()=>{const total=Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);$('orderSuccess').style.display='block';$('orderSuccess').querySelector('p').textContent=`Demo order confirmed for ${rupees(total)}. No payment or delivery was made. Thanks for trying Grocery Voice Assistant!`;addBubble('Your demo order is placed. No payment was taken.','bot');speak('Your demo order is placed. No payment was taken.');$('orderSuccess').scrollIntoView({behavior:'smooth',block:'nearest'});});
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showToast('Voice input is not supported in this browser. Please type your request.');$('voiceHint').textContent='Voice input unavailable here — use the text box below.';return;}if(listening){recognition&&recognition.stop();return;}recognition=new SR();recognition.lang='en-IN';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;$('micBtn').classList.add('listening');$('voiceStatus').textContent='● Listening';$('voiceTitle').textContent='Listening…';$('voiceHint').textContent='Speak your grocery request clearly';};recognition.onresult=e=>{const transcript=e.results[0][0].transcript;$('requestInput').value=transcript;processRequest(transcript);};recognition.onerror=e=>{showToast(e.error==='not-allowed'?'Please allow microphone access.':'Could not hear that. Try again or type.');};recognition.onend=()=>{listening=false;$('micBtn').classList.remove('listening');$('voiceStatus').textContent='● Ready';$('voiceTitle').textContent='Tap to speak';$('voiceHint').textContent='Try “Add milk and dosa ingredients for four”';};try{recognition.start();}catch(e){showToast('Voice is busy. Try again in a moment.');}}
+
+$('checkoutBtn').addEventListener('click',()=>{
+    const total=Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);
+    $('orderSuccess').style.display='block';
+    $('orderSuccess').querySelector('p').textContent=`Demo order confirmed for ${rupees(total)}. No payment or delivery was made. Thanks for trying Grocery Voice Assistant!`;
+    addBubble('Your demo order is placed. No payment was taken.','bot');
+    speak('Your demo order is placed. No payment was taken.');
+    $('orderSuccess').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+function startVoice(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+        showToast('Voice input is not supported in this browser. Please type your request.');
+        $('voiceHint').textContent='Voice input unavailable here — use the text box below.';
+        return;
+    }
+    if(listening){
+        recognition&&recognition.stop();
+        return;
+    }
+    recognition=new SR();
+    recognition.lang='en-IN';
+    recognition.interimResults=false;
+    recognition.maxAlternatives=1;
+    recognition.onstart=()=>{
+        listening=true;
+        $('micBtn').classList.add('listening');
+        $('voiceStatus').textContent='● Listening';
+        $('voiceTitle').textContent='Listening…';
+        $('voiceHint').textContent='Speak your grocery request clearly';
+    };
+    recognition.onresult=e=>{
+        const transcript=e.results[0][0].transcript;
+        $('requestInput').value=transcript;
+        processRequest(transcript);
+    };
+    recognition.onerror=e=>{
+        showToast(e.error==='not-allowed'?'Please allow microphone access.':'Could not hear that. Try again or type.');
+    };
+    recognition.onend=()=>{
+        listening=false;
+        $('micBtn').classList.remove('listening');
+        $('voiceStatus').textContent='● Ready';
+        $('voiceTitle').textContent='Tap to speak';
+        $('voiceHint').textContent='Try “Add milk and dosa ingredients for four”';
+    };
+    try{
+        recognition.start();
+    }catch(e){
+        showToast('Voice is busy. Try again in a moment.');
+    }
+}
+
 $('micBtn').addEventListener('click',startVoice);
-renderCatalog();renderCart();
+renderCatalog();
+renderCart();
+
 </script>
 </body>
 </html>
