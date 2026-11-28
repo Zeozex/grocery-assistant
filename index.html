@@ -6,41 +6,200 @@
 <meta name="theme-color" content="#f7f5ef" />
 <title>Grocery Voice Assistant</title>
 <style>
-:root{--bg:#f7f5ef;--card:#fff;--ink:#1e2a22;--muted:#788078;--green:#245b3d;--green2:#dcecdf;--lime:#d5ef8b;--line:#e8e9e1;--orange:#f4a45e;--shadow:0 14px 40px rgba(30,42,34,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0} .app{max-width:1160px;margin:auto;padding:24px 22px 44px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:23px}.brand h1{font-size:18px;margin:0;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.header-right{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-size:12px;color:var(--muted)}.cart-pill{background:var(--green);color:#fff;border-radius:999px;padding:11px 16px;font-weight:700;display:flex;gap:8px;align-items:center}.cart-pill span{background:#fff;color:var(--green);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-bottom:22px}.hero-main{background:var(--green);border-radius:28px;padding:34px;color:#fff;position:relative;overflow:hidden;min-height:300px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:#c9e6c9;font-weight:800}.hero h2{font-size:clamp(30px,4vw,48px);line-height:1.04;letter-spacing:-1.8px;margin:15px 0 14px;max-width:520px}.hero p{color:#dce9dc;max-width:430px;line-height:1.6;margin:0}.hero-art{position:absolute;right:28px;bottom:20px;font-size:92px;opacity:.95;transform:rotate(-8deg);filter:drop-shadow(0 12px 10px rgba(0,0,0,.13))}.hero-tag{display:inline-flex;gap:7px;align-items:center;margin-top:22px;background:rgba(255,255,255,.13);padding:9px 12px;border-radius:999px;font-size:12px}
-.assistant-card{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:300px}.assistant-top{display:flex;align-items:center;justify-content:space-between}.assistant-top h3{margin:0;font-size:17px}.status{font-size:11px;color:var(--green);background:var(--green2);border-radius:99px;padding:7px 10px;font-weight:700}.voice-center{text-align:center;padding:18px 0}.mic{width:78px;height:78px;border-radius:25px;background:var(--lime);color:var(--green);font-size:31px;box-shadow:0 9px 0 #b9d66b;transition:.15s}.mic:active{transform:translateY(4px);box-shadow:0 5px 0 #b9d66b}.mic.listening{background:#ffd9c7;box-shadow:0 9px 0 #edb39a;animation:pulse 1.2s infinite}.voice-center strong{display:block;margin-top:14px;font-size:14px}.voice-center small{display:block;color:var(--muted);margin-top:6px;font-size:12px}.input-row{display:flex;gap:8px;background:#f5f6f1;border:1px solid var(--line);padding:7px;border-radius:15px}.input-row input{border:0;background:transparent;outline:0;min-width:0;flex:1;padding:8px 9px;font-size:13px}.send{background:var(--green);color:#fff;border-radius:11px;padding:10px 15px;font-weight:700;font-size:13px}
-.quick{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 30px}.quick button{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:999px;color:#4f5a50;font-size:12px}.quick button:hover{border-color:#9bbda0;background:#f2f8f0}.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 14px;gap:12px}.section-head h3{font-size:21px;letter-spacing:-.5px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-head .text-btn{background:transparent;color:var(--green);font-weight:800;font-size:13px}
-.catalog{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;min-width:0;transition:.2s}.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.product-visual{height:100px;border-radius:15px;display:grid;place-items:center;font-size:52px;margin-bottom:12px;background:#f5f3e9}.product:nth-child(4n+2) .product-visual{background:#eaf3e7}.product:nth-child(4n+3) .product-visual{background:#f9e9d8}.product:nth-child(4n+4) .product-visual{background:#eee8f4}.product h4{margin:0;font-size:14px}.product .meta{color:var(--muted);font-size:11px;margin-top:5px}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}.price{font-weight:800;font-size:14px}.add{width:32px;height:32px;border-radius:11px;background:var(--green2);color:var(--green);font-size:20px;font-weight:700}.add:hover{background:var(--green);color:#fff}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:22px}.panel h3{margin:0 0 15px;font-size:17px}.chat-log{display:flex;flex-direction:column;gap:10px;max-height:220px;overflow:auto}.bubble{max-width:90%;padding:12px 14px;border-radius:15px;font-size:13px;line-height:1.5}.bubble.bot{background:#f1f5ed;align-self:flex-start}.bubble.user{background:var(--green);color:#fff;align-self:flex-end}.cart-list{display:flex;flex-direction:column;gap:12px}.cart-item{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.cart-emoji{width:42px;height:42px;border-radius:13px;background:#f5f3e9;display:grid;place-items:center;font-size:23px;flex-shrink:0}.cart-info{flex:1;min-width:0}.cart-info strong{display:block;font-size:13px}.cart-info small{color:var(--muted);font-size:11px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:25px;height:25px;border-radius:8px;background:#f1f4ed;color:var(--green);font-weight:800}.qty span{font-size:12px;min-width:12px;text-align:center}.cart-total{display:flex;justify-content:space-between;margin:16px 0;font-size:15px;font-weight:800}.checkout{width:100%;background:var(--green);color:#fff;border-radius:14px;padding:14px;font-weight:800}.checkout:disabled{opacity:.4;cursor:not-allowed}.empty{font-size:13px;color:var(--muted);padding:12px 0}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#203c2a;color:white;padding:13px 18px;border-radius:14px;box-shadow:var(--shadow);font-size:13px;z-index:10;display:none;max-width:90vw;text-align:center}.order-success{display:none;background:#e9f5e7;border:1px solid #cde5c8;padding:18px;border-radius:18px;margin-top:12px}.order-success strong{display:block;color:var(--green);margin-bottom:5px}.order-success p{font-size:13px;color:#526954;margin:0;line-height:1.5}footer{margin-top:30px;text-align:center;color:#90988f;font-size:11px}.note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1e2a22;--muted:#6f786f;--green:#245b3d;--green2:#dcecdf;--lime:#d5ef8b;--line:#e8e9e1;--orange:#f4a45e;--shadow:0 14px 40px rgba(30,42,34,.07)}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{max-width:1200px;margin:auto;padding:18px 22px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px;flex-shrink:0}
+.brand h1{font-size:18px;margin:0;letter-spacing:-.4px;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.header-right{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:12px;color:var(--muted);white-space:nowrap}
+.cart-pill{background:var(--green);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.cart-pill.updated{transform:scale(1.06)}
+.cart-pill span{background:#fff;color:var(--green);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+
+.hero-banner{background:var(--green);border-radius:24px;padding:20px 28px;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
+.hero-copy{min-width:0;position:relative;z-index:1}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#c9e6c9;font-weight:800}
+.hero-banner h2{font-size:clamp(22px,2.8vw,32px);line-height:1.12;letter-spacing:-1px;margin:6px 0}
+.hero-banner p{color:#dce9dc;max-width:560px;line-height:1.5;margin:0;font-size:14px}
+.hero-meta{display:flex;align-items:center;gap:14px;flex-shrink:0;position:relative;z-index:1}
+.hero-tag{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.13);padding:8px 13px;border-radius:999px;font-size:12px;white-space:nowrap}
+.hero-art{font-size:56px;line-height:1;opacity:.95;transform:rotate(-8deg);filter:drop-shadow(0 10px 8px rgba(0,0,0,.14))}
+
+.assistant-workspace{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin-bottom:26px;align-items:stretch}
+.chat-panel,.assistant-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;height:445px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.panel-head h3{margin:0;font-size:16px;letter-spacing:-.2px}
+.panel-sub{font-size:12px;color:var(--muted)}
+.chat-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px 4px 8px 0;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#cfd7cc transparent}
+.chat-log::-webkit-scrollbar{width:6px}
+.chat-log::-webkit-scrollbar-thumb{background:#cfd7cc;border-radius:999px}
+.bubble{max-width:86%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
+.bubble.bot{background:#f1f5ed;color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+.bubble.user{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bubble-text{display:block}
+.bubble-time{display:block;font-size:10.5px;margin-top:4px;opacity:.68;font-variant-numeric:tabular-nums}
+.bubble.user .bubble-time{text-align:right}
+.bubble.thinking{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.45;animation:bounce 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.18s}
+.dots i:nth-child(3){animation-delay:.36s}
+.chat-panel .note{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);flex-shrink:0}
+
+.assistant-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.assistant-top h3{margin:0;font-size:16px;letter-spacing:-.2px}
+.status{font-size:11px;color:var(--green);background:var(--green2);border-radius:99px;padding:6px 11px;font-weight:700;white-space:nowrap}
+.voice-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 0;min-height:0}
+.mic{width:72px;height:72px;border-radius:22px;background:var(--lime);color:var(--green);font-size:29px;box-shadow:0 8px 0 #b9d66b;transition:transform .15s,box-shadow .15s;flex-shrink:0}
+.mic:active{transform:translateY(4px);box-shadow:0 4px 0 #b9d66b}
+.mic.listening{background:#ffd9c7;box-shadow:0 8px 0 #edb39a;animation:pulse 1.2s infinite}
+.voice-copy strong{display:block;margin-top:12px;font-size:14px}
+.voice-copy small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;flex-shrink:0}
+.quick button{background:#f8f9f5;border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:#465247;font-size:12px;transition:background .15s,border-color .15s}
+.quick button:hover{border-color:#9bbda0;background:#eef6eb}
+.input-row{display:flex;gap:8px;background:#f5f6f1;border:1px solid var(--line);padding:6px;border-radius:15px;flex-shrink:0}
+.input-row:focus-within{border-color:var(--green);background:#fff}
+.input-row input{border:0;background:transparent;outline:0;min-width:0;flex:1;padding:8px 10px;font-size:13.5px;color:var(--ink)}
+.send{background:var(--green);color:#fff;border-radius:11px;padding:10px 16px;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+.send:disabled{opacity:.55;cursor:wait}
+
+.storefront{display:grid;grid-template-columns:1.48fr .92fr;gap:20px;align-items:start}
+.catalog-section,.panel{min-width:0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 14px;gap:12px}
+.section-head h3{font-size:20px;letter-spacing:-.4px;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.section-head .text-btn{background:transparent;color:var(--green);font-weight:800;font-size:13px;padding:6px 4px;white-space:nowrap}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;min-width:0;transition:transform .2s,box-shadow .2s}
+.product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.product-visual{height:92px;border-radius:14px;display:grid;place-items:center;font-size:48px;margin-bottom:10px;background:#f5f3e9}
+.product:nth-child(4n+2) .product-visual{background:#eaf3e7}
+.product:nth-child(4n+3) .product-visual{background:#f9e9d8}
+.product:nth-child(4n+4) .product-visual{background:#eee8f4}
+.product h4{margin:0;font-size:14px;line-height:1.3}
+.product .meta{color:var(--muted);font-size:11.5px;margin-top:4px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.price{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.add{width:34px;height:34px;border-radius:11px;background:var(--green2);color:var(--green);font-size:20px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.add:hover{background:var(--green);color:#fff}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:20px 22px;position:sticky;top:18px}
+.panel h3{margin:0 0 14px;font-size:17px}
+.cart-list{display:flex;flex-direction:column;gap:12px;max-height:360px;overflow-y:auto}
+.cart-item{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cart-emoji{width:42px;height:42px;border-radius:13px;background:#f5f3e9;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.cart-info{flex:1;min-width:0}
+.cart-info strong{display:block;font-size:13px}
+.cart-info small{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.qty button{width:28px;height:28px;border-radius:8px;background:#f1f4ed;color:var(--green);font-weight:800}
+.qty span{font-size:12.5px;min-width:14px;text-align:center;font-variant-numeric:tabular-nums}
+.cart-total{display:flex;justify-content:space-between;margin:16px 0;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.checkout{width:100%;background:var(--green);color:#fff;border-radius:14px;padding:13px;font-weight:800}
+.checkout:disabled{opacity:.4;cursor:not-allowed}
+.empty{font-size:13px;color:var(--muted);padding:12px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#203c2a;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);font-size:13px;z-index:20;display:none;max-width:90vw;text-align:center}
+.order-success{display:none;background:#e9f5e7;border:1px solid #cde5c8;padding:16px;border-radius:16px;margin-top:12px}
+.order-success strong{display:block;color:var(--green);margin-bottom:4px}
+.order-success p{font-size:13px;color:#526954;margin:0;line-height:1.5}
+footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+
 @keyframes pulse{50%{transform:scale(1.04)}}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-main{min-height:260px}.assistant-card{min-height:275px}.catalog{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero-art{font-size:75px;right:18px}.app{padding:17px 14px 32px}.pill{display:none}}
-@media(max-width:420px){.hero-main{padding:25px}.hero-art{font-size:58px;right:12px;bottom:15px}.brand h1{font-size:16px}.catalog{gap:10px}.product{padding:11px}.product-visual{height:85px}.product h4{font-size:13px}}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mic.listening,.dots i{animation:none}.chat-log{scroll-behavior:auto}}
+
+@media(max-width:920px){
+  .assistant-workspace,.storefront{grid-template-columns:1fr}
+  .chat-panel{height:300px}
+  .assistant-card{height:auto;gap:12px}
+  .assistant-top{order:1}
+  .input-row{order:2}
+  .voice-center{order:3;flex-direction:row;text-align:left;justify-content:flex-start;gap:14px;padding:4px 0}
+  .mic{width:54px;height:54px;border-radius:16px;font-size:22px;box-shadow:0 5px 0 #b9d66b}
+  .mic:active{transform:translateY(2px);box-shadow:0 3px 0 #b9d66b}
+  .voice-copy strong{margin-top:0}
+  .quick{order:4;margin:0}
+  .panel{position:static}
+  .catalog{grid-template-columns:repeat(2,1fr)}
+  .hero-banner{flex-direction:column;align-items:flex-start;padding:18px 20px}
+  .hero-meta{width:100%;justify-content:space-between}
+  .pill{display:none}
+}
+@media(max-width:480px){
+  .app{padding:14px 12px 28px}
+  header{margin-bottom:12px}
+  .brand h1{font-size:16px}
+  .logo{width:38px;height:38px;font-size:19px}
+  .hero-banner{padding:16px;border-radius:20px;margin-bottom:14px}
+  .hero-banner h2{font-size:21px}
+  .hero-art{font-size:42px}
+  .chat-panel,.assistant-card,.panel{padding:16px;border-radius:20px}
+  .chat-panel{height:270px}
+  .bubble{max-width:92%;font-size:13px}
+  .input-row input{min-height:40px;font-size:14px}
+  .send{min-height:40px;padding:10px 14px}
+  .quick button{min-height:36px;padding:7px 11px}
+  .catalog{gap:10px}
+  .product{padding:11px;border-radius:16px}
+  .product-visual{height:78px;font-size:40px}
+  .product h4{font-size:13px}
+  .qty button{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="brand"><div class="logo">🛒</div><div><h1>Grocery Voice Assistant</h1><small>Your kitchen, sorted by voice</small></div></div>
-  <div class="header-right"><div class="pill">🇮🇳 Made for Indian grocery shopping</div><button class="cart-pill" onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})">Cart <span id="cartCount">0</span></button></div>
+  <div class="header-right"><div class="pill">🇮🇳 Made for Indian grocery shopping</div><button class="cart-pill" id="cartPill" type="button" onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})">Cart <span id="cartCount">0</span></button></div>
 </header>
-<section class="hero">
-  <div class="hero-main"><div class="eyebrow">Your everyday grocery companion</div><h2>Say it.<br>We’ll sort your cart.</h2><p>From tonight’s dosa to your weekly essentials, shop naturally in your own words.</p><div class="hero-tag">✦ Voice-first · Simple · Indian essentials</div><div class="hero-art" aria-hidden="true">🥬</div></div>
-  <div class="assistant-card">
-    <div class="assistant-top"><h3>Talk to your assistant</h3><span class="status" id="voiceStatus">● Ready</span></div>
-    <div class="voice-center"><button class="mic" id="micBtn" aria-label="Start voice input">🎙</button><strong id="voiceTitle">Tap to speak</strong><small id="voiceHint">Try “Add milk and dosa ingredients for four”</small></div>
-    <form class="input-row" id="requestForm"><input id="requestInput" autocomplete="off" placeholder="Or type your grocery request…" aria-label="Grocery request"><button class="send" type="submit">Add ↗</button></form>
+<section class="hero-banner">
+  <div class="hero-copy">
+    <div class="eyebrow">Your everyday grocery companion</div>
+    <h2>Say it. We’ll sort your cart.</h2>
+    <p>From tonight’s dosa to your weekly essentials, shop naturally in your own words.</p>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-tag">✦ Voice-first · Indian essentials</div>
+    <div class="hero-art" aria-hidden="true">🥬</div>
   </div>
 </section>
-<div class="quick" aria-label="Example requests"><button data-request="Buy milk and bananas">🥛 Milk & bananas</button><button data-request="Add dosa ingredients for four people">🥞 Dosa for four</button><button data-request="Make a grocery cart under 500 rupees">₹ Under ₹500</button><button data-request="Add rice, dal and cooking oil">🍚 Daily essentials</button></div>
-<section>
- <div class="section-head"><div><h3>Popular in your kitchen</h3><p>Everyday picks from familiar Indian brands</p></div><button class="text-btn" onclick="showToast('Showing the demo catalogue')">View all ↗</button></div>
- <div class="catalog" id="catalog"></div>
+<section class="assistant-workspace" aria-label="AI Grocery Assistant">
+  <div class="chat-panel">
+    <div class="panel-head"><h3>Assistant conversation</h3><span class="panel-sub">Gemini AI · Live cart</span></div>
+    <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble bot"><span class="bubble-text">Hi! Tell me what you need for your kitchen. I can help build your grocery cart. 🥕</span></div></div>
+    <div class="note">Demo assistant uses a built-in 16-item Indian grocery catalogue powered by Gemini AI.</div>
+  </div>
+  <div class="assistant-card">
+    <div class="assistant-top"><h3>Talk to your assistant</h3><span class="status" id="voiceStatus">● Ready</span></div>
+    <div class="voice-center">
+      <button class="mic" id="micBtn" type="button" aria-label="Start voice input">🎙</button>
+      <div class="voice-copy">
+        <strong id="voiceTitle">Tap to speak</strong>
+        <small id="voiceHint">Try “Add milk and dosa ingredients for four”</small>
+      </div>
+    </div>
+    <div class="quick" aria-label="Example requests"><button type="button" data-request="Buy milk and bananas">🥛 Milk & bananas</button><button type="button" data-request="Add dosa ingredients for four people">🥞 Dosa for four</button><button type="button" data-request="Make a grocery cart under 500 rupees">₹ Under ₹500</button><button type="button" data-request="Add rice, dal and cooking oil">🍚 Daily essentials</button></div>
+    <form class="input-row" id="requestForm"><input id="requestInput" autocomplete="off" placeholder="Type your grocery request…" aria-label="Grocery request"><button class="send" type="submit">Add ↗</button></form>
+  </div>
 </section>
-<section class="lower">
- <div class="panel"><h3>Assistant conversation</h3><div class="chat-log" id="chatLog"><div class="bubble bot">Hi! Tell me what you need for your kitchen. I can help build your grocery cart. 🥕</div></div><div class="note">Demo assistant uses a built-in sample catalogue and simple request understanding. No paid API needed.</div></div>
- <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><button class="checkout" id="checkoutBtn" disabled>Place demo order →</button><div class="order-success" id="orderSuccess"><strong>Order placed! 🎉</strong><p>Your demo order is confirmed. This is a simulated checkout—no payment or delivery was made.</p></div></div>
+<section class="storefront">
+ <div class="catalog-section">
+  <div class="section-head"><div><h3>Popular in your kitchen</h3><p>Everyday picks from familiar Indian brands</p></div><button class="text-btn" id="viewAllBtn" type="button" onclick="toggleCatalogView()">View all ↗</button></div>
+  <div class="catalog" id="catalog"></div>
+ </div>
+ <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><button class="checkout" id="checkoutBtn" type="button" disabled>Place demo order →</button><div class="order-success" id="orderSuccess"><strong>Order placed! 🎉</strong><p>Your demo order is confirmed. This is a simulated checkout—no payment or delivery was made.</p></div></div>
 </section>
 <footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
 </div><div class="toast" id="toast"></div>
@@ -64,15 +223,29 @@ const products=[
 {id:'bread',name:'White Bread',brand:'Modern',unit:'400 g',price:38,emoji:'🍞',keywords:['bread']}
 ];
 
-const cart={}; 
-let recognition=null; 
+const cart={};
+const conversationHistory=[];
+let showAllCatalog=false;
+let recognition=null;
 let listening=false;
+let isProcessing=false;
 
-const $=id=>document.getElementById(id); 
+const $=id=>document.getElementById(id);
 const rupees=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
-function renderCatalog(){ 
-    $('catalog').innerHTML=products.slice(0,8).map(p=>`<article class="product"><div class="product-visual">${p.emoji}</div><h4>${p.name}</h4><div class="meta">${p.brand} · ${p.unit}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="addProduct('${p.id}',1,true)">+</button></div></article>`).join(''); 
+function renderCatalog(){
+    const visibleProducts=showAllCatalog?products:products.slice(0,8);
+    $('catalog').innerHTML=visibleProducts.map(p=>`<article class="product"><div class="product-visual">${p.emoji}</div><h4>${p.name}</h4><div class="meta">${p.brand} · ${p.unit}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="addProduct('${p.id}',1,true)">+</button></div></article>`).join('');
+    const btn=$('viewAllBtn');
+    if(btn){
+        btn.textContent=showAllCatalog?'Show less ↑':'View all ↗';
+    }
+}
+
+function toggleCatalogView(){
+    showAllCatalog=!showAllCatalog;
+    renderCatalog();
+    showToast(showAllCatalog?`Showing all ${products.length} products`:'Showing top 8 products');
 }
 
 function renderCart(){
@@ -86,11 +259,18 @@ function renderCart(){
     $('orderSuccess').style.display='none';
 }
 
+function clampQty(qty){
+    const n=Math.round(Number(qty));
+    if(!Number.isFinite(n))return 1;
+    return Math.max(1,Math.min(20,n));
+}
+
 function addProduct(id,qty=1,notify=false){
     const p=products.find(x=>x.id===id);
     if(!p)return;
-    if(cart[id])cart[id].qty+=qty;
-    else cart[id]={product:p,qty};
+    const addAmt=clampQty(qty);
+    if(cart[id])cart[id].qty=Math.min(20,cart[id].qty+addAmt);
+    else cart[id]={product:p,qty:addAmt};
     renderCart();
     if(notify) {
         addBubble(`${p.name} added to your cart.`,'bot');
@@ -99,19 +279,118 @@ function addProduct(id,qty=1,notify=false){
     }
 }
 
+function setProductQty(id,qty){
+    const p=products.find(x=>x.id===id);
+    if(!p)return;
+    const n=Math.round(Number(qty));
+    if(!Number.isFinite(n))return;
+    if(n<=0){
+        delete cart[id];
+    }else{
+        cart[id]={product:p,qty:Math.min(20,n)};
+    }
+    renderCart();
+}
+
+function removeProduct(id){
+    if(!cart[id])return;
+    delete cart[id];
+    renderCart();
+}
+
+function clearCart(){
+    Object.keys(cart).forEach(k=>delete cart[k]);
+    renderCart();
+}
+
 function changeQty(id,d){
     if(!cart[id])return;
-    cart[id].qty+=d;
-    if(cart[id].qty<=0)delete cart[id];
+    const nextQty=cart[id].qty+d;
+    if(nextQty<=0)delete cart[id];
+    else cart[id].qty=Math.min(20,nextQty);
     renderCart();
+}
+
+function applyCartActions(actions){
+    if(!Array.isArray(actions)||!actions.length)return false;
+    let changed=false;
+    for(const action of actions){
+        if(!action||typeof action!=='object')continue;
+        if(action.type==='clear'){
+            clearCart();
+            changed=true;
+        }else if(action.type==='remove'&&action.productId){
+            if(cart[action.productId]){
+                removeProduct(action.productId);
+                changed=true;
+            }
+        }else if(action.type==='add'&&action.productId){
+            addProduct(action.productId,action.quantity||1,false);
+            changed=true;
+        }else if(action.type==='set_qty'&&action.productId){
+            setProductQty(action.productId,action.quantity);
+            changed=true;
+        }
+    }
+    return changed;
+}
+
+function formatTime(date=new Date()){
+    try{
+        return date.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    }catch(e){
+        return '';
+    }
+}
+
+function scrollChatToBottom(){
+    const log=$('chatLog');
+    if(!log)return;
+    const scroll=()=>{log.scrollTop=log.scrollHeight;};
+    scroll();
+    if(typeof requestAnimationFrame==='function')requestAnimationFrame(scroll);
 }
 
 function addBubble(text,who='bot'){
     const b=document.createElement('div');
     b.className='bubble '+who;
-    b.textContent=text;
+    const span=document.createElement('span');
+    span.className='bubble-text';
+    span.textContent=text;
+    b.appendChild(span);
+    const timeStr=formatTime();
+    if(timeStr){
+        const t=document.createElement('span');
+        t.className='bubble-time';
+        t.textContent=timeStr;
+        b.appendChild(t);
+    }
     $('chatLog').appendChild(b);
-    $('chatLog').scrollTop=$('chatLog').scrollHeight;
+    scrollChatToBottom();
+}
+
+function showThinking(){
+    hideThinking();
+    const b=document.createElement('div');
+    b.id='thinkingBubble';
+    b.className='bubble bot thinking';
+    b.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Checking catalogue…</span>';
+    $('chatLog').appendChild(b);
+    scrollChatToBottom();
+}
+
+function hideThinking(){
+    const el=$('thinkingBubble');
+    if(el&&el.parentNode)el.parentNode.removeChild(el);
+}
+
+function pulseCartPill(){
+    const pill=$('cartPill');
+    if(!pill)return;
+    pill.classList.remove('updated');
+    void pill.offsetWidth;
+    pill.classList.add('updated');
+    setTimeout(()=>pill.classList.remove('updated'),260);
 }
 
 function showToast(text){
@@ -133,72 +412,60 @@ function speak(text){
     }catch(e){}
 }
 
-function normalize(s){
-    return s.toLowerCase().replace(/[₹,]/g,' ').replace(/\b(please|kindly|can you|could you|add|buy|get|need|want|put|some|for me|to my cart|in my cart|my cart|cart|under|within|budget|rupees|rs)\b/g,' ').replace(/\s+/g,' ').trim();
-}
-
-function findProduct(text){
-    const t=text.toLowerCase();
-    return products.find(p=>p.keywords.some(k=>t.includes(k)))||null;
-}
-
-function parseQty(text){
-    const t=text.toLowerCase();
-    const m=t.match(/\b(\d+)\s*(?:x|pcs?|packets?|packs?|kg|kgs?|litres?|liters?|l|g|grams?|ml)?\b/);
-    if(m) return Math.max(1, Math.min(20, parseInt(m[1])));
-    if(/\btwo|2\b/.test(t)) return 2;
-    if(/\bthree|3\b/.test(t)) return 3;
-    if(/\bfour|4\b/.test(t)) return 4;
-    if(/\bfive|5\b/.test(t)) return 5;
-    return 1;
-}
-
-function processRequest(raw){
+async function processRequest(raw){
     const text=raw.trim();
-    if(!text)return;
+    if(!text||isProcessing)return;
+    isProcessing=true;
     addBubble(text,'user');
     $('requestInput').value='';
-    const lower=text.toLowerCase();
-    let added=[];
-    let qty=parseQty(text);
+    const sendBtn=$('requestForm').querySelector('.send');
+    sendBtn.disabled=true;
+    if(!listening)$('voiceStatus').textContent='● Thinking…';
+    showThinking();
 
-    const budgetMatch = lower.match(/(?:under|below|within|budget(?: of)?)\s*(?:₹|rs\.?\s*)?(\d{2,5})/i);
-    const budgetLimit = budgetMatch ? parseInt(budgetMatch[1]) : null;
-
-    if(/dosa|dosai/.test(lower)){
-        ['dosa','onion','tomato','salt'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
-    } else if(/sambar/.test(lower)){
-        ['toor','onion','tomato','salt'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
-    } else if(/daily essentials|essentials|grocery/.test(lower)){
-        ['rice','toor','oil','salt','atta'].forEach(id=>{ addProduct(id, 1); added.push(products.find(p=>p.id===id).name); });
-    } else {
-        const matched = products.filter(p => p.keywords.some(k => lower.includes(k)));
-        if(matched.length){
-            matched.forEach(p => {
-                addProduct(p.id, qty);
-                added.push(`${p.name} (${qty})`);
-            });
+    try{
+        const cartPayload=Object.values(cart).map(x=>({id:x.product.id,qty:x.qty}));
+        const res=await fetch('/api/assistant',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                message:text,
+                cart:cartPayload,
+                history:conversationHistory.slice(-6)
+            })
+        });
+        const data=await res.json().catch(()=>({}));
+        hideThinking();
+        if(!res.ok){
+            const errMsg=data.error||`Request failed (${res.status})`;
+            addBubble(errMsg,'bot');
+            showToast(errMsg);
+            return;
         }
-    }
 
-    let response;
-    if(added.length){
-        response = `Added ${added.join(', ')}.`;
-        if(budgetLimit){
-            let total = Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);
-            if(total > budgetLimit){
-                response += ` Note: Your cart total (${rupees(total)}) is over your ${rupees(budgetLimit)} budget!`;
-            } else {
-                response += ` Total is ${rupees(total)}, safely under your ${rupees(budgetLimit)} budget.`;
-            }
+        const cartChanged=applyCartActions(data.actions);
+        const reply=data.reply||'Updated your cart.';
+        conversationHistory.push({role:'user',text});
+        conversationHistory.push({role:'model',text:reply});
+        if(conversationHistory.length>12)conversationHistory.splice(0,conversationHistory.length-12);
+
+        addBubble(reply,'bot');
+        speak(reply);
+        if(cartChanged){
+            pulseCartPill();
+            showToast('Cart updated');
         }
-    } else {
-        response = 'I didn\'t catch that item. Try saying "Add milk", "Dosa ingredients", or "Daily essentials".';
+    }catch(err){
+        hideThinking();
+        const errMsg='Could not reach the assistant server. Please try again.';
+        addBubble(errMsg,'bot');
+        showToast(errMsg);
+    }finally{
+        hideThinking();
+        isProcessing=false;
+        sendBtn.disabled=false;
+        if(!listening)$('voiceStatus').textContent='● Ready';
     }
-
-    addBubble(response,'bot');
-    speak(response);
-    $('cartPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 $('requestForm').addEventListener('submit',e=>{e.preventDefault();processRequest($('requestInput').value)});
