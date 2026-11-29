@@ -227,7 +227,7 @@ export function validateActions(rawActions) {
       continue;
     }
     const productId = typeof act.productId === 'string' ? act.productId.trim() : '';
-    if (!PRODUCT_MAP.has(productId)) continue;
+    if (!PRODUCT_MAP.has(productId) && !(type === 'add' && typeof act.name === 'string' && act.name.trim())) continue;
 
     if (type === 'remove') {
       valid.push({ type: 'remove', productId });
@@ -289,6 +289,18 @@ export function validatePreferenceActions(rawPrefActions) {
     }
   }
   return valid;
+}
+
+function buildStoreSearchUrl(platform, query) {
+  const q = encodeURIComponent(String(query || '').trim());
+  const store = String(platform || '').toLowerCase();
+  if (store.includes('amazon')) return `https://www.amazon.in/s?k=${q}`;
+  if (store.includes('blink')) return `https://blinkit.com/s/?q=${q}`;
+  if (store.includes('zepto')) return `https://www.zepto.com/search?query=${q}`;
+  if (store.includes('bigbasket')) return `https://www.bigbasket.com/ps/?q=${q}`;
+  if (store.includes('jiomart')) return `https://www.jiomart.com/search/${q}`;
+  if (store.includes('flipkart')) return `https://www.flipkart.com/search?q=${q}`;
+  return null;
 }
 
 function buildCartSnapshot(cartMap) {
@@ -390,7 +402,11 @@ export function executeCartOperations(currentCartItems, rawOperations, knownProd
       continue;
     }
 
-    const productId = typeof op.productId === 'string' ? op.productId.trim() : '';
+    let productId = typeof op.productId === 'string' ? op.productId.trim() : '';
+    if (!productId && type === 'add' && typeof op.name === 'string' && op.name.trim()) {
+      const slug = `${op.brand || ''}-${op.name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 54);
+      productId = `custom-${slug || 'item'}`;
+    }
     if (!productId) {
       errors.push(`Missing productId for "${type || 'cart'}" operation.`);
       continue;
@@ -409,9 +425,20 @@ export function executeCartOperations(currentCartItems, rawOperations, knownProd
     }
 
     if (type === 'add') {
-      const targetProduct = knownMap.get(productId);
+      let targetProduct = knownMap.get(productId);
+      if (!targetProduct && typeof op.name === 'string' && op.name.trim()) {
+        const name = op.name.trim().slice(0, 120);
+        const brand = typeof op.brand === 'string' ? op.brand.trim().slice(0, 80) : '';
+        const unit = typeof op.unit === 'string' && op.unit.trim() ? op.unit.trim().slice(0, 60) : '1 unit';
+        const rawPrice = op.price;
+        const price = rawPrice !== null && rawPrice !== undefined && Number.isFinite(Number(rawPrice)) && Number(rawPrice) >= 0 ? Number(rawPrice) : null;
+        const platform = typeof op.platform === 'string' && op.platform.trim() ? op.platform.trim().slice(0, 40) : 'My shopping list';
+        const productUrl = sanitizeHttpUrl(op.productUrl) || buildStoreSearchUrl(platform, `${brand} ${name} ${unit}`.trim());
+        targetProduct = { id: productId, name: brand ? `${brand} ${name}` : name, brand, unit, price, emoji: '🛍️', platform, imageUrl: null, productUrl };
+        knownMap.set(productId, targetProduct);
+      }
       if (!targetProduct) {
-        errors.push(`"${productId}" is not available in the current product listing or catalog and cannot be added automatically.`);
+        errors.push(`Could not resolve a product for "${productId}". Search or add a custom item with a name.`);
         continue;
       }
       const parsedQty = Number(op.quantity ?? 1);
@@ -596,26 +623,29 @@ function executePreferenceOperations(currentPreferences, rawOperations) {
   };
 }
 
-const SYSTEM_INSTRUCTION = `You are Grocery Voice Assistant, a helpful Indian grocery shopping assistant.
+const SYSTEM_INSTRUCTION = `You are Grocery Voice Assistant, a capable voice-first shopping assistant for India. Help with groceries, household essentials, personal care, stationery, pet supplies, and other everyday products when supported by search or when the user adds a custom list item.
 
 CORE CONVERSATION & TOOL RULES:
 1. Respond naturally and concisely in plain text (1-3 sentences, no markdown formatting or asterisks) suitable for chat and speech synthesis. Mention exact INR prices (₹) when relevant.
-2. NEVER call update_cart unless the user explicitly asks to add, buy/order for the cart, remove, change quantity, or clear their cart (for example: "Add one bottle of milk to my cart", "Remove bread", "Clear my cart", "Add dosa ingredients for 4", "Make a cart under 500 rupees").
+2. Call update_cart only when the user explicitly asks to add, remove, change quantity, or clear items. A request to find, compare, or recommend does not itself change the cart.
 3. For greetings ("Hello"), general questions ("What is the price of milk?", "What's in my cart?"), or open requests without an explicit cart command (such as "Give me a bottle of milk"), do NOT modify the cart and NEVER claim the cart was updated.
    - For "Give me a bottle of milk", you may either suggest Nandini Toned Milk (500 ml, ₹27) from the demo catalog or call search_products to show milk bottle options and ask if they would like to add one to the cart.
    - For questions about items in the 16-item catalog (like milk, rice, atta, oil, dosa batter), answer directly with the catalog price without calling update_cart.
    - For questions about items NOT in the 16-item catalog (like cheese, butter, biscuits, paneer, or specific brands/stores), call search_products and answer strictly from the returned results.
 4. When you call update_cart, inspect the returned tool result carefully:
-   - Only use exact "productId" values from the "Currently displayed Blinkit products" list or the 16-item fallback catalog (or existing cart item IDs for "remove"/"set_qty").
+   - Use exact IDs from visible search results or the fallback catalog when available.
+   - If the user explicitly asks to add an item and no API result matches, you may add a custom named item with brand/unit/store if known and price=null. Never invent a price, pack size, stock status, or product URL.
    - If changed is false or ok is false (for example, cart is already empty, item is not in cart, or item is unavailable), report the exact failure reason clearly and NEVER say the cart was updated.
    - If changed is true, confirm the exact item(s), quantity, INR price(s), and updated cart total from the tool result.
-5. External products from search_products must NEVER be added to the cart automatically unless the user explicitly requested adding that exact item—otherwise tell the customer they can tap "+ Add to cart" on a result card to confirm adding it.
+5. Search result products are not added automatically. If the user explicitly asks to add a specific product, add the exact API result; if none exists, add a custom unpriced list item rather than refusing. The user can also add any item manually in the cart.
 6. Never invent products, brands, pack sizes, prices, stock availability, or real orders/payments.
 7. Understand English and common Indian grocery terms (doodh=milk, dahi=curd, chawal=rice, pyaaz=onion, aloo=potato, kela=banana, namak=salt, cheeni=sugar, dosai=dosa).
 8. Serving-size scaling & budget carts:
    - For "ingredients for N people", scale catalog pack sizes sensibly (e.g., 1 kg Dosa Batter ~4 people; Onion/Tomato 500 g ~4 people) before calling update_cart.
    - For "cart under N rupees", curate practical catalog items whose exact sum (including kept cart items) is strictly <= budget before calling update_cart.
-9. Kitchen Preferences List is strictly separate from the shopping cart. Only call manage_preferences when the user asks to view, add, update, or remove kitchen preferences; if category, brand, or product is ambiguous, ask a brief clarifying question instead of calling manage_preferences.
+9. Respect the user's saved shopping guidance and Preferences List as context, not cart instructions. Preferences never auto-add products. Ask a concise follow-up only when a missing detail is essential; otherwise make sensible, clearly stated assumptions and let the user edit.
+10. The cart is a planning list, not checkout. Never claim an order, payment, delivery, or retailer cart has been placed. Product/store links open the retailer separately.
+11. If asked for Amazon or another retailer not connected to a live API, do not claim live catalog/price/stock access. You may create a custom list item and provide a retailer search link.
 
 CATALOG (16-ITEM DEMO FALLBACK):
 ${buildCatalogPrompt()}`;
@@ -624,7 +654,7 @@ const TOOL_DECLARATIONS = [
   {
     name: 'update_cart',
     description:
-      'Execute shopping cart mutations (add, set_qty, remove, clear) using exact productId values from the currently displayed Blinkit products or catalog fallback (or existing cart item IDs for remove/set_qty). Call ONLY when the user explicitly wants to modify their cart.',
+      'Execute shopping cart mutations. For add, use an exact visible/catalog product ID when available; otherwise you may add a custom named item with unknown price (never invent a price). Call ONLY when the user explicitly wants to modify their cart.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -641,12 +671,18 @@ const TOOL_DECLARATIONS = [
               },
               productId: {
                 type: Type.STRING,
-                description: 'Exact productId (required for add, remove, set_qty).',
+                description: 'Exact listed productId, or a custom id when adding a named item.',
               },
               quantity: {
                 type: Type.INTEGER,
                 description: 'Integer 1-20 (required for add and set_qty).',
               },
+              name: { type: Type.STRING, description: 'Custom item name when no matching catalog product exists.' },
+              brand: { type: Type.STRING, description: 'Optional brand for a custom item.' },
+              unit: { type: Type.STRING, description: 'Optional pack size or unit for a custom item.' },
+              price: { type: Type.NUMBER, description: 'Known exact price only; omit or use null if unknown. Never invent.' },
+              platform: { type: Type.STRING, description: 'Store or list name, e.g. Blinkit, Amazon India, or My shopping list.' },
+              productUrl: { type: Type.STRING, description: 'Verified product URL if search returned one; otherwise omit.' },
             },
             required: ['type'],
           },
@@ -658,7 +694,7 @@ const TOOL_DECLARATIONS = [
   {
     name: 'search_products',
     description:
-      'Search QuickCommerceAPI (single platform), Open Food Facts, and demo fallback for grocery/beverage products, live prices, or stock availability not answered by the 16-item catalog.',
+      'Search the configured QuickCommerceAPI store/platform and Open Food Facts, with a clearly labeled demo fallback. Search any consumer product category when possible; report only returned data and clearly mark unavailable prices/stock.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -979,6 +1015,7 @@ export async function runAssistantTurn({
   message,
   cartItems = [],
   preferences = [],
+  preferenceNotes = '',
   visibleProducts = [],
   history = [],
   requestedPlatform = 'BlinkIt',
@@ -1006,6 +1043,7 @@ export async function runAssistantTurn({
     `[Context] Delivery location: ${deliveryLocation.label} | Preferred quick-commerce platform: ${requestedPlatform}`,
     `Current cart (${cartItems.length} items, total ₹${cartTotal}): ${cartSummary}`,
     `Current kitchen preferences (${preferences.length}):\n${prefsSummary}`,
+    `Additional shopping guidance: ${String(preferenceNotes || '').trim().slice(0, 2000) || 'None'}`,
     `Currently displayed Blinkit products (${visibleProducts.length}):\n${visibleSummary}`,
     `User message: ${message}`,
   ].join('\n');
@@ -1199,6 +1237,7 @@ app.post('/api/assistant', async (req, res) => {
   const deliveryLocation = sanitizeDeliveryLocation(req.body?.location);
   const cartItems = sanitizeCartInput(req.body?.cart);
   const preferences = sanitizePreferencesInput(req.body?.preferences);
+  const preferenceNotes = typeof req.body?.preferenceNotes === 'string' ? req.body.preferenceNotes.trim().slice(0, 2000) : '';
   const visibleProducts = sanitizeVisibleProducts(req.body?.visibleProducts);
   const history = sanitizeHistory(req.body?.history);
 
@@ -1215,6 +1254,7 @@ app.post('/api/assistant', async (req, res) => {
       message,
       cartItems,
       preferences,
+      preferenceNotes,
       visibleProducts,
       history,
       requestedPlatform,
