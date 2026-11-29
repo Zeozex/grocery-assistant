@@ -22,6 +22,10 @@ export class ProductSearchService {
 
   attachCachedPrices(results) {
     const pendingBarcodes = [];
+    if (!this.priceProviders.length) {
+      for (const item of results) item.pricePending = false;
+      return pendingBarcodes;
+    }
     for (const item of results) {
       if (!item.barcode || item.price?.type !== 'unavailable') {
         item.pricePending = false;
@@ -185,7 +189,7 @@ export class ProductSearchService {
         pendingPriceBarcodes: [],
         providersQueried: [],
         quickCommerceStatus: null,
-        attribution: 'Product data: QuickCommerceAPI, Open Food Facts & Open Prices',
+        attribution: 'Product data: QuickCommerceAPI & Open Food Facts',
         searchDurationMs: Math.round(performance.now() - t0),
       };
     }
