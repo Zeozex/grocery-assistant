@@ -49,6 +49,25 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .bubble-time{display:block;font-size:10.5px;margin-top:4px;opacity:.68;font-variant-numeric:tabular-nums}
 .bubble.user .bubble-time{text-align:right}
 .bubble.thinking{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.search-cards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.search-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:12px;line-height:1.35}
+.search-card-title{font-weight:700;color:var(--ink)}
+.search-card-meta{color:var(--muted);margin-top:2px}
+.search-card-price{margin-top:3px;color:var(--green);font-weight:600}
+.search-card-price.pending{color:var(--muted);font-weight:500}
+.search-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+.search-card-link{color:var(--green);font-weight:700;font-size:11.5px;text-decoration:none}
+.search-card-link:hover{text-decoration:underline}
+.search-add-btn{background:var(--green2);color:var(--green);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.search-add-btn:hover:not(:disabled){background:var(--green);color:#fff}
+.search-add-btn:disabled{opacity:.5;cursor:not-allowed}
+.context-bar{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-shrink:0;flex-wrap:wrap}
+.context-field{flex:1;min-width:120px;display:flex;align-items:center;gap:6px;background:#f8f9f5;border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:11.5px;color:var(--muted)}
+.context-field label{font-weight:700;white-space:nowrap}
+.context-field select{border:0;background:transparent;color:var(--ink);font-size:12px;font-weight:600;width:100%;min-width:0;outline:0;cursor:pointer}
+.custom-loc-row{display:none;gap:6px;margin:0 0 10px;flex-shrink:0}
+.custom-loc-row.visible{display:flex}
+.custom-loc-row input{flex:1;min-width:0;border:1px solid var(--line);background:#f8f9f5;border-radius:9px;padding:5px 8px;font-size:12px;color:var(--ink)}
 .dots{display:inline-flex;gap:4px;align-items:center}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.45;animation:bounce 1.2s infinite ease-in-out}
 .dots i:nth-child(2){animation-delay:.18s}
@@ -75,29 +94,69 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 
 .storefront{display:grid;grid-template-columns:1.48fr .92fr;gap:20px;align-items:start}
 .catalog-section,.panel{min-width:0}
+.kitchen-tabs{display:inline-flex;gap:4px;padding:4px;background:#eceee5;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;max-width:100%;overflow-x:auto}
+.kitchen-tab{background:transparent;color:var(--muted);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}
+.kitchen-tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(30,42,34,.06)}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 14px;gap:12px}
 .section-head h3{font-size:20px;letter-spacing:-.4px;margin:0}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .section-head .text-btn{background:transparent;color:var(--green);font-weight:800;font-size:13px;padding:6px 4px;white-space:nowrap}
+.add-pref-btn{background:var(--green);color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.add-pref-btn:hover{opacity:.94}
+.prefs-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.prefs-table{width:100%;border-collapse:collapse;font-size:13px}
+.prefs-table th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:12px 14px;background:#f9faf6;border-bottom:1px solid var(--line)}
+.prefs-table td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.prefs-table tr:last-child td{border-bottom:0}
+.prefs-table input{width:100%;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#f7f8f4;color:var(--ink);font-size:13px}
+.prefs-table input:focus{border-color:var(--green);background:#fff;outline:0}
+.pref-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pref-btn{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;background:#f1f4ed;color:var(--green);white-space:nowrap}
+.pref-btn.primary{background:var(--green);color:#fff}
+.pref-btn.danger{background:#fbeae6;color:#9d3422}
+.prefs-error{padding:10px 14px;background:#fbeae6;color:#9d3422;font-size:12.5px;border-bottom:1px solid #f3cfc7}
+.prefs-empty{padding:28px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+.prefs-empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.prefs-empty p{margin:0 0 14px;line-height:1.5}
+.blinkit-controls{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.blinkit-search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px}
+.blinkit-search:focus-within{border-color:var(--green)}
+.blinkit-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:7px 10px;font-size:13px;color:var(--ink)}
+.blinkit-search button{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.blinkit-chips{display:flex;gap:7px;flex-wrap:wrap}
+.blinkit-chip{background:#f8f9f5;border:1px solid var(--line);padding:6px 11px;border-radius:999px;color:#465247;font-size:12px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.blinkit-chip:hover{border-color:#9bbda0;background:#eef6eb}
+.blinkit-chip.active{background:var(--green);border-color:var(--green);color:#fff}
 .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;min-width:0;transition:transform .2s,box-shadow .2s}
+.catalog-state{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;color:var(--muted);font-size:13.5px}
+.catalog-state strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.catalog-state p{margin:0 0 12px;line-height:1.5}
+.catalog-retry{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700}
+.product{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;min-width:0;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .product:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.product-visual{height:92px;border-radius:14px;display:grid;place-items:center;font-size:48px;margin-bottom:10px;background:#f5f3e9}
+.product-visual{height:108px;border-radius:14px;display:grid;place-items:center;font-size:44px;margin-bottom:10px;background:#f5f3e9;overflow:hidden;padding:8px}
 .product:nth-child(4n+2) .product-visual{background:#eaf3e7}
 .product:nth-child(4n+3) .product-visual{background:#f9e9d8}
 .product:nth-child(4n+4) .product-visual{background:#eee8f4}
-.product h4{margin:0;font-size:14px;line-height:1.3}
-.product .meta{color:var(--muted);font-size:11.5px;margin-top:4px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.product-visual img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.product h4{margin:0;font-size:13.5px;line-height:1.35}
+.product .meta{color:var(--muted);font-size:11.5px;margin-top:4px;line-height:1.35}
+.product-stock{font-size:11px;font-weight:700;color:var(--green);margin-top:5px}
+.product-stock.out{color:#9d3422}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:8px;flex-wrap:wrap}
+.price-wrap{display:flex;flex-direction:column;min-width:0}
 .price{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
-.add{width:34px;height:34px;border-radius:11px;background:var(--green2);color:var(--green);font-size:20px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
-.add:hover{background:var(--green);color:#fff}
+.price-mrp{font-size:11px;color:var(--muted);text-decoration:line-through;font-variant-numeric:tabular-nums}
+.add-cart-btn{border-radius:11px;background:var(--green2);color:var(--green);font-size:12.5px;font-weight:700;padding:8px 11px;white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s}
+.add-cart-btn:hover:not(:disabled){background:var(--green);color:#fff}
+.add-cart-btn:disabled{background:#f1f2ee;color:var(--muted);cursor:not-allowed}
 
 .panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:20px 22px;position:sticky;top:18px}
 .panel h3{margin:0 0 14px;font-size:17px}
 .cart-list{display:flex;flex-direction:column;gap:12px;max-height:360px;overflow-y:auto}
 .cart-item{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.cart-emoji{width:42px;height:42px;border-radius:13px;background:#f5f3e9;display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.cart-emoji{width:42px;height:42px;border-radius:13px;background:#f5f3e9;display:grid;place-items:center;font-size:23px;flex-shrink:0;overflow:hidden}
+.cart-emoji img{width:100%;height:100%;object-fit:contain;display:block}
 .cart-info{flex:1;min-width:0}
 .cart-info strong{display:block;font-size:13px}
 .cart-info small{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -152,9 +211,21 @@ footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
   .quick button{min-height:36px;padding:7px 11px}
   .catalog{gap:10px}
   .product{padding:11px;border-radius:16px}
-  .product-visual{height:78px;font-size:40px}
+  .product-visual{height:84px;font-size:36px}
   .product h4{font-size:13px}
+  .add-cart-btn{width:100%;text-align:center}
   .qty button{width:34px;height:34px}
+}
+@media(max-width:640px){
+  .prefs-table thead{display:none}
+  .prefs-table,.prefs-table tbody,.prefs-table tr,.prefs-table td{display:block;width:100%}
+  .prefs-table tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  .prefs-table tr:last-child{border-bottom:0}
+  .prefs-table td{padding:4px 0;border-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .prefs-table td::before{content:attr(data-label);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+  .prefs-table td.prefs-actions-cell{justify-content:flex-end;padding-top:8px}
+  .prefs-table td.prefs-actions-cell::before{content:none}
+  .pref-btn{min-height:34px;padding:6px 12px}
 }
 </style>
 </head>
@@ -179,7 +250,7 @@ footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
   <div class="chat-panel">
     <div class="panel-head"><h3>Assistant conversation</h3><span class="panel-sub">Gemini AI · Live cart</span></div>
     <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble bot"><span class="bubble-text">Hi! Tell me what you need for your kitchen. I can help build your grocery cart. 🥕</span></div></div>
-    <div class="note">Demo assistant uses a built-in 16-item Indian grocery catalogue powered by Gemini AI.</div>
+    <div class="note">Live Blinkit grocery catalog via QuickCommerceAPI · Powered by Gemini AI.</div>
   </div>
   <div class="assistant-card">
     <div class="assistant-top"><h3>Talk to your assistant</h3><span class="status" id="voiceStatus">● Ready</span></div>
@@ -191,70 +262,816 @@ footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
       </div>
     </div>
     <div class="quick" aria-label="Example requests"><button type="button" data-request="Buy milk and bananas">🥛 Milk & bananas</button><button type="button" data-request="Add dosa ingredients for four people">🥞 Dosa for four</button><button type="button" data-request="Make a grocery cart under 500 rupees">₹ Under ₹500</button><button type="button" data-request="Add rice, dal and cooking oil">🍚 Daily essentials</button></div>
-    <form class="input-row" id="requestForm"><input id="requestInput" autocomplete="off" placeholder="Type your grocery request…" aria-label="Grocery request"><button class="send" type="submit">Add ↗</button></form>
+    <div class="context-bar" aria-label="Delivery location and store platform">
+      <div class="context-field">
+        <label for="deliveryLocationSelect">📍</label>
+        <select id="deliveryLocationSelect" aria-label="Delivery location">
+          <option value="bengaluru">Bengaluru (Indiranagar/HSR)</option>
+          <option value="mumbai">Mumbai (Bandra)</option>
+          <option value="delhi">New Delhi (Connaught Place)</option>
+          <option value="hyderabad">Hyderabad (Gachibowli)</option>
+          <option value="pune">Pune (Koregaon Park)</option>
+          <option value="chennai">Chennai (Adyar)</option>
+          <option value="custom">Custom lat, lon…</option>
+        </select>
+      </div>
+      <div class="context-field">
+        <label for="qcPlatformSelect">Store</label>
+        <select id="qcPlatformSelect" aria-label="Quick commerce platform">
+          <option value="BlinkIt">BlinkIt</option>
+          <option value="Zepto">Zepto</option>
+          <option value="Swiggy">Swiggy</option>
+          <option value="BigBasket">BigBasket</option>
+          <option value="DMart">DMart</option>
+          <option value="JioMart">JioMart</option>
+          <option value="Minutes">Minutes</option>
+        </select>
+      </div>
+    </div>
+    <div class="custom-loc-row" id="customLocationRow">
+      <input id="customLatInput" type="number" step="0.0001" placeholder="Lat (e.g. 12.9021)" aria-label="Latitude">
+      <input id="customLonInput" type="number" step="0.0001" placeholder="Lon (e.g. 77.6639)" aria-label="Longitude">
+    </div>
+    <form class="input-row" id="requestForm"><input id="requestInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="Type your grocery request…" aria-label="Grocery request"><button class="send" type="submit">Add ↗</button></form>
   </div>
 </section>
 <section class="storefront">
  <div class="catalog-section">
-  <div class="section-head"><div><h3>Popular in your kitchen</h3><p>Everyday picks from familiar Indian brands</p></div><button class="text-btn" id="viewAllBtn" type="button" onclick="toggleCatalogView()">View all ↗</button></div>
-  <div class="catalog" id="catalog"></div>
+  <div class="kitchen-tabs" role="tablist" aria-label="Kitchen views">
+   <button class="kitchen-tab active" id="tabCatalog" type="button" role="tab" aria-selected="true" onclick="setKitchenTab('catalog')">Blinkit Groceries</button>
+   <button class="kitchen-tab" id="tabPreferences" type="button" role="tab" aria-selected="false" onclick="setKitchenTab('preferences')">Preferences List <span id="prefsCountLabel">(0)</span></button>
+  </div>
+  <div id="catalogView">
+   <div class="section-head"><div><h3>Blinkit Grocery Products</h3><p id="blinkitSubtitle">Live products from Blinkit</p></div><button class="text-btn" id="refreshBlinkitBtn" type="button" onclick="loadBlinkitProducts(blinkitState.query)">Refresh ↻</button></div>
+   <div class="blinkit-controls">
+    <form class="blinkit-search" id="blinkitSearchForm"><input id="blinkitSearchInput" type="search" autocomplete="off" placeholder="Search Blinkit groceries (e.g. milk, bread, atta, butter)…" aria-label="Search Blinkit products"><button type="submit">Search</button></form>
+    <div class="blinkit-chips" id="blinkitCategoryChips" role="group" aria-label="Quick Blinkit categories">
+     <button type="button" class="blinkit-chip active" data-blinkit-query="grocery">Groceries</button>
+     <button type="button" class="blinkit-chip" data-blinkit-query="milk">Milk</button>
+     <button type="button" class="blinkit-chip" data-blinkit-query="bread">Bread</button>
+     <button type="button" class="blinkit-chip" data-blinkit-query="rice dal">Rice &amp; Dal</button>
+     <button type="button" class="blinkit-chip" data-blinkit-query="butter cheese">Butter &amp; Cheese</button>
+     <button type="button" class="blinkit-chip" data-blinkit-query="vegetables">Vegetables</button>
+    </div>
+   </div>
+   <div class="catalog" id="catalog"></div>
+  </div>
+  <div id="preferencesView" hidden>
+   <div class="section-head"><div><h3>Kitchen Preferences List</h3><p>Your preferred categories, brands, and products — separate from your shopping cart</p></div><button class="add-pref-btn" id="addPrefBtn" type="button" onclick="startAddPreference()">+ Add Preference</button></div>
+   <div class="prefs-card" id="prefsCard"></div>
+  </div>
  </div>
  <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><button class="checkout" id="checkoutBtn" type="button" disabled>Place demo order →</button><div class="order-success" id="orderSuccess"><strong>Order placed! 🎉</strong><p>Your demo order is confirmed. This is a simulated checkout—no payment or delivery was made.</p></div></div>
 </section>
 <footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
 </div><div class="toast" id="toast"></div>
 <script>
-const products=[
-{id:'milk',name:'Nandini Toned Milk',brand:'Nandini',unit:'500 ml',price:27,emoji:'🥛',keywords:['milk','doodh']},
-{id:'curd',name:'Nandini Curd',brand:'Nandini',unit:'500 g',price:35,emoji:'🥣',keywords:['curd','yogurt','dahi']},
-{id:'rice',name:'Sona Masoori Rice',brand:'Local staple',unit:'1 kg',price:72,emoji:'🍚',keywords:['rice','chawal','sona masoori']},
-{id:'toor',name:'Toor Dal',brand:'Tata Sampann',unit:'500 g',price:82,emoji:'🫘',keywords:['dal','toor','lentil','pigeon pea']},
-{id:'oil',name:'Sunflower Oil',brand:'Fortune',unit:'1 L',price:145,emoji:'🫗',keywords:['oil','cooking oil','sunflower']},
-{id:'atta',name:'Whole Wheat Atta',brand:'Aashirvaad',unit:'1 kg',price:58,emoji:'🌾',keywords:['atta','wheat flour','flour']},
-{id:'onion',name:'Onion',brand:'Fresh produce',unit:'500 g',price:22,emoji:'🧅',keywords:['onion','onions','pyaaz']},
-{id:'tomato',name:'Tomato',brand:'Fresh produce',unit:'500 g',price:24,emoji:'🍅',keywords:['tomato','tomatoes']},
-{id:'potato',name:'Potato',brand:'Fresh produce',unit:'500 g',price:20,emoji:'🥔',keywords:['potato','potatoes','aloo']},
-{id:'banana',name:'Banana',brand:'Fresh produce',unit:'6 pcs',price:42,emoji:'🍌',keywords:['banana','bananas','kela']},
-{id:'dosa',name:'Dosa Batter',brand:'iD Fresh',unit:'1 kg',price:95,emoji:'🥞',keywords:['dosa batter','batter']},
-{id:'urad',name:'Urad Dal',brand:'Tata Sampann',unit:'500 g',price:78,emoji:'⚪',keywords:['urad','urad dal']},
-{id:'salt',name:'Iodised Salt',brand:'Tata Salt',unit:'1 kg',price:28,emoji:'🧂',keywords:['salt','namak']},
-{id:'sugar',name:'Sugar',brand:'Madhur',unit:'1 kg',price:48,emoji:'🍬',keywords:['sugar','cheeni']},
-{id:'coffee',name:'Filter Coffee',brand:'Cothas',unit:'200 g',price:115,emoji:'☕',keywords:['coffee','filter coffee']},
-{id:'bread',name:'White Bread',brand:'Modern',unit:'400 g',price:38,emoji:'🍞',keywords:['bread']}
+let blinkitProducts=[];
+const blinkitProductsById=new Map();
+const blinkitState={query:'grocery',loading:false,error:'',requestId:0};
+
+const PREFS_STORAGE_KEY='grocery_kitchen_preferences_v1';
+const SETTINGS_STORAGE_KEY='grocery_delivery_settings_v1';
+const LOCATION_PRESETS={
+    bengaluru:{lat:12.9021,lon:77.6639,label:'Bengaluru (12.9021, 77.6639)'},
+    mumbai:{lat:19.0760,lon:72.8777,label:'Mumbai (19.0760, 72.8777)'},
+    delhi:{lat:28.6139,lon:77.2090,label:'New Delhi (28.6139, 77.2090)'},
+    hyderabad:{lat:17.3850,lon:78.4867,label:'Hyderabad (17.3850, 78.4867)'},
+    pune:{lat:18.5204,lon:73.8567,label:'Pune (18.5204, 73.8567)'},
+    chennai:{lat:13.0827,lon:80.2707,label:'Chennai (13.0827, 80.2707)'}
+};
+const DEFAULT_PREFERENCES=[
+{id:'pref-milk',category:'Dairy',brand:'Nandini',product:'Toned Milk'},
+{id:'pref-toor',category:'Dal & Pulses',brand:'Tata Sampann',product:'Toor Dal'},
+{id:'pref-oil',category:'Cooking Oil',brand:'Fortune',product:'Sunflower Oil'},
+{id:'pref-atta',category:'Flour & Grains',brand:'Aashirvaad',product:'Whole Wheat Atta'},
+{id:'pref-salt',category:'Staples',brand:'Tata Salt',product:'Iodised Salt'},
+{id:'pref-coffee',category:'Beverages',brand:'Cothas',product:'Filter Coffee'}
 ];
 
 const cart={};
 const conversationHistory=[];
-let showAllCatalog=false;
-let recognition=null;
+let preferences=[];
+let activeKitchenTab='catalog';
+let editingPrefId=null;
+let prefDraft={category:'',brand:'',product:''};
+let prefError='';
+let mediaRecorder=null;
+let mediaStream=null;
+let audioChunks=[];
+let recordingTimer=null;
 let listening=false;
+let isTranscribing=false;
 let isProcessing=false;
 
 const $=id=>document.getElementById(id);
 const rupees=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
-function renderCatalog(){
-    const visibleProducts=showAllCatalog?products:products.slice(0,8);
-    $('catalog').innerHTML=visibleProducts.map(p=>`<article class="product"><div class="product-visual">${p.emoji}</div><h4>${p.name}</h4><div class="meta">${p.brand} · ${p.unit}</div><div class="product-bottom"><span class="price">${rupees(p.price)}</span><button class="add" aria-label="Add ${p.name}" onclick="addProduct('${p.id}',1,true)">+</button></div></article>`).join('');
-    const btn=$('viewAllBtn');
-    if(btn){
-        btn.textContent=showAllCatalog?'Show less ↑':'View all ↗';
+function normPrefField(v){
+    return String(v||'').trim().replace(/\s+/g,' ');
+}
+
+function prefSignature(cat,brand,prod){
+    return [cat,brand,prod].map(s=>normPrefField(s).toLowerCase()).join('|');
+}
+
+function loadPreferences(){
+    try{
+        if(typeof localStorage==='undefined')return DEFAULT_PREFERENCES.map(p=>({...p}));
+        const raw=localStorage.getItem(PREFS_STORAGE_KEY);
+        if(raw===null)return DEFAULT_PREFERENCES.map(p=>({...p}));
+        const parsed=JSON.parse(raw);
+        if(!Array.isArray(parsed))return DEFAULT_PREFERENCES.map(p=>({...p}));
+        const seen=new Set();
+        const clean=[];
+        for(const item of parsed){
+            if(!item||typeof item!=='object')continue;
+            const category=normPrefField(item.category).slice(0,60);
+            const brand=normPrefField(item.brand).slice(0,60);
+            const product=normPrefField(item.product).slice(0,80);
+            if(!category||!brand||!product)continue;
+            const sig=prefSignature(category,brand,product);
+            if(seen.has(sig))continue;
+            seen.add(sig);
+            clean.push({
+                id:typeof item.id==='string'&&item.id.trim()?item.id.trim():`pref-${clean.length+1}`,
+                category,brand,product
+            });
+        }
+        return clean;
+    }catch(e){
+        return DEFAULT_PREFERENCES.map(p=>({...p}));
     }
 }
 
-function toggleCatalogView(){
-    showAllCatalog=!showAllCatalog;
-    renderCatalog();
-    showToast(showAllCatalog?`Showing all ${products.length} products`:'Showing top 8 products');
+function savePreferences(){
+    try{
+        if(typeof localStorage!=='undefined'){
+            localStorage.setItem(PREFS_STORAGE_KEY,JSON.stringify(preferences));
+        }
+    }catch(e){}
+}
+
+function isDuplicatePreference(cat,brand,prod,excludeId=null){
+    const sig=prefSignature(cat,brand,prod);
+    return preferences.some(p=>p.id!==excludeId&&prefSignature(p.category,p.brand,p.product)===sig);
+}
+
+function setKitchenTab(tab){
+    activeKitchenTab=tab==='preferences'?'preferences':'catalog';
+    const isPrefs=activeKitchenTab==='preferences';
+    const tabCat=$('tabCatalog');
+    const tabPrefs=$('tabPreferences');
+    if(tabCat){
+        tabCat.classList.toggle('active',!isPrefs);
+        tabCat.setAttribute('aria-selected',String(!isPrefs));
+    }
+    if(tabPrefs){
+        tabPrefs.classList.toggle('active',isPrefs);
+        tabPrefs.setAttribute('aria-selected',String(isPrefs));
+    }
+    if($('catalogView'))$('catalogView').hidden=isPrefs;
+    if($('preferencesView'))$('preferencesView').hidden=!isPrefs;
+}
+
+function renderPreferences(){
+    const countEl=$('prefsCountLabel');
+    if(countEl)countEl.textContent=`(${preferences.length})`;
+    const card=$('prefsCard');
+    if(!card)return;
+    card.innerHTML='';
+
+    if(prefError){
+        const errDiv=document.createElement('div');
+        errDiv.className='prefs-error';
+        errDiv.textContent=prefError;
+        card.appendChild(errDiv);
+    }
+
+    if(!preferences.length&&editingPrefId!=='__new__'){
+        const empty=document.createElement('div');
+        empty.className='prefs-empty';
+        const title=document.createElement('strong');
+        title.textContent='No kitchen preferences saved yet';
+        const copy=document.createElement('p');
+        copy.textContent='Add your preferred categories, brands, and products manually or tell the assistant.';
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='add-pref-btn';
+        btn.textContent='+ Add Preference';
+        btn.onclick=startAddPreference;
+        empty.appendChild(title);
+        empty.appendChild(copy);
+        empty.appendChild(btn);
+        card.appendChild(empty);
+        return;
+    }
+
+    const table=document.createElement('table');
+    table.className='prefs-table';
+    const thead=document.createElement('thead');
+    const headRow=document.createElement('tr');
+    ['Category','Brand','Product',''].forEach(label=>{
+        const th=document.createElement('th');
+        th.textContent=label;
+        headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody=document.createElement('tbody');
+
+    const buildEditRow=(rowId)=>{
+        const tr=document.createElement('tr');
+        const fields=[
+            {key:'category',label:'Category',placeholder:'e.g. Dairy'},
+            {key:'brand',label:'Brand',placeholder:'e.g. Amul'},
+            {key:'product',label:'Product',placeholder:'e.g. Butter'}
+        ];
+        fields.forEach((f,idx)=>{
+            const td=document.createElement('td');
+            td.setAttribute('data-label',f.label);
+            const inp=document.createElement('input');
+            inp.type='text';
+            inp.value=prefDraft[f.key];
+            inp.placeholder=f.placeholder;
+            inp.setAttribute('aria-label',f.label);
+            inp.dataset.prefField=f.key;
+            if(idx===0)inp.id='prefFocusInput';
+            inp.addEventListener('input',e=>{prefDraft[f.key]=e.target.value;});
+            inp.addEventListener('keydown',e=>{
+                if(e.key==='Enter'){e.preventDefault();savePreferenceEdit();}
+                else if(e.key==='Escape'){e.preventDefault();cancelPreferenceEdit();}
+            });
+            td.appendChild(inp);
+            tr.appendChild(td);
+        });
+        const actTd=document.createElement('td');
+        actTd.className='prefs-actions-cell';
+        const wrap=document.createElement('div');
+        wrap.className='pref-actions';
+        const saveBtn=document.createElement('button');
+        saveBtn.type='button';
+        saveBtn.className='pref-btn primary';
+        saveBtn.textContent='Save';
+        saveBtn.onclick=savePreferenceEdit;
+        const cancelBtn=document.createElement('button');
+        cancelBtn.type='button';
+        cancelBtn.className='pref-btn';
+        cancelBtn.textContent='Cancel';
+        cancelBtn.onclick=cancelPreferenceEdit;
+        wrap.appendChild(saveBtn);
+        wrap.appendChild(cancelBtn);
+        actTd.appendChild(wrap);
+        tr.appendChild(actTd);
+        return tr;
+    };
+
+    if(editingPrefId==='__new__'){
+        tbody.appendChild(buildEditRow('__new__'));
+    }
+
+    for(const item of preferences){
+        if(editingPrefId===item.id){
+            tbody.appendChild(buildEditRow(item.id));
+            continue;
+        }
+        const tr=document.createElement('tr');
+        [
+            {label:'Category',val:item.category},
+            {label:'Brand',val:item.brand},
+            {label:'Product',val:item.product}
+        ].forEach(col=>{
+            const td=document.createElement('td');
+            td.setAttribute('data-label',col.label);
+            td.textContent=col.val;
+            tr.appendChild(td);
+        });
+        const actTd=document.createElement('td');
+        actTd.className='prefs-actions-cell';
+        const wrap=document.createElement('div');
+        wrap.className='pref-actions';
+        const editBtn=document.createElement('button');
+        editBtn.type='button';
+        editBtn.className='pref-btn';
+        editBtn.textContent='Edit';
+        editBtn.onclick=()=>startEditPreference(item.id);
+        const delBtn=document.createElement('button');
+        delBtn.type='button';
+        delBtn.className='pref-btn danger';
+        delBtn.textContent='Delete';
+        delBtn.onclick=()=>deletePreference(item.id);
+        wrap.appendChild(editBtn);
+        wrap.appendChild(delBtn);
+        actTd.appendChild(wrap);
+        tr.appendChild(actTd);
+        tbody.appendChild(tr);
+    }
+
+    table.appendChild(tbody);
+    card.appendChild(table);
+}
+
+function startAddPreference(){
+    setKitchenTab('preferences');
+    editingPrefId='__new__';
+    prefDraft={category:'',brand:'',product:''};
+    prefError='';
+    renderPreferences();
+    const inp=$('prefFocusInput');
+    if(inp&&typeof inp.focus==='function')inp.focus();
+}
+
+function startEditPreference(id){
+    const target=preferences.find(p=>p.id===id);
+    if(!target)return;
+    editingPrefId=id;
+    prefDraft={category:target.category,brand:target.brand,product:target.product};
+    prefError='';
+    renderPreferences();
+    const inp=$('prefFocusInput');
+    if(inp&&typeof inp.focus==='function')inp.focus();
+}
+
+function cancelPreferenceEdit(){
+    editingPrefId=null;
+    prefDraft={category:'',brand:'',product:''};
+    prefError='';
+    renderPreferences();
+}
+
+function savePreferenceEdit(){
+    if(!editingPrefId)return;
+    const category=normPrefField(prefDraft.category).slice(0,60);
+    const brand=normPrefField(prefDraft.brand).slice(0,60);
+    const product=normPrefField(prefDraft.product).slice(0,80);
+    if(!category||!brand||!product){
+        prefError='Please fill in Category, Brand, and Product before saving.';
+        renderPreferences();
+        return;
+    }
+    const excludeId=editingPrefId==='__new__'?null:editingPrefId;
+    if(isDuplicatePreference(category,brand,product,excludeId)){
+        prefError='That Category, Brand, and Product combination is already saved.';
+        renderPreferences();
+        return;
+    }
+    if(editingPrefId==='__new__'){
+        const newId=`pref-${Date.now()}-${Math.random().toString(36).slice(2,6)}`;
+        preferences.unshift({id:newId,category,brand,product});
+    }else{
+        const idx=preferences.findIndex(p=>p.id===editingPrefId);
+        if(idx>=0){
+            preferences[idx]={...preferences[idx],category,brand,product};
+        }
+    }
+    editingPrefId=null;
+    prefDraft={category:'',brand:'',product:''};
+    prefError='';
+    savePreferences();
+    renderPreferences();
+    showToast('Preferences saved');
+}
+
+function deletePreference(id){
+    const before=preferences.length;
+    preferences=preferences.filter(p=>p.id!==id);
+    if(preferences.length===before)return;
+    if(editingPrefId===id){
+        editingPrefId=null;
+        prefDraft={category:'',brand:'',product:''};
+        prefError='';
+    }
+    savePreferences();
+    renderPreferences();
+    showToast('Preference removed');
+}
+
+function findPreferenceMatches(act){
+    if(act.id){
+        const byId=preferences.filter(p=>p.id===act.id);
+        if(byId.length)return byId;
+    }
+    const cat=normPrefField(act.category).toLowerCase();
+    const brand=normPrefField(act.brand).toLowerCase();
+    const prod=normPrefField(act.product).toLowerCase();
+    if(act.type==='update'){
+        if(prod){
+            const byProd=preferences.filter(p=>{
+                const pp=p.product.toLowerCase();
+                const pc=p.category.toLowerCase();
+                const prodOk=pp===prod||pp.includes(prod)||prod.includes(pp);
+                const catOk=!cat||pc===cat||pc.includes(cat)||cat.includes(pc);
+                return prodOk&&catOk;
+            });
+            if(byProd.length)return byProd;
+        }
+        if(cat){
+            const byCat=preferences.filter(p=>{
+                const pc=p.category.toLowerCase();
+                const pp=p.product.toLowerCase();
+                return pc===cat||pc.includes(cat)||cat.includes(pc)||pp.includes(cat);
+            });
+            if(byCat.length)return byCat;
+        }
+    }
+    return preferences.filter(p=>{
+        const pc=p.category.toLowerCase();
+        const pb=p.brand.toLowerCase();
+        const pp=p.product.toLowerCase();
+        const catOk=!cat||pc===cat||pc.includes(cat)||cat.includes(pc);
+        const brandOk=!brand||pb===brand||pb.includes(brand)||brand.includes(pb);
+        const prodOk=!prod||pp===prod||pp.includes(prod)||prod.includes(pp);
+        return catOk&&brandOk&&prodOk&&(cat||brand||prod);
+    });
+}
+
+function applyPreferenceActions(prefActions){
+    if(!Array.isArray(prefActions)||!prefActions.length)return false;
+    let changed=false;
+    let shouldShow=false;
+    for(const act of prefActions){
+        if(!act||typeof act!=='object')continue;
+        if(act.type==='show'){
+            shouldShow=true;
+            continue;
+        }
+        if(act.type==='add'){
+            const category=normPrefField(act.category).slice(0,60);
+            const brand=normPrefField(act.brand).slice(0,60);
+            const product=normPrefField(act.product).slice(0,80);
+            if(category&&brand&&product&&!isDuplicatePreference(category,brand,product)){
+                const newId=`pref-${Date.now()}-${Math.random().toString(36).slice(2,6)}`;
+                preferences.unshift({id:newId,category,brand,product});
+                changed=true;
+                shouldShow=true;
+            }
+        }else if(act.type==='update'){
+            const matches=findPreferenceMatches(act);
+            if(matches.length){
+                const target=matches[0];
+                const nextCat=normPrefField(act.category||target.category).slice(0,60);
+                const nextBrand=normPrefField(act.brand||target.brand).slice(0,60);
+                const nextProd=normPrefField(act.product||target.product).slice(0,80);
+                if(nextCat&&nextBrand&&nextProd&&!isDuplicatePreference(nextCat,nextBrand,nextProd,target.id)){
+                    target.category=nextCat;
+                    target.brand=nextBrand;
+                    target.product=nextProd;
+                    changed=true;
+                    shouldShow=true;
+                }
+            }
+        }else if(act.type==='remove'){
+            const matches=findPreferenceMatches(act);
+            if(matches.length){
+                const removeIds=new Set(matches.map(m=>m.id));
+                preferences=preferences.filter(p=>!removeIds.has(p.id));
+                changed=true;
+                shouldShow=true;
+            }
+        }
+    }
+    if(changed){
+        editingPrefId=null;
+        prefError='';
+        savePreferences();
+        renderPreferences();
+        showToast('Preferences updated');
+    }
+    if(shouldShow){
+        setKitchenTab('preferences');
+    }
+    return changed;
+}
+
+preferences=loadPreferences();
+
+function isSafeHttpUrl(url){
+    return typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://'));
+}
+
+function syncBlinkitChips(){
+    const q=blinkitState.query.trim().toLowerCase();
+    document.querySelectorAll('[data-blinkit-query]').forEach(btn=>{
+        const target=String(btn.getAttribute('data-blinkit-query')||'').trim().toLowerCase();
+        btn.classList.toggle('active',target===q);
+    });
+}
+
+function renderBlinkitCatalog(){
+    const grid=$('catalog');
+    if(!grid)return;
+    grid.innerHTML='';
+
+    if(blinkitState.loading){
+        const box=document.createElement('div');
+        box.className='catalog-state';
+        const title=document.createElement('strong');
+        title.textContent='Loading Blinkit products…';
+        const copy=document.createElement('p');
+        copy.textContent=`Fetching live items for "${blinkitState.query}" from Blinkit.`;
+        box.appendChild(title);
+        box.appendChild(copy);
+        grid.appendChild(box);
+        return;
+    }
+
+    if(blinkitState.error){
+        const box=document.createElement('div');
+        box.className='catalog-state';
+        const title=document.createElement('strong');
+        title.textContent='Unable to load Blinkit products';
+        const copy=document.createElement('p');
+        copy.textContent=blinkitState.error;
+        const retry=document.createElement('button');
+        retry.type='button';
+        retry.className='catalog-retry';
+        retry.textContent='Retry';
+        retry.onclick=()=>loadBlinkitProducts(blinkitState.query);
+        box.appendChild(title);
+        box.appendChild(copy);
+        box.appendChild(retry);
+        grid.appendChild(box);
+        return;
+    }
+
+    if(!blinkitProducts.length){
+        const box=document.createElement('div');
+        box.className='catalog-state';
+        const title=document.createElement('strong');
+        title.textContent='No Blinkit products found';
+        const copy=document.createElement('p');
+        copy.textContent=`Blinkit returned no products for "${blinkitState.query}". Try a different product name.`;
+        const resetBtn=document.createElement('button');
+        resetBtn.type='button';
+        resetBtn.className='catalog-retry';
+        resetBtn.textContent='Show Groceries';
+        resetBtn.onclick=()=>{
+            if($('blinkitSearchInput'))$('blinkitSearchInput').value='';
+            loadBlinkitProducts('grocery');
+        };
+        box.appendChild(title);
+        box.appendChild(copy);
+        box.appendChild(resetBtn);
+        grid.appendChild(box);
+        return;
+    }
+
+    blinkitProducts.forEach(item=>{
+        const card=document.createElement('article');
+        card.className='product';
+
+        const visual=document.createElement('div');
+        visual.className='product-visual';
+        if(isSafeHttpUrl(item.imageUrl)){
+            const img=document.createElement('img');
+            img.src=item.imageUrl;
+            img.alt=item.name||'Grocery product';
+            img.loading='lazy';
+            img.onerror=()=>{
+                visual.textContent='🛒';
+            };
+            visual.appendChild(img);
+        }else{
+            visual.textContent='🛒';
+        }
+        card.appendChild(visual);
+
+        const title=document.createElement('h4');
+        title.textContent=item.name||'Unnamed product';
+        card.appendChild(title);
+
+        const meta=document.createElement('div');
+        meta.className='meta';
+        const brandPart=item.brand&&item.brand!=='Brand not listed'?item.brand:'';
+        const packPart=item.packSize||'';
+        meta.textContent=[brandPart,packPart].filter(Boolean).join(' · ')||'Pack size not listed';
+        card.appendChild(meta);
+
+        if(item.availability&&item.availability.verified){
+            const stock=document.createElement('div');
+            const isOut=item.availability.status==='out_of_stock';
+            stock.className='product-stock'+(isOut?' out':'');
+            stock.textContent=isOut?'Out of stock':(item.availability.note||'In stock');
+            card.appendChild(stock);
+        }
+
+        const bottom=document.createElement('div');
+        bottom.className='product-bottom';
+
+        const priceWrap=document.createElement('div');
+        priceWrap.className='price-wrap';
+        const priceEl=document.createElement('span');
+        priceEl.className='price';
+        const amount=item.price&&typeof item.price.amount==='number'&&Number.isFinite(item.price.amount)
+            ?item.price.amount
+            :null;
+        priceEl.textContent=amount!==null?rupees(amount):'Price unavailable';
+        priceWrap.appendChild(priceEl);
+        if(amount!==null&&typeof item.price?.mrp==='number'&&Number.isFinite(item.price.mrp)&&item.price.mrp>amount){
+            const mrpEl=document.createElement('span');
+            mrpEl.className='price-mrp';
+            mrpEl.textContent=`MRP ${rupees(item.price.mrp)}`;
+            priceWrap.appendChild(mrpEl);
+        }
+        bottom.appendChild(priceWrap);
+
+        const addBtn=document.createElement('button');
+        addBtn.type='button';
+        addBtn.className='add-cart-btn';
+        const isOutOfStock=item.availability?.status==='out_of_stock';
+        addBtn.disabled=isOutOfStock;
+        addBtn.setAttribute('aria-label',`Add ${item.name||'product'} to cart`);
+        addBtn.textContent=isOutOfStock?'Out of stock':'Add to Cart';
+        addBtn.onclick=()=>addProduct(item,1,true);
+        bottom.appendChild(addBtn);
+
+        card.appendChild(bottom);
+        grid.appendChild(card);
+    });
+}
+
+async function loadBlinkitProducts(rawQuery=blinkitState.query){
+    const query=String(rawQuery||'').trim()||'grocery';
+    const requestId=++blinkitState.requestId;
+    blinkitState.query=query;
+    blinkitState.loading=true;
+    blinkitState.error='';
+    syncBlinkitChips();
+
+    const loc=getConfiguredLocation();
+    const sub=$('blinkitSubtitle');
+    if(sub)sub.textContent=`Loading Blinkit products for ${loc.label}…`;
+    renderBlinkitCatalog();
+
+    try{
+        const params=new URLSearchParams({
+            q:query,
+            lat:String(loc.lat),
+            lon:String(loc.lon),
+            locationLabel:loc.label,
+            limit:'12'
+        });
+        const res=await fetch(`/api/products/blinkit?${params.toString()}`);
+        const data=await res.json().catch(()=>({}));
+        if(requestId!==blinkitState.requestId)return;
+
+        blinkitState.loading=false;
+        if(!res.ok||!data||data.ok!==true||!Array.isArray(data.products)){
+            blinkitProducts=[];
+            blinkitProductsById.clear();
+            blinkitState.error=(data&&typeof data.error==='string'&&data.error.trim())
+                ?data.error.trim()
+                :`Could not load Blinkit products (HTTP ${res.status}).`;
+            if(sub)sub.textContent='Blinkit API unavailable';
+            renderBlinkitCatalog();
+            return;
+        }
+
+        blinkitProducts=data.products;
+        blinkitProductsById.clear();
+        blinkitProducts.forEach(item=>{
+            if(item&&item.id)blinkitProductsById.set(String(item.id),item);
+        });
+        blinkitState.error='';
+        if(sub){
+            sub.textContent=blinkitProducts.length
+                ?`Showing ${blinkitProducts.length} live Blinkit ${blinkitProducts.length===1?'product':'products'} · ${loc.label}`
+                :`No Blinkit products found for "${query}" · ${loc.label}`;
+        }
+        renderBlinkitCatalog();
+    }catch(err){
+        if(requestId!==blinkitState.requestId)return;
+        blinkitState.loading=false;
+        blinkitProducts=[];
+        blinkitProductsById.clear();
+        blinkitState.error='Could not reach the server to load Blinkit products. Please try again.';
+        if(sub)sub.textContent='Blinkit API unreachable';
+        renderBlinkitCatalog();
+    }
+}
+
+function loadDeliverySettings(){
+    try{
+        if(typeof localStorage==='undefined')return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
+        const raw=localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if(!raw)return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
+        const parsed=JSON.parse(raw);
+        return{
+            locationKey:typeof parsed.locationKey==='string'?parsed.locationKey:'bengaluru',
+            platform:typeof parsed.platform==='string'&&parsed.platform?parsed.platform:'BlinkIt',
+            customLat:Number.isFinite(Number(parsed.customLat))?Number(parsed.customLat):12.9021,
+            customLon:Number.isFinite(Number(parsed.customLon))?Number(parsed.customLon):77.6639
+        };
+    }catch(e){
+        return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
+    }
+}
+
+function saveDeliverySettings(){
+    try{
+        if(typeof localStorage==='undefined')return;
+        const locSel=$('deliveryLocationSelect');
+        const platSel=$('qcPlatformSelect');
+        const latInp=$('customLatInput');
+        const lonInp=$('customLonInput');
+        const state={
+            locationKey:locSel?locSel.value:'bengaluru',
+            platform:platSel?platSel.value:'BlinkIt',
+            customLat:latInp&&latInp.value?Number(latInp.value):12.9021,
+            customLon:lonInp&&lonInp.value?Number(lonInp.value):77.6639
+        };
+        localStorage.setItem(SETTINGS_STORAGE_KEY,JSON.stringify(state));
+    }catch(e){}
+}
+
+function getConfiguredLocation(){
+    const locSel=$('deliveryLocationSelect');
+    const key=locSel?locSel.value:'bengaluru';
+    if(key==='custom'){
+        const lat=Number($('customLatInput')?.value);
+        const lon=Number($('customLonInput')?.value);
+        if(Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180){
+            return{lat,lon,label:`Custom (${lat.toFixed(4)}, ${lon.toFixed(4)})`};
+        }
+    }
+    return LOCATION_PRESETS[key]||LOCATION_PRESETS.bengaluru;
+}
+
+function getConfiguredPlatform(){
+    const platSel=$('qcPlatformSelect');
+    return platSel&&platSel.value?platSel.value:'BlinkIt';
+}
+
+function formatCartPrice(price){
+    return typeof price==='number'&&Number.isFinite(price)?rupees(price):'Price unavailable';
 }
 
 function renderCart(){
     const items=Object.values(cart);
     $('cartCount').textContent=items.reduce((s,x)=>s+x.qty,0);
     $('cartSubtitle').textContent=items.length?`· ${items.length} ${items.length===1?'item':'items'}`:'· Nothing added yet';
-    $('cartList').innerHTML=items.length?items.map(x=>`<div class="cart-item"><div class="cart-emoji">${x.product.emoji}</div><div class="cart-info"><strong>${x.product.name}</strong><small>${rupees(x.product.price)} · ${x.product.unit}</small></div><div class="qty"><button onclick="changeQty('${x.product.id}',-1)" aria-label="Decrease">−</button><span>${x.qty}</span><button onclick="changeQty('${x.product.id}',1)" aria-label="Increase">+</button></div></div>`).join(''):'<div class="empty">Your cart is waiting for its first item.</div>';
-    const total=items.reduce((s,x)=>s+x.product.price*x.qty,0);
-    $('cartTotal').textContent=rupees(total);
+    const listEl=$('cartList');
+    listEl.innerHTML='';
+    if(!items.length){
+        const empty=document.createElement('div');
+        empty.className='empty';
+        empty.textContent='Your cart is waiting for its first item.';
+        listEl.appendChild(empty);
+    }else{
+        items.forEach(x=>{
+            const row=document.createElement('div');
+            row.className='cart-item';
+
+            const emoji=document.createElement('div');
+            emoji.className='cart-emoji';
+            if(isSafeHttpUrl(x.product.imageUrl)){
+                const img=document.createElement('img');
+                img.src=x.product.imageUrl;
+                img.alt=x.product.name||'Product';
+                img.onerror=()=>{emoji.textContent=x.product.emoji||'🛒';};
+                emoji.appendChild(img);
+            }else{
+                emoji.textContent=x.product.emoji||'🛒';
+            }
+            row.appendChild(emoji);
+
+            const info=document.createElement('div');
+            info.className='cart-info';
+            const title=document.createElement('strong');
+            title.textContent=x.product.name;
+            const sub=document.createElement('small');
+            const platNote=x.product.platform?` · ${x.product.platform}`:'';
+            sub.textContent=`${formatCartPrice(x.product.price)} · ${x.product.unit||'1 unit'}${platNote}`;
+            info.appendChild(title);
+            info.appendChild(sub);
+            row.appendChild(info);
+
+            const qtyBox=document.createElement('div');
+            qtyBox.className='qty';
+            const decBtn=document.createElement('button');
+            decBtn.type='button';
+            decBtn.setAttribute('aria-label','Decrease');
+            decBtn.textContent='−';
+            decBtn.onclick=()=>changeQty(x.product.id,-1);
+            const qtySpan=document.createElement('span');
+            qtySpan.textContent=String(x.qty);
+            const incBtn=document.createElement('button');
+            incBtn.type='button';
+            incBtn.setAttribute('aria-label','Increase');
+            incBtn.textContent='+';
+            incBtn.onclick=()=>changeQty(x.product.id,1);
+            qtyBox.appendChild(decBtn);
+            qtyBox.appendChild(qtySpan);
+            qtyBox.appendChild(incBtn);
+            row.appendChild(qtyBox);
+
+            listEl.appendChild(row);
+        });
+    }
+    const pricedTotal=items.reduce((s,x)=>s+(typeof x.product.price==='number'&&Number.isFinite(x.product.price)?x.product.price*x.qty:0),0);
+    const hasUnpriced=items.some(x=>typeof x.product.price!=='number'||!Number.isFinite(x.product.price));
+    $('cartTotal').textContent=hasUnpriced?(pricedTotal>0?`${rupees(pricedTotal)} + unpriced`:'Price unavailable'):rupees(pricedTotal);
     $('checkoutBtn').disabled=!items.length;
     $('orderSuccess').style.display='none';
 }
@@ -265,42 +1082,113 @@ function clampQty(qty){
     return Math.max(1,Math.min(20,n));
 }
 
-function addProduct(id,qty=1,notify=false){
-    const p=products.find(x=>x.id===id);
-    if(!p)return;
-    const addAmt=clampQty(qty);
-    if(cart[id])cart[id].qty=Math.min(20,cart[id].qty+addAmt);
-    else cart[id]={product:p,qty:addAmt};
-    renderCart();
-    if(notify) {
-        addBubble(`${p.name} added to your cart.`,'bot');
-        showToast(`${p.name} added`);
-        speak(`${p.name} added to your cart`);
+function normalizeCartProduct(productOrId){
+    if(!productOrId)return null;
+    if(typeof productOrId==='string'){
+        const id=productOrId.trim();
+        if(!id)return null;
+        if(cart[id]&&cart[id].product)return cart[id].product;
+        const listed=blinkitProductsById.get(id);
+        return listed?normalizeCartProduct(listed):null;
     }
+    if(typeof productOrId==='object'){
+        const id=typeof productOrId.id==='string'?productOrId.id.trim():'';
+        const name=typeof productOrId.name==='string'?productOrId.name.trim():'';
+        if(!id||!name)return null;
+        const rawAmount=productOrId.price&&typeof productOrId.price==='object'
+            ?productOrId.price.amount
+            :productOrId.price;
+        const parsedPrice=Number(rawAmount);
+        const verifiedPrice=rawAmount!==null&&rawAmount!==undefined&&Number.isFinite(parsedPrice)&&parsedPrice>=0
+            ?parsedPrice
+            :null;
+        const platformName=typeof productOrId.platform==='string'
+            ?productOrId.platform
+            :(productOrId.platform&&typeof productOrId.platform.name==='string'?productOrId.platform.name:'');
+        return{
+            id,
+            name,
+            brand:productOrId.brand&&productOrId.brand!=='Brand not listed'?productOrId.brand:'',
+            unit:String(productOrId.packSize||productOrId.unit||'1 unit').trim()||'1 unit',
+            price:verifiedPrice,
+            emoji:productOrId.emoji||(productOrId.sourceProvider==='quickcommerce'||platformName==='BlinkIt'?'🛒':'🛍️'),
+            platform:platformName||(productOrId.sourceProvider==='quickcommerce'?'BlinkIt':''),
+            imageUrl:isSafeHttpUrl(productOrId.imageUrl)?productOrId.imageUrl:null,
+            productUrl:isSafeHttpUrl(productOrId.productUrl)?productOrId.productUrl:null
+        };
+    }
+    return null;
 }
 
-function setProductQty(id,qty){
-    const p=products.find(x=>x.id===id);
-    if(!p)return;
+function addProduct(productOrId,qty=1,notify=false){
+    const p=normalizeCartProduct(productOrId);
+    if(!p){
+        if(notify){
+            showToast('Could not add item to cart — product data is missing.');
+        }
+        return{updated:false,addedQty:0,product:null,newQty:0};
+    }
+    const id=p.id;
+    const beforeQty=cart[id]?cart[id].qty:0;
+    const addAmt=clampQty(qty);
+    const nextQty=Math.min(20,beforeQty+addAmt);
+    cart[id]={product:p,qty:nextQty};
+    renderCart();
+    const afterQty=cart[id]?cart[id].qty:0;
+    const actuallyUpdated=Boolean(cart[id])&&afterQty>beforeQty;
+    if(notify){
+        if(actuallyUpdated){
+            pulseCartPill();
+            const priceLabel=formatCartPrice(p.price);
+            const confirmMsg=`${p.name} (${priceLabel}) added to your cart.`;
+            addBubble(confirmMsg,'bot');
+            showToast(`${p.name} · ${priceLabel} added`);
+            speak(confirmMsg);
+        }else{
+            showToast(`Maximum quantity (20) reached for ${p.name}`);
+        }
+    }
+    return{updated:actuallyUpdated,addedQty:afterQty-beforeQty,product:p,newQty:afterQty};
+}
+
+function addConfirmedExternalProduct(item){
+    return addProduct(item,1,true);
+}
+
+function setProductQty(idOrProduct,qty){
+    const p=normalizeCartProduct(idOrProduct);
+    if(!p)return{updated:false,removed:false,product:null,newQty:0};
+    const id=p.id;
+    const beforeQty=cart[id]?cart[id].qty:0;
     const n=Math.round(Number(qty));
-    if(!Number.isFinite(n))return;
+    if(!Number.isFinite(n))return{updated:false,removed:false,product:p,newQty:beforeQty};
     if(n<=0){
         delete cart[id];
     }else{
         cart[id]={product:p,qty:Math.min(20,n)};
     }
     renderCart();
+    const afterQty=cart[id]?cart[id].qty:0;
+    return{
+        updated:afterQty!==beforeQty,
+        removed:beforeQty>0&&afterQty===0,
+        product:p,
+        newQty:afterQty
+    };
 }
 
 function removeProduct(id){
-    if(!cart[id])return;
+    if(!cart[id])return false;
     delete cart[id];
     renderCart();
+    return !cart[id];
 }
 
 function clearCart(){
+    const hadItems=Object.keys(cart).length>0;
     Object.keys(cart).forEach(k=>delete cart[k]);
     renderCart();
+    return hadItems&&Object.keys(cart).length===0;
 }
 
 function changeQty(id,d){
@@ -312,27 +1200,48 @@ function changeQty(id,d){
 }
 
 function applyCartActions(actions){
-    if(!Array.isArray(actions)||!actions.length)return false;
-    let changed=false;
+    const summary={changed:false,attempted:false,added:[],updated:[],removed:[],cleared:false,hadAddOrSet:false,errors:[]};
+    if(!Array.isArray(actions)||!actions.length)return summary;
     for(const action of actions){
         if(!action||typeof action!=='object')continue;
+        summary.attempted=true;
         if(action.type==='clear'){
-            clearCart();
-            changed=true;
+            if(clearCart()){
+                summary.changed=true;
+                summary.cleared=true;
+            }else{
+                summary.errors.push('Your cart is already empty.');
+            }
         }else if(action.type==='remove'&&action.productId){
-            if(cart[action.productId]){
-                removeProduct(action.productId);
-                changed=true;
+            const existing=cart[action.productId]?cart[action.productId].product:null;
+            if(removeProduct(action.productId)){
+                summary.changed=true;
+                if(existing)summary.removed.push({name:existing.name,price:existing.price});
+            }else{
+                summary.errors.push(`"${action.productId}" is not in your cart.`);
             }
         }else if(action.type==='add'&&action.productId){
-            addProduct(action.productId,action.quantity||1,false);
-            changed=true;
+            summary.hadAddOrSet=true;
+            const res=addProduct(action.product||action.productId,action.quantity||1,false);
+            if(res.updated&&res.product){
+                summary.changed=true;
+                summary.added.push({name:res.product.name,qty:res.addedQty,totalQty:res.newQty,price:res.product.price});
+            }else{
+                summary.errors.push(res.product?`Maximum quantity (20) reached for ${res.product.name}.`:`Could not find "${action.productId}" in the current product listing.`);
+            }
         }else if(action.type==='set_qty'&&action.productId){
-            setProductQty(action.productId,action.quantity);
-            changed=true;
+            summary.hadAddOrSet=true;
+            const res=setProductQty(action.product||action.productId,action.quantity);
+            if(res.updated&&res.product){
+                summary.changed=true;
+                if(res.removed)summary.removed.push({name:res.product.name,price:res.product.price});
+                else summary.updated.push({name:res.product.name,qty:res.newQty,price:res.product.price});
+            }else{
+                summary.errors.push(res.product?`Quantity for ${res.product.name} was unchanged.`:`Could not find "${action.productId}" in your cart or product listing.`);
+            }
         }
     }
-    return changed;
+    return summary;
 }
 
 function formatTime(date=new Date()){
@@ -351,13 +1260,93 @@ function scrollChatToBottom(){
     if(typeof requestAnimationFrame==='function')requestAnimationFrame(scroll);
 }
 
-function addBubble(text,who='bot'){
+function formatProductPriceLine(price,pricePending){
+    if(price&&price.type==='live'&&typeof price.amount==='number'){
+        const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
+        const mrpPart=typeof price.mrp==='number'&&price.mrp>price.amount?` (MRP ${cur}${price.mrp})`:'';
+        return `Live price: ${cur}${price.amount}${mrpPart} · ${price.source||'QuickCommerceAPI'}`;
+    }
+    if(price&&price.type==='reported'&&typeof price.amount==='number'){
+        const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
+        const datePart=price.lastChecked?` (${price.lastChecked})`:'';
+        return `Price: ${cur}${price.amount} · Open Prices${datePart}`;
+    }
+    if(price&&price.type==='estimated'&&typeof price.amount==='number'){
+        return `Price: ₹${price.amount} · Demo catalogue sample`;
+    }
+    if(pricePending){
+        return 'Price: Checking Open Prices…';
+    }
+    return 'Price: Not reported';
+}
+
+function addBubble(text,who='bot',extraResults=null){
     const b=document.createElement('div');
     b.className='bubble '+who;
     const span=document.createElement('span');
     span.className='bubble-text';
     span.textContent=text;
     b.appendChild(span);
+
+    if(who==='bot'&&Array.isArray(extraResults)&&extraResults.length){
+        const list=document.createElement('div');
+        list.className='search-cards';
+        extraResults.forEach(item=>{
+            const card=document.createElement('div');
+            card.className='search-card';
+
+            const title=document.createElement('div');
+            title.className='search-card-title';
+            title.textContent=`${item.name||'Unnamed product'} · ${item.packSize||'Pack size not specified'}`;
+            card.appendChild(title);
+
+            const meta=document.createElement('div');
+            meta.className='search-card-meta';
+            const src=item.sourceProvider==='quickcommerce'
+                ?(item.platform?.name||'QuickCommerce')
+                :(item.sourceProvider==='demo-catalogue'?'Demo catalogue fallback':'Open Food Facts');
+            const avail=item.availability?.verified
+                ?(item.availability.note||(item.availability.status==='out_of_stock'?'Out of stock':'In stock'))
+                :'Availability unverified';
+            meta.textContent=`${item.brand||'Brand not listed'} · ${src} · ${avail}`;
+            card.appendChild(meta);
+
+            const priceEl=document.createElement('div');
+            priceEl.className='search-card-price'+(item.pricePending?' pending':'');
+            if(item.barcode)priceEl.setAttribute('data-price-barcode',item.barcode);
+            priceEl.textContent=formatProductPriceLine(item.price,Boolean(item.pricePending));
+            card.appendChild(priceEl);
+
+            const actRow=document.createElement('div');
+            actRow.className='search-card-actions';
+
+            if(typeof item.productUrl==='string'&&(item.productUrl.startsWith('https://')||item.productUrl.startsWith('http://'))){
+                const link=document.createElement('a');
+                link.className='search-card-link';
+                link.href=item.productUrl;
+                link.target='_blank';
+                link.rel='noopener noreferrer';
+                link.textContent='View on store ↗';
+                actRow.appendChild(link);
+            }
+
+            const addBtn=document.createElement('button');
+            addBtn.type='button';
+            addBtn.className='search-add-btn';
+            const isOutOfStock=item.availability?.status==='out_of_stock';
+            addBtn.disabled=isOutOfStock;
+            addBtn.textContent=isOutOfStock?'Out of stock':'+ Add to cart';
+            addBtn.onclick=()=>{
+                addConfirmedExternalProduct(item);
+            };
+            actRow.appendChild(addBtn);
+            card.appendChild(actRow);
+
+            list.appendChild(card);
+        });
+        b.appendChild(list);
+    }
+
     const timeStr=formatTime();
     if(timeStr){
         const t=document.createElement('span');
@@ -367,6 +1356,34 @@ function addBubble(text,who='bot'){
     }
     $('chatLog').appendChild(b);
     scrollChatToBottom();
+    return b;
+}
+
+async function enrichBubblePrices(bubbleEl,barcodes){
+    if(!bubbleEl||!Array.isArray(barcodes)||!barcodes.length)return;
+    try{
+        const res=await fetch('/api/products/prices',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({barcodes})
+        });
+        if(!res.ok)return;
+        const data=await res.json().catch(()=>({}));
+        const prices=data&&data.prices&&typeof data.prices==='object'?data.prices:{};
+        const nodes=bubbleEl.querySelectorAll('[data-price-barcode]');
+        nodes.forEach(node=>{
+            const code=node.getAttribute('data-price-barcode');
+            if(!code)return;
+            node.classList.remove('pending');
+            node.textContent=formatProductPriceLine(prices[code]||null,false);
+        });
+    }catch(e){
+        const nodes=bubbleEl.querySelectorAll('[data-price-barcode]');
+        nodes.forEach(node=>{
+            node.classList.remove('pending');
+            node.textContent='Price: Not reported on Open Prices';
+        });
+    }
 }
 
 function showThinking(){
@@ -374,7 +1391,7 @@ function showThinking(){
     const b=document.createElement('div');
     b.id='thinkingBubble';
     b.className='bubble bot thinking';
-    b.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Checking catalogue…</span>';
+    b.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Checking products…</span>';
     $('chatLog').appendChild(b);
     scrollChatToBottom();
 }
@@ -424,14 +1441,26 @@ async function processRequest(raw){
     showThinking();
 
     try{
-        const cartPayload=Object.values(cart).map(x=>({id:x.product.id,qty:x.qty}));
+        const cartPayload=Object.values(cart).map(x=>({
+            id:x.product.id,
+            name:x.product.name,
+            unit:x.product.unit,
+            price:x.product.price,
+            platform:x.product.platform||'',
+            qty:x.qty
+        }));
+        const prefsPayload=preferences.map(p=>({id:p.id,category:p.category,brand:p.brand,product:p.product}));
         const res=await fetch('/api/assistant',{
             method:'POST',
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({
                 message:text,
                 cart:cartPayload,
-                history:conversationHistory.slice(-6)
+                preferences:prefsPayload,
+                visibleProducts:blinkitProducts.slice(0,20),
+                history:conversationHistory.slice(-6),
+                platform:getConfiguredPlatform(),
+                location:getConfiguredLocation()
             })
         });
         const data=await res.json().catch(()=>({}));
@@ -443,15 +1472,42 @@ async function processRequest(raw){
             return;
         }
 
-        const cartChanged=applyCartActions(data.actions);
-        const reply=data.reply||'Updated your cart.';
+        const cartSync=applyCartActions(data.actions);
+        applyPreferenceActions(data.preferenceActions);
+
+        const rawReply=typeof data.reply==='string'?data.reply.trim():'';
+        let reply=rawReply;
+        if(cartSync.attempted&&!cartSync.changed){
+            reply=cartSync.errors[0]||(Array.isArray(data.cartErrors)&&data.cartErrors[0])||'Could not update your cart—no changes were made.';
+        }else if(cartSync.changed&&(cartSync.added.length||cartSync.updated.length)){
+            const missingFromReply=[...cartSync.added,...cartSync.updated].filter(item=>!reply.toLowerCase().includes(item.name.toLowerCase()));
+            if(!reply||missingFromReply.length){
+                const parts=[
+                    ...cartSync.added.map(a=>`${a.name} ×${a.qty} (${formatCartPrice(a.price)})`),
+                    ...cartSync.updated.map(u=>`${u.name} set to ×${u.qty} (${formatCartPrice(u.price)})`)
+                ];
+                reply=reply?`${reply} Confirmed in cart: ${parts.join(', ')}.`:`Confirmed in cart: ${parts.join(', ')}.`;
+            }
+        }else if(!reply){
+            if(Array.isArray(data.cartErrors)&&data.cartErrors.length){
+                reply=data.cartErrors.join(' ');
+            }else{
+                reply='No response received from the assistant. Please try again.';
+            }
+        }
+
         conversationHistory.push({role:'user',text});
         conversationHistory.push({role:'model',text:reply});
         if(conversationHistory.length>12)conversationHistory.splice(0,conversationHistory.length-12);
 
-        addBubble(reply,'bot');
+        const extResults=Array.isArray(data.externalResults)?data.externalResults:[];
+        const pendingBarcodes=Array.isArray(data.pendingPriceBarcodes)?data.pendingPriceBarcodes:[];
+        const botBubble=addBubble(reply,'bot',extResults);
+        if(pendingBarcodes.length){
+            enrichBubblePrices(botBubble,pendingBarcodes);
+        }
         speak(reply);
-        if(cartChanged){
+        if(cartSync.changed){
             pulseCartPill();
             showToast('Cart updated');
         }
@@ -468,65 +1524,309 @@ async function processRequest(raw){
     }
 }
 
+$('requestForm').addEventListener('click',e=>{if(e.target===$('requestForm'))$('requestInput').focus()});
+$('requestInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.preventDefault()});
 $('requestForm').addEventListener('submit',e=>{e.preventDefault();processRequest($('requestInput').value)});
 document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>processRequest(b.dataset.request)));
 
 $('checkoutBtn').addEventListener('click',()=>{
-    const total=Object.values(cart).reduce((s,x)=>s+x.product.price*x.qty,0);
+    const items=Object.values(cart);
+    const total=items.reduce((s,x)=>s+(typeof x.product.price==='number'&&Number.isFinite(x.product.price)?x.product.price*x.qty:0),0);
+    const hasUnpriced=items.some(x=>typeof x.product.price!=='number'||!Number.isFinite(x.product.price));
+    const totalLabel=hasUnpriced?(total>0?`${rupees(total)} (plus unpriced items)`:'items without reported prices'):rupees(total);
     $('orderSuccess').style.display='block';
-    $('orderSuccess').querySelector('p').textContent=`Demo order confirmed for ${rupees(total)}. No payment or delivery was made. Thanks for trying Grocery Voice Assistant!`;
+    $('orderSuccess').querySelector('p').textContent=`Demo order confirmed for ${totalLabel}. No payment or delivery was made. Thanks for trying Grocery Voice Assistant!`;
     addBubble('Your demo order is placed. No payment was taken.','bot');
     speak('Your demo order is placed. No payment was taken.');
     $('orderSuccess').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
-function startVoice(){
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){
-        showToast('Voice input is not supported in this browser. Please type your request.');
-        $('voiceHint').textContent='Voice input unavailable here — use the text box below.';
-        return;
-    }
-    if(listening){
-        recognition&&recognition.stop();
-        return;
-    }
-    recognition=new SR();
-    recognition.lang='en-IN';
-    recognition.interimResults=false;
-    recognition.maxAlternatives=1;
-    recognition.onstart=()=>{
-        listening=true;
-        $('micBtn').classList.add('listening');
-        $('voiceStatus').textContent='● Listening';
-        $('voiceTitle').textContent='Listening…';
-        $('voiceHint').textContent='Speak your grocery request clearly';
-    };
-    recognition.onresult=e=>{
-        const transcript=e.results[0][0].transcript;
-        $('requestInput').value=transcript;
-        processRequest(transcript);
-    };
-    recognition.onerror=e=>{
-        showToast(e.error==='not-allowed'?'Please allow microphone access.':'Could not hear that. Try again or type.');
-    };
-    recognition.onend=()=>{
-        listening=false;
-        $('micBtn').classList.remove('listening');
-        $('voiceStatus').textContent='● Ready';
-        $('voiceTitle').textContent='Tap to speak';
-        $('voiceHint').textContent='Try “Add milk and dosa ingredients for four”';
-    };
-    try{
-        recognition.start();
-    }catch(e){
-        showToast('Voice is busy. Try again in a moment.');
+function resetVoiceUI(hintText='Try “Add milk and dosa ingredients for four”'){
+    listening=false;
+    $('micBtn').disabled=isTranscribing;
+    $('micBtn').classList.remove('listening');
+    $('micBtn').setAttribute('aria-label','Start voice recording');
+    $('voiceStatus').textContent=isTranscribing?'● Transcribing…':(isProcessing?'● Thinking…':'● Ready');
+    $('voiceTitle').textContent=isTranscribing?'Transcribing audio…':'Tap to speak';
+    $('voiceHint').textContent=hintText;
+}
+
+function cleanupMediaStream(){
+    clearTimeout(recordingTimer);
+    recordingTimer=null;
+    if(mediaStream){
+        mediaStream.getTracks().forEach(track=>{
+            try{track.stop();}catch(e){}
+        });
+        mediaStream=null;
     }
 }
 
+function pickSupportedAudioMimeType(){
+    if(typeof MediaRecorder==='undefined'||typeof MediaRecorder.isTypeSupported!=='function')return '';
+    const candidates=[
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus',
+        'audio/ogg',
+        'audio/mp4'
+    ];
+    for(const type of candidates){
+        try{
+            if(MediaRecorder.isTypeSupported(type))return type;
+        }catch(e){}
+    }
+    return '';
+}
+
+function audioExtensionForMime(mimeType){
+    const base=String(mimeType||'').toLowerCase().split(';')[0].trim();
+    if(base.includes('ogg'))return 'ogg';
+    if(base.includes('mp4')||base.includes('m4a'))return 'mp4';
+    if(base.includes('wav'))return 'wav';
+    if(base.includes('mpeg')||base.includes('mp3'))return 'mp3';
+    if(base.includes('flac'))return 'flac';
+    return 'webm';
+}
+
+async function transcribeAudioBlob(blob){
+    if(!blob||blob.size<100){
+        const msg='No audio was captured. Tap the mic, speak clearly, then tap to stop.';
+        showToast(msg);
+        resetVoiceUI(msg);
+        return;
+    }
+
+    isTranscribing=true;
+    resetVoiceUI('Converting your speech to text…');
+
+    try{
+        const formData=new FormData();
+        const ext=audioExtensionForMime(blob.type);
+        formData.append('file',blob,`recording.${ext}`);
+
+        const res=await fetch('/api/speech/transcribe',{
+            method:'POST',
+            body:formData
+        });
+        const data=await res.json().catch(()=>({}));
+
+        if(!res.ok){
+            const errMsg=data.error||`Transcription failed (${res.status})`;
+            showToast(errMsg);
+            isTranscribing=false;
+            resetVoiceUI(errMsg);
+            return;
+        }
+
+        const transcript=typeof data.text==='string'?data.text.trim():'';
+        isTranscribing=false;
+
+        if(!transcript){
+            const emptyMsg='No speech detected. Please try again or type your request.';
+            showToast(emptyMsg);
+            resetVoiceUI(emptyMsg);
+            return;
+        }
+
+        const input=$('requestInput');
+        input.value=transcript;
+        if(typeof input.focus==='function')input.focus();
+        resetVoiceUI('Transcript ready — review and press Enter or click Add ↗');
+        showToast('Transcript ready to review');
+    }catch(err){
+        isTranscribing=false;
+        const netMsg='Could not reach the transcription server. Please check your connection.';
+        showToast(netMsg);
+        resetVoiceUI(netMsg);
+    }
+}
+
+async function startVoice(){
+    if(isTranscribing)return;
+
+    if(listening&&mediaRecorder){
+        try{
+            if(mediaRecorder.state==='recording'){
+                mediaRecorder.stop();
+            }
+        }catch(e){
+            cleanupMediaStream();
+            resetVoiceUI();
+        }
+        return;
+    }
+
+    if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'||typeof MediaRecorder==='undefined'){
+        const unsupported='Audio recording is not supported in this browser. Please type your request.';
+        showToast(unsupported);
+        resetVoiceUI(unsupported);
+        return;
+    }
+
+    try{
+        mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    }catch(err){
+        cleanupMediaStream();
+        const name=err&&err.name?err.name:'';
+        const msg=(name==='NotAllowedError'||name==='PermissionDeniedError')
+            ?'Microphone permission denied. Please allow microphone access or type below.'
+            :(name==='NotFoundError'||name==='DevicesNotFoundError')
+                ?'No microphone found on this device. Please type your request below.'
+                :'Could not access your microphone. Please check permissions and try again.';
+        showToast(msg);
+        resetVoiceUI(msg);
+        return;
+    }
+
+    try{
+        const preferredMime=pickSupportedAudioMimeType();
+        mediaRecorder=preferredMime
+            ?new MediaRecorder(mediaStream,{mimeType:preferredMime})
+            :new MediaRecorder(mediaStream);
+        audioChunks=[];
+
+        mediaRecorder.ondataavailable=e=>{
+            if(e.data&&e.data.size>0){
+                audioChunks.push(e.data);
+            }
+        };
+
+        mediaRecorder.onerror=()=>{
+            const rec=mediaRecorder;
+            mediaRecorder=null;
+            if(rec){
+                rec.onstop=null;
+                try{if(rec.state==='recording')rec.stop();}catch(e){}
+            }
+            cleanupMediaStream();
+            audioChunks=[];
+            const msg='Microphone recording error. Please try again or type below.';
+            showToast(msg);
+            resetVoiceUI(msg);
+        };
+
+        mediaRecorder.onstop=()=>{
+            const mimeType=(mediaRecorder&&mediaRecorder.mimeType)||preferredMime||'audio/webm';
+            const chunks=audioChunks.slice();
+            audioChunks=[];
+            mediaRecorder=null;
+            cleanupMediaStream();
+            listening=false;
+            const blob=new Blob(chunks,{type:mimeType});
+            transcribeAudioBlob(blob);
+        };
+
+        mediaRecorder.start(250);
+        listening=true;
+        $('micBtn').classList.add('listening');
+        $('micBtn').setAttribute('aria-label','Stop voice recording');
+        $('voiceStatus').textContent='● Recording';
+        $('voiceTitle').textContent='Listening… tap to stop';
+        $('voiceHint').textContent='Speak clearly, then tap the mic again when done';
+
+        recordingTimer=setTimeout(()=>{
+            if(listening&&mediaRecorder&&mediaRecorder.state==='recording'){
+                mediaRecorder.stop();
+            }
+        },60000);
+    }catch(err){
+        cleanupMediaStream();
+        mediaRecorder=null;
+        audioChunks=[];
+        const msg='Unable to start audio recording. Please try again or type below.';
+        showToast(msg);
+        resetVoiceUI(msg);
+    }
+}
+
+function initDeliveryControls(){
+    const saved=loadDeliverySettings();
+    const locSel=$('deliveryLocationSelect');
+    const platSel=$('qcPlatformSelect');
+    const customRow=$('customLocationRow');
+    const latInp=$('customLatInput');
+    const lonInp=$('customLonInput');
+
+    if(latInp)latInp.value=String(saved.customLat);
+    if(lonInp)lonInp.value=String(saved.customLon);
+    if(locSel){
+        locSel.value=saved.locationKey;
+        const syncCustomRow=()=>{
+            if(customRow)customRow.classList.toggle('visible',locSel.value==='custom');
+        };
+        syncCustomRow();
+        locSel.addEventListener('change',()=>{
+            syncCustomRow();
+            saveDeliverySettings();
+            loadBlinkitProducts(blinkitState.query);
+        });
+    }
+    if(platSel){
+        platSel.value=saved.platform;
+        platSel.addEventListener('change',saveDeliverySettings);
+    }
+    if(latInp)latInp.addEventListener('change',()=>{saveDeliverySettings();loadBlinkitProducts(blinkitState.query);});
+    if(lonInp)lonInp.addEventListener('change',()=>{saveDeliverySettings();loadBlinkitProducts(blinkitState.query);});
+
+    if(typeof fetch==='function'){
+        fetch('/api/config/status')
+            .then(r=>r.ok?r.json():null)
+            .then(cfg=>{
+                if(!cfg)return;
+                if(Array.isArray(cfg.supportedPlatforms)&&cfg.supportedPlatforms.length&&platSel){
+                    const current=platSel.value;
+                    const groceryPlats=cfg.supportedPlatforms.filter(p=>['BlinkIt','Zepto','Swiggy','BigBasket','DMart','JioMart','Minutes'].includes(p));
+                    if(groceryPlats.length){
+                        platSel.innerHTML='';
+                        groceryPlats.forEach(p=>{
+                            const opt=document.createElement('option');
+                            opt.value=p;
+                            opt.textContent=p;
+                            platSel.appendChild(opt);
+                        });
+                        platSel.value=groceryPlats.includes(current)?current:groceryPlats[0];
+                    }
+                }
+                const missing=[];
+                if(!cfg.quickCommerceConfigured)missing.push('QUICKCOMMERCE_API_KEY');
+                if(!cfg.geminiConfigured)missing.push('GEMINI_API_KEY');
+                if(missing.length){
+                    const noteEl=document.querySelector('.chat-panel .note');
+                    if(noteEl){
+                        noteEl.textContent=`Set ${missing.join(' / ')} on the server to enable live Blinkit products and AI chat.`;
+                    }
+                }
+            })
+            .catch(()=>{});
+    }
+}
+
+function initBlinkitStorefront(){
+    const form=$('blinkitSearchForm');
+    const inp=$('blinkitSearchInput');
+    if(form&&inp){
+        form.addEventListener('submit',e=>{
+            e.preventDefault();
+            loadBlinkitProducts(inp.value||'grocery');
+        });
+    }
+    document.querySelectorAll('[data-blinkit-query]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const q=btn.getAttribute('data-blinkit-query')||'grocery';
+            if(inp)inp.value=q==='grocery'?'':q;
+            loadBlinkitProducts(q);
+        });
+    });
+}
+
 $('micBtn').addEventListener('click',startVoice);
-renderCatalog();
+initDeliveryControls();
+initBlinkitStorefront();
+renderPreferences();
+setKitchenTab('catalog');
 renderCart();
+loadBlinkitProducts('grocery');
 
 </script>
 </body>

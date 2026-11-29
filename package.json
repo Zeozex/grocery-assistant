@@ -7,11 +7,12 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check catalog.js",
-    "lint": "node --check server.js && node --check catalog.js"
+    "build": "node --check server.js && node --check catalog.js && node --check providers/types.js && node --check providers/quickCommerceProvider.js && node --check providers/demoCatalogueProvider.js && node --check providers/openFoodFactsProvider.js && node --check providers/openPricesProvider.js && node --check providers/productSearchService.js",
+    "lint": "node --check server.js && node --check catalog.js && node --check providers/types.js && node --check providers/quickCommerceProvider.js && node --check providers/demoCatalogueProvider.js && node --check providers/openFoodFactsProvider.js && node --check providers/openPricesProvider.js && node --check providers/productSearchService.js"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
   }
 }
