@@ -216,7 +216,7 @@ function sanitizeVisibleProducts(rawProducts) {
 
 function isRestrictedShoppingItem(text) {
   const value = String(text || '').toLowerCase();
-  return /\\b(?:firearms?|guns?|ammunition|ammo|weapons?|explosives?|bombs?|dangerous knives|switchblades?|tasers?|pepper spray|narcotics?|recreational drugs?|cannabis|marijuana|thc|vapes?|nicotine|alcohol|liquor|beer|wine|gambling|sports betting|casino|prediction markets)\\b/i.test(value);
+  return /\b(?:firearms?|guns?|ammunition|ammo|weapons?|explosives?|bombs?|dangerous knives|switchblades?|tasers?|pepper spray|narcotics?|recreational drugs?|cannabis|marijuana|thc|vapes?|nicotine|alcohol|liquor|beer|wine|gambling|sports betting|casino|prediction markets)\b/i.test(value);
 }
 
 export function validateActions(rawActions) {
