@@ -321,11 +321,12 @@ footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
    <div class="prefs-card" id="prefsCard"></div>
   </div>
  </div>
- <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><button class="checkout" id="checkoutBtn" type="button" disabled>Place demo order →</button><div class="order-success" id="orderSuccess"><strong>Order placed! 🎉</strong><p>Your demo order is confirmed. This is a simulated checkout—no payment or delivery was made.</p></div></div>
+ <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div></div>
 </section>
 <footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
 </div><div class="toast" id="toast"></div>
 <script>
+const API_BASE='https://grocery-assistant-dc2b.onrender.com';
 let blinkitProducts=[];
 const blinkitProductsById=new Map();
 const blinkitState={query:'grocery',loading:false,error:'',requestId:0};
@@ -912,7 +913,7 @@ async function loadBlinkitProducts(rawQuery=blinkitState.query){
             locationLabel:loc.label,
             limit:'12'
         });
-        const res=await fetch(`/api/products/blinkit?${params.toString()}`);
+        const res=await fetch(`${API_BASE}/api/products/blinkit?${params.toString()}`);
         const data=await res.json().catch(()=>({}));
         if(requestId!==blinkitState.requestId)return;
 
@@ -1072,8 +1073,6 @@ function renderCart(){
     const pricedTotal=items.reduce((s,x)=>s+(typeof x.product.price==='number'&&Number.isFinite(x.product.price)?x.product.price*x.qty:0),0);
     const hasUnpriced=items.some(x=>typeof x.product.price!=='number'||!Number.isFinite(x.product.price));
     $('cartTotal').textContent=hasUnpriced?(pricedTotal>0?`${rupees(pricedTotal)} + unpriced`:'Price unavailable'):rupees(pricedTotal);
-    $('checkoutBtn').disabled=!items.length;
-    $('orderSuccess').style.display='none';
 }
 
 function clampQty(qty){
@@ -1362,7 +1361,7 @@ function addBubble(text,who='bot',extraResults=null){
 async function enrichBubblePrices(bubbleEl,barcodes){
     if(!bubbleEl||!Array.isArray(barcodes)||!barcodes.length)return;
     try{
-        const res=await fetch('/api/products/prices',{
+        const res=await fetch(`${API_BASE}/api/products/prices`,{
             method:'POST',
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({barcodes})
@@ -1450,7 +1449,7 @@ async function processRequest(raw){
             qty:x.qty
         }));
         const prefsPayload=preferences.map(p=>({id:p.id,category:p.category,brand:p.brand,product:p.product}));
-        const res=await fetch('/api/assistant',{
+        const res=await fetch(`${API_BASE}/api/assistant`,{
             method:'POST',
             headers:{'Content-Type':'application/json'},
             body:JSON.stringify({
@@ -1529,18 +1528,6 @@ $('requestInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isCompos
 $('requestForm').addEventListener('submit',e=>{e.preventDefault();processRequest($('requestInput').value)});
 document.querySelectorAll('[data-request]').forEach(b=>b.addEventListener('click',()=>processRequest(b.dataset.request)));
 
-$('checkoutBtn').addEventListener('click',()=>{
-    const items=Object.values(cart);
-    const total=items.reduce((s,x)=>s+(typeof x.product.price==='number'&&Number.isFinite(x.product.price)?x.product.price*x.qty:0),0);
-    const hasUnpriced=items.some(x=>typeof x.product.price!=='number'||!Number.isFinite(x.product.price));
-    const totalLabel=hasUnpriced?(total>0?`${rupees(total)} (plus unpriced items)`:'items without reported prices'):rupees(total);
-    $('orderSuccess').style.display='block';
-    $('orderSuccess').querySelector('p').textContent=`Demo order confirmed for ${totalLabel}. No payment or delivery was made. Thanks for trying Grocery Voice Assistant!`;
-    addBubble('Your demo order is placed. No payment was taken.','bot');
-    speak('Your demo order is placed. No payment was taken.');
-    $('orderSuccess').scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-
 function resetVoiceUI(hintText='Try “Add milk and dosa ingredients for four”'){
     listening=false;
     $('micBtn').disabled=isTranscribing;
@@ -1605,7 +1592,7 @@ async function transcribeAudioBlob(blob){
         const ext=audioExtensionForMime(blob.type);
         formData.append('file',blob,`recording.${ext}`);
 
-        const res=await fetch('/api/speech/transcribe',{
+        const res=await fetch(`${API_BASE}/api/speech/transcribe`,{
             method:'POST',
             body:formData
         });
@@ -1770,7 +1757,7 @@ function initDeliveryControls(){
     if(lonInp)lonInp.addEventListener('change',()=>{saveDeliverySettings();loadBlinkitProducts(blinkitState.query);});
 
     if(typeof fetch==='function'){
-        fetch('/api/config/status')
+        fetch(`${API_BASE}/api/config/status`)
             .then(r=>r.ok?r.json():null)
             .then(cfg=>{
                 if(!cfg)return;
