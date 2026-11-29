@@ -335,6 +335,8 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
      <button type="button" class="blinkit-chip" data-blinkit-query="rice dal">Rice &amp; Dal</button>
      <button type="button" class="blinkit-chip" data-blinkit-query="butter cheese">Butter &amp; Cheese</button>
      <button type="button" class="blinkit-chip" data-blinkit-query="vegetables">Vegetables</button>
+     <button type="button" class="blinkit-chip" data-store-search="Amazon India">Search Amazon ↗</button>
+     <button type="button" class="blinkit-chip" data-store-search="Blinkit">Open Blinkit search ↗</button>
     </div>
    </div>
    <div class="catalog" id="catalog"></div>
@@ -1393,33 +1395,6 @@ function addBubble(text,who='bot',extraResults=null){
     return b;
 }
 
-async function enrichBubblePrices(bubbleEl,barcodes){
-    if(!bubbleEl||!Array.isArray(barcodes)||!barcodes.length)return;
-    try{
-        const res=await fetch(`${API_BASE}/api/products/prices`,{
-            method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({barcodes})
-        });
-        if(!res.ok)return;
-        const data=await res.json().catch(()=>({}));
-        const prices=data&&data.prices&&typeof data.prices==='object'?data.prices:{};
-        const nodes=bubbleEl.querySelectorAll('[data-price-barcode]');
-        nodes.forEach(node=>{
-            const code=node.getAttribute('data-price-barcode');
-            if(!code)return;
-            node.classList.remove('pending');
-            node.textContent=formatProductPriceLine(prices[code]||null,false);
-        });
-    }catch(e){
-        const nodes=bubbleEl.querySelectorAll('[data-price-barcode]');
-        nodes.forEach(node=>{
-            node.classList.remove('pending');
-            node.textContent='Price: Not reported on Open Prices';
-        });
-    }
-}
-
 function showThinking(){
     hideThinking();
     const b=document.createElement('div');
@@ -1536,11 +1511,7 @@ async function processRequest(raw){
         if(conversationHistory.length>12)conversationHistory.splice(0,conversationHistory.length-12);
 
         const extResults=Array.isArray(data.externalResults)?data.externalResults:[];
-        const pendingBarcodes=Array.isArray(data.pendingPriceBarcodes)?data.pendingPriceBarcodes:[];
         const botBubble=addBubble(reply,'bot',extResults);
-        if(pendingBarcodes.length){
-            enrichBubblePrices(botBubble,pendingBarcodes);
-        }
         speak(reply);
         if(cartSync.changed){
             pulseCartPill();
@@ -1826,7 +1797,15 @@ function initDeliveryControls(){
 }
 
 function initCustomItemForm(){const form=$('customItemForm');if(form)form.addEventListener('submit',addCustomCartItem);const notes=$('preferenceNotes');const save=$('savePreferenceNotes');if(save)save.addEventListener('click',()=>{preferenceNotes=String(notes&&notes.value||'').trim().slice(0,2000);try{localStorage.setItem(PREF_NOTES_KEY,preferenceNotes);}catch(e){}showToast('Shopping guidance saved');});}
+function openStoreSearch(store){
+    const query=String($('blinkitSearchInput')&&$('blinkitSearchInput').value||blinkitState.query||'').trim();
+    if(!query||query==='grocery'){showToast('Enter a product to search in the selected store.');$('blinkitSearchInput')&&$('blinkitSearchInput').focus();return;}
+    const q=encodeURIComponent(query);
+    const urls={'Amazon India':`https://www.amazon.in/s?k=${q}`,'Blinkit':`https://blinkit.com/s/?q=${q}`};
+    const url=urls[store];if(url)window.open(url,'_blank','noopener,noreferrer');
+}
 function initBlinkitStorefront(){
+    document.querySelectorAll('[data-store-search]').forEach(btn=>btn.addEventListener('click',()=>openStoreSearch(btn.getAttribute('data-store-search'))));
     const form=$('blinkitSearchForm');
     const inp=$('blinkitSearchInput');
     if(form&&inp){
