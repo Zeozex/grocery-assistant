@@ -6,7 +6,6 @@ import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { PRODUCTS, PRODUCT_MAP } from './catalog.js';
 import { ProductSearchService } from './providers/productSearchService.js';
 import { OpenFoodFactsProvider } from './providers/openFoodFactsProvider.js';
-import { OpenPricesProvider } from './providers/openPricesProvider.js';
 import { DemoCatalogueProvider } from './providers/demoCatalogueProvider.js';
 import {
   QuickCommerceProvider,
@@ -65,7 +64,6 @@ const productSearchService = new ProductSearchService();
 productSearchService.registerProductProvider(quickCommerceProvider);
 productSearchService.registerProductProvider(new OpenFoodFactsProvider());
 productSearchService.registerProductProvider(new DemoCatalogueProvider());
-productSearchService.registerPriceProvider(new OpenPricesProvider());
 
 const allowedOrigins = new Set([
   'https://zeozex.github.io',
@@ -243,7 +241,22 @@ export function validateActions(rawActions) {
         continue;
       }
       const quantity = Math.max(1, Math.min(20, rounded));
-      valid.push({ type, productId, quantity });
+      if (type === 'add' && !PRODUCT_MAP.has(productId) && typeof act.name === 'string' && act.name.trim()) {
+        const customSlug = `${act.brand || ''}-${act.name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 54);
+        const rawPrice = act.price;
+        const customPrice = rawPrice !== null && rawPrice !== undefined && rawPrice !== '' && Number.isFinite(Number(rawPrice)) && Number(rawPrice) >= 0 ? Number(rawPrice) : null;
+        valid.push({
+          type, productId: productId || `custom-${customSlug || 'item'}`, quantity,
+          name: act.name.trim().slice(0, 120),
+          ...(typeof act.brand === 'string' && act.brand.trim() ? { brand: act.brand.trim().slice(0, 80) } : {}),
+          ...(typeof act.unit === 'string' && act.unit.trim() ? { unit: act.unit.trim().slice(0, 60) } : {}),
+          price: customPrice,
+          ...(typeof act.platform === 'string' && act.platform.trim() ? { platform: act.platform.trim().slice(0, 40) } : {}),
+          ...(typeof act.productUrl === 'string' && act.productUrl.trim() ? { productUrl: sanitizeHttpUrl(act.productUrl) } : {}),
+        });
+      } else {
+        valid.push({ type, productId, quantity });
+      }
     }
   }
   return valid;
@@ -786,11 +799,11 @@ export function formatProductSearchReply(criteria, searchOutput) {
     priceDesc = `live price ${cur}${top.price.amount}${top.price.mrp ? ` (MRP ${cur}${top.price.mrp})` : ''}`;
   } else if (top.price?.type === 'reported' && typeof top.price.amount === 'number') {
     const cur = top.price.currency === 'INR' ? '₹' : `${top.price.currency || ''} `;
-    priceDesc = `reported price ${cur}${top.price.amount} (Open Prices, checked ${top.price.lastChecked || 'recently'})`;
+    priceDesc = `reported price ${cur}${top.price.amount} (reported source, checked ${top.price.lastChecked || 'recently'})`;
   } else if (top.price?.type === 'estimated' && typeof top.price.amount === 'number') {
     priceDesc = `sample demo price ₹${top.price.amount}`;
   } else if (top.pricePending) {
-    priceDesc = 'checking Open Prices in the background';
+    priceDesc = 'checking price data in the background';
   } else {
     priceDesc = 'price unavailable';
   }
@@ -962,33 +975,6 @@ app.get('/api/products/search', async (req, res) => {
     });
   } catch (err) {
     return res.status(502).json({ error: `Product search failed: ${err?.message || 'Unknown error'}` });
-  }
-});
-
-app.post('/api/products/prices', async (req, res) => {
-  const rawBarcodes = Array.isArray(req.body?.barcodes) ? req.body.barcodes : [];
-  const barcodes = [...new Set(
-    rawBarcodes
-      .map((b) => String(b || '').replace(/\D/g, ''))
-      .filter((b) => /^\d{8,14}$/.test(b))
-  )].slice(0, 5);
-
-  if (!barcodes.length) {
-    return res.json({ prices: {}, durationMs: 0 });
-  }
-
-  const t0 = performance.now();
-  try {
-    const prices = await productSearchService.enrichPrices(barcodes);
-    return res.json({
-      prices,
-      durationMs: Math.round(performance.now() - t0),
-    });
-  } catch {
-    return res.json({
-      prices: {},
-      durationMs: Math.round(performance.now() - t0),
-    });
   }
 });
 
