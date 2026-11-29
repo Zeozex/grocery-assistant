@@ -665,8 +665,8 @@ CORE CONVERSATION & TOOL RULES:
 6. Never invent products, brands, pack sizes, prices, stock availability, or real orders/payments.
 7. Understand English and common Indian grocery terms (doodh=milk, dahi=curd, chawal=rice, pyaaz=onion, aloo=potato, kela=banana, namak=salt, cheeni=sugar, dosai=dosa).
 8. Serving-size scaling & budget carts:
-   - For "ingredients for N people", scale catalog pack sizes sensibly (e.g., 1 kg Dosa Batter ~4 people; Onion/Tomato 500 g ~4 people) before calling update_cart.
-   - For "cart under N rupees", curate practical catalog items whose exact sum (including kept cart items) is strictly <= budget before calling update_cart.
+   - For "ingredients for N people", scale known pack sizes sensibly and state assumptions.
+   - For "cart under N rupees", calculate using known exact prices only. If any kept item is unpriced, say the total cannot be guaranteed under budget until its price is supplied; never treat an unpriced item as ₹0.
 9. Respect the user's saved shopping guidance and Preferences List as context, not cart instructions. Preferences never auto-add products. Ask a concise follow-up only when a missing detail is essential; otherwise make sensible, clearly stated assumptions and let the user edit.
 10. The cart is a planning list, not checkout. Never claim an order, payment, delivery, or retailer cart has been placed. Product/store links open the retailer separately.
 11. If asked for Amazon or another retailer not connected to a live API, do not claim live catalog/price/stock access. You may create a custom list item and provide a retailer search link.
@@ -1020,6 +1020,8 @@ export async function runAssistantTurn({
   deliveryLocation = sanitizeDeliveryLocation(null),
 }) {
   const cartTotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
+  const hasUnpricedCartItems = cartItems.some((item) => item.price === null || item.price === undefined);
+  const cartTotalLabel = hasUnpricedCartItems ? `₹${cartTotal} priced subtotal + unpriced items` : `₹${cartTotal}`;
   const cartSummary = cartItems.length
     ? cartItems
         .map((i) => `${i.id}: ${i.name} x${i.qty} (${i.price !== null ? `₹${i.subtotal}` : 'price unavailable'})`)
@@ -1039,7 +1041,7 @@ export async function runAssistantTurn({
 
   const currentUserTurn = [
     `[Context] Delivery location: ${deliveryLocation.label} | Preferred quick-commerce platform: ${requestedPlatform}`,
-    `Current cart (${cartItems.length} items, total ₹${cartTotal}): ${cartSummary}`,
+    `Current cart (${cartItems.length} items, ${cartTotalLabel}): ${cartSummary}`,
     `Current kitchen preferences (${preferences.length}):\n${prefsSummary}`,
     `Additional shopping guidance: ${String(preferenceNotes || '').trim().slice(0, 2000) || 'None'}`,
     `Currently displayed Blinkit products (${visibleProducts.length}):\n${visibleSummary}`,
@@ -1280,7 +1282,7 @@ app.post('/api/assistant', async (req, res) => {
     }
     if (status === 429) {
       return res.status(429).json({
-        error: 'Gemini API rate limit reached. Please wait a moment and try again.',
+        error: 'Gemini quota or rate limit reached. If your daily request quota is exhausted, wait for its reset; short retries will not restore it. Check the model quota in AI Studio Usage & Rate Limits.',
       });
     }
     return res.status(status >= 400 && status < 600 ? status : 500).json({
