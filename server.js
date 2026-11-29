@@ -214,6 +214,11 @@ function sanitizeVisibleProducts(rawProducts) {
   return clean;
 }
 
+function isRestrictedShoppingItem(text) {
+  const value = String(text || '').toLowerCase();
+  return /\\b(?:firearms?|guns?|ammunition|ammo|weapons?|explosives?|bombs?|dangerous knives|switchblades?|tasers?|pepper spray|narcotics?|recreational drugs?|cannabis|marijuana|thc|vapes?|nicotine|alcohol|liquor|beer|wine|gambling|sports betting|casino|prediction markets)\\b/i.test(value);
+}
+
 export function validateActions(rawActions) {
   if (!Array.isArray(rawActions)) return [];
   const valid = [];
@@ -226,6 +231,7 @@ export function validateActions(rawActions) {
     }
     const productId = typeof act.productId === 'string' ? act.productId.trim() : '';
     if (!PRODUCT_MAP.has(productId) && !(type === 'add' && typeof act.name === 'string' && act.name.trim())) continue;
+    if (type === 'add' && !PRODUCT_MAP.has(productId) && isRestrictedShoppingItem(act.name)) continue;
 
     if (type === 'remove') {
       valid.push({ type: 'remove', productId });
@@ -305,6 +311,7 @@ export function validatePreferenceActions(rawPrefActions) {
 }
 
 function buildStoreSearchUrl(platform, query) {
+  if (isRestrictedShoppingItem(query)) return null;
   const q = encodeURIComponent(String(query || '').trim());
   const store = String(platform || '').toLowerCase();
   if (store.includes('amazon')) return `https://www.amazon.in/s?k=${q}`;
@@ -440,6 +447,10 @@ export function executeCartOperations(currentCartItems, rawOperations, knownProd
     if (type === 'add') {
       let targetProduct = knownMap.get(productId);
       if (!targetProduct && typeof op.name === 'string' && op.name.trim()) {
+        if (isRestrictedShoppingItem(op.name)) {
+          errors.push('I can help with ordinary everyday shopping items, but not restricted or dangerous products.');
+          continue;
+        }
         const name = op.name.trim().slice(0, 120);
         const brand = typeof op.brand === 'string' ? op.brand.trim().slice(0, 80) : '';
         const unit = typeof op.unit === 'string' && op.unit.trim() ? op.unit.trim().slice(0, 60) : '1 unit';
@@ -659,6 +670,7 @@ CORE CONVERSATION & TOOL RULES:
 9. Respect the user's saved shopping guidance and Preferences List as context, not cart instructions. Preferences never auto-add products. Ask a concise follow-up only when a missing detail is essential; otherwise make sensible, clearly stated assumptions and let the user edit.
 10. The cart is a planning list, not checkout. Never claim an order, payment, delivery, or retailer cart has been placed. Product/store links open the retailer separately.
 11. If asked for Amazon or another retailer not connected to a live API, do not claim live catalog/price/stock access. You may create a custom list item and provide a retailer search link.
+12. Do not search for or add restricted or dangerous product categories; keep shopping assistance to ordinary, age-appropriate consumer goods.
 
 CATALOG (16-ITEM DEMO FALLBACK):
 ${buildCatalogPrompt()}`;
@@ -1099,6 +1111,11 @@ export async function runAssistantTurn({
           },
         });
       } else if (name === 'search_products') {
+        const searchText = [args.query, args.brand, args.productName, args.packSize].filter(Boolean).join(' ');
+        if (isRestrictedShoppingItem(searchText)) {
+          functionResponseParts.push({ functionResponse: { ...(call.id ? { id: call.id } : {}), name: 'search_products', response: { ok: false, error: 'I can help with ordinary everyday shopping items, but not restricted or dangerous products.' } } });
+          continue;
+        }
         const searchPlatform = normalizePlatformName(args.platform || requestedPlatform);
         const searchOutput = await productSearchService.search({
           query: typeof args.query === 'string' ? args.query : message,
