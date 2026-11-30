@@ -21,7 +21,9 @@ function norm(value) {
 }
 export function searchCatalog(query = '', options = {}) {
   const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
-  const brandFilter = norm(options.brand || '');
+  const allBrands=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
+  const inferredBrand=allBrands.find(b=>q.includes(norm(b)));
+  const brandFilter = norm(options.brand || inferredBrand || '');
   const categoryFilter = norm(options.category || '');
   const tokens = q.split(/\\s+/).filter(Boolean);
   const limit = Math.max(1, Math.min(100, Number(options.limit) || 10));
@@ -36,7 +38,8 @@ export function searchCatalog(query = '', options = {}) {
     const aliases = norm((p.search_aliases || []).join(' '));
     const size = norm(p.packSize);
     const hay = norm([name,brand,cat,aliases,size].join(' '));
-    if (brandFilter && brand !== brandFilter && !brand.includes(brandFilter)) continue;
+    if (brandFilter && brand !== brandFilter) continue;
+    if (options.packSize && !norm(p.packSize).includes(norm(options.packSize))) continue;
     if (categoryFilter && !cat.includes(categoryFilter)) continue;
     let score = categoryFilter ? 30 : 0;
     if (name === q) score += 100;
