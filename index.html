@@ -348,7 +348,11 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
 <footer>Grocery Voice Assistant · Offline catalog · Prices and availability are not live</footer>
 </div><div class="toast" id="toast"></div>
 <script>
-const API_BASE='https://grocery-assistant-dc2b.onrender.com';
+
+const API_BASE = window.location.hostname.endsWith('github.io')
+  ? 'https://grocery-assistant-dc2b.onrender.com'
+  : window.location.origin;
+
 let catalogProducts=[];
 let speechRecognition=null;
 const catalogProductsById=new Map();
