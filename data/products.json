@@ -16,7 +16,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "चावल",
+      "Kannada": "ಅಕ್ಕಿ",
+      "Tamil": "அரிசி",
+      "Telugu": "బియ్యం",
+      "Malayalam": "അരി",
+      "Marathi": "तांदूळ",
+      "Bengali": "চাল",
+      "Gujarati": "ચોખા",
+      "Punjabi": "ਚੌਲ"
+    },
     "search_aliases": [
       "rice",
       "chawal",
@@ -56,7 +66,11 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "sona masoori rice",
@@ -67,8 +81,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 2,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sona masoori rice",
@@ -124,7 +138,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu"
+    ],
     "language_names": {},
     "search_aliases": [
       "ponni rice"
@@ -132,8 +148,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 4,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ponni rice"
@@ -155,7 +171,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "idli rice"
@@ -163,8 +184,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 5,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "idli rice"
@@ -248,7 +269,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "matta rice"
@@ -256,8 +279,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "matta rice"
@@ -440,7 +463,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "ragi flour"
@@ -448,8 +473,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ragi flour"
@@ -471,7 +496,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra",
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "jowar flour"
@@ -479,8 +507,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "jowar flour"
@@ -502,7 +530,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Rajasthan",
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "bajra flour"
@@ -510,8 +541,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "bajra flour"
@@ -626,7 +657,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Madhya Pradesh",
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "poha"
@@ -634,8 +668,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "poha"
@@ -937,7 +971,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "अरहर दाल",
+      "Kannada": "ತೊಗರಿ ಬೇಳೆ",
+      "Tamil": "துவரம் பருப்பு",
+      "Telugu": "కందిపప్పు",
+      "Malayalam": "തുവരപ്പരിപ്പ്",
+      "Marathi": "तूर डाळ",
+      "Bengali": "অড়হর ডাল",
+      "Gujarati": "તુવેર દાળ",
+      "Punjabi": "ਤੂਰ ਦਾਲ"
+    },
     "search_aliases": [
       "toor dal",
       "arhar dal",
@@ -1831,7 +1875,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "दही",
+      "Kannada": "ಮೊಸರು",
+      "Tamil": "தயிர்",
+      "Telugu": "పెరుగు",
+      "Malayalam": "തൈര്",
+      "Marathi": "दही",
+      "Bengali": "দই",
+      "Gujarati": "દહીં",
+      "Punjabi": "ਦਹੀਂ"
+    },
     "search_aliases": [
       "curd",
       "dahi",
@@ -2365,7 +2419,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "coconut oil"
@@ -2373,8 +2429,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 25,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "coconut oil"
@@ -5613,7 +5669,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka",
+      "Tamil Nadu",
+      "Kerala",
+      "Andhra Pradesh"
+    ],
     "language_names": {},
     "search_aliases": [
       "filter coffee",
@@ -5622,8 +5683,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "filter coffee",
@@ -7135,7 +7196,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "दही",
+      "Kannada": "ಮೊಸರು",
+      "Tamil": "தயிர்",
+      "Telugu": "పెరుగు",
+      "Malayalam": "തൈര്",
+      "Marathi": "दही",
+      "Bengali": "দই",
+      "Gujarati": "દહીં",
+      "Punjabi": "ਦਹੀਂ"
+    },
     "search_aliases": [
       "curd",
       "dahi",
@@ -7174,7 +7245,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "दही",
+      "Kannada": "ಮೊಸರು",
+      "Tamil": "தயிர்",
+      "Telugu": "పెరుగు",
+      "Malayalam": "തൈര്",
+      "Marathi": "दही",
+      "Bengali": "দই",
+      "Gujarati": "દહીં",
+      "Punjabi": "ਦਹੀਂ"
+    },
     "search_aliases": [
       "curd",
       "dahi",
@@ -7220,8 +7301,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "dosa batter",
@@ -7750,8 +7831,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "nandini curd",
@@ -7785,8 +7866,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "nandini toned milk",
@@ -8493,7 +8574,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "केला",
+      "Kannada": "ಬಾಳೆಹಣ್ಣು",
+      "Tamil": "வாழைப்பழம்",
+      "Telugu": "అరటిపండు",
+      "Malayalam": "വാഴപ്പഴം",
+      "Marathi": "केळे",
+      "Bengali": "কলা",
+      "Gujarati": "કેળું",
+      "Punjabi": "ਕੇਲਾ"
+    },
     "search_aliases": [
       "banana",
       "kela",
@@ -8532,7 +8623,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "केला",
+      "Kannada": "ಬಾಳೆಹಣ್ಣು",
+      "Tamil": "வாழைப்பழம்",
+      "Telugu": "అరటిపండు",
+      "Malayalam": "വാഴപ്പഴം",
+      "Marathi": "केळे",
+      "Bengali": "কলা",
+      "Gujarati": "કેળું",
+      "Punjabi": "ਕੇਲਾ"
+    },
     "search_aliases": [
       "banana",
       "kela",
@@ -8571,7 +8672,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "केला",
+      "Kannada": "ಬಾಳೆಹಣ್ಣು",
+      "Tamil": "வாழைப்பழம்",
+      "Telugu": "అరటిపండు",
+      "Malayalam": "വാഴപ്പഴം",
+      "Marathi": "केळे",
+      "Bengali": "কলা",
+      "Gujarati": "કેળું",
+      "Punjabi": "ਕੇਲਾ"
+    },
     "search_aliases": [
       "banana",
       "kela",
@@ -11214,7 +11325,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "प्याज़",
+      "Kannada": "ಈರುಳ್ಳಿ",
+      "Tamil": "வெங்காயம்",
+      "Telugu": "ఉల్లిపాయ",
+      "Malayalam": "ഉള്ളി",
+      "Marathi": "कांदा",
+      "Bengali": "পেঁয়াজ",
+      "Gujarati": "ડુંગળી",
+      "Punjabi": "ਪਿਆਜ਼"
+    },
     "search_aliases": [
       "onion",
       "pyaaz",
@@ -11253,7 +11374,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "प्याज़",
+      "Kannada": "ಈರುಳ್ಳಿ",
+      "Tamil": "வெங்காயம்",
+      "Telugu": "ఉల్లిపాయ",
+      "Malayalam": "ഉള്ളി",
+      "Marathi": "कांदा",
+      "Bengali": "পেঁয়াজ",
+      "Gujarati": "ડુંગળી",
+      "Punjabi": "ਪਿਆਜ਼"
+    },
     "search_aliases": [
       "onion",
       "pyaaz",
@@ -11292,7 +11423,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "प्याज़",
+      "Kannada": "ಈರುಳ್ಳಿ",
+      "Tamil": "வெங்காயம்",
+      "Telugu": "ఉల్లిపాయ",
+      "Malayalam": "ഉള്ളി",
+      "Marathi": "कांदा",
+      "Bengali": "পেঁয়াজ",
+      "Gujarati": "ડુંગળી",
+      "Punjabi": "ਪਿਆਜ਼"
+    },
     "search_aliases": [
       "onion",
       "pyaaz",
@@ -11796,7 +11937,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "आलू",
+      "Kannada": "ಆಲೂಗಡ್ಡೆ",
+      "Tamil": "உருளைக்கிழங்கு",
+      "Telugu": "బంగాళాదుంప",
+      "Malayalam": "ഉരുളക്കിഴങ്ങ്",
+      "Marathi": "बटाटा",
+      "Bengali": "আলু",
+      "Gujarati": "બટાકા",
+      "Punjabi": "ਆਲੂ"
+    },
     "search_aliases": [
       "potato",
       "aloo",
@@ -11835,7 +11986,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "आलू",
+      "Kannada": "ಆಲೂಗಡ್ಡೆ",
+      "Tamil": "உருளைக்கிழங்கு",
+      "Telugu": "బంగాళాదుంప",
+      "Malayalam": "ഉരുളക്കിഴങ്ങ്",
+      "Marathi": "बटाटा",
+      "Bengali": "আলু",
+      "Gujarati": "બટાકા",
+      "Punjabi": "ਆਲੂ"
+    },
     "search_aliases": [
       "potato",
       "aloo",
@@ -11874,7 +12035,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "आलू",
+      "Kannada": "ಆಲೂಗಡ್ಡೆ",
+      "Tamil": "உருளைக்கிழங்கு",
+      "Telugu": "బంగాళాదుంప",
+      "Malayalam": "ഉരുളക്കിഴങ്ങ്",
+      "Marathi": "बटाटा",
+      "Bengali": "আলু",
+      "Gujarati": "બટાકા",
+      "Punjabi": "ਆਲੂ"
+    },
     "search_aliases": [
       "potato",
       "aloo",
@@ -12564,7 +12735,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "टमाटर",
+      "Kannada": "ಟೊಮೇಟೊ",
+      "Tamil": "தக்காளி",
+      "Telugu": "టమాటా",
+      "Malayalam": "തക്കാളി",
+      "Marathi": "टोमॅटो",
+      "Bengali": "টমেটো",
+      "Gujarati": "ટામેટા",
+      "Punjabi": "ਟਮਾਟਰ"
+    },
     "search_aliases": [
       "tomato",
       "tamatar",
@@ -12603,7 +12784,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "टमाटर",
+      "Kannada": "ಟೊಮೇಟೊ",
+      "Tamil": "தக்காளி",
+      "Telugu": "టమాటా",
+      "Malayalam": "തക്കാളി",
+      "Marathi": "टोमॅटो",
+      "Bengali": "টমেটো",
+      "Gujarati": "ટામેટા",
+      "Punjabi": "ਟਮਾਟਰ"
+    },
     "search_aliases": [
       "tomato",
       "tamatar",
@@ -12642,7 +12833,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "टमाटर",
+      "Kannada": "ಟೊಮೇಟೊ",
+      "Tamil": "தக்காளி",
+      "Telugu": "టమాటా",
+      "Malayalam": "തക്കാളി",
+      "Marathi": "टोमॅटो",
+      "Bengali": "টমেটো",
+      "Gujarati": "ટામેટા",
+      "Punjabi": "ਟਮਾਟਰ"
+    },
     "search_aliases": [
       "tomato",
       "tamatar",
@@ -12773,7 +12974,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Rajasthan",
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "bajra flour"
@@ -12781,8 +12985,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "bajra flour"
@@ -12804,7 +13008,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Rajasthan",
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "bajra flour"
@@ -12812,8 +13019,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "bajra flour"
@@ -12835,7 +13042,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Rajasthan",
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "bajra flour"
@@ -12843,8 +13053,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "bajra flour"
@@ -13517,7 +13727,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "idli rice"
@@ -13525,8 +13740,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "idli rice"
@@ -13548,7 +13763,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "idli rice"
@@ -13556,8 +13776,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "idli rice"
@@ -13579,7 +13799,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "idli rice"
@@ -13587,8 +13812,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "idli rice"
@@ -13610,7 +13835,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra",
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "jowar flour"
@@ -13618,8 +13846,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "jowar flour"
@@ -13641,7 +13869,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra",
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "jowar flour"
@@ -13649,8 +13880,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "jowar flour"
@@ -13672,7 +13903,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra",
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "jowar flour"
@@ -13680,8 +13914,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "jowar flour"
@@ -13796,7 +14030,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "matta rice"
@@ -13804,8 +14040,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "matta rice"
@@ -13827,7 +14063,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "matta rice"
@@ -13835,8 +14073,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "matta rice"
@@ -13858,7 +14096,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "matta rice"
@@ -13866,8 +14106,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "matta rice"
@@ -14168,7 +14408,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Madhya Pradesh",
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "poha"
@@ -14176,8 +14419,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "poha"
@@ -14199,7 +14442,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Madhya Pradesh",
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "poha"
@@ -14207,8 +14453,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "poha"
@@ -14230,7 +14476,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Madhya Pradesh",
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "poha"
@@ -14238,8 +14487,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "poha"
@@ -14261,7 +14510,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu"
+    ],
     "language_names": {},
     "search_aliases": [
       "ponni rice"
@@ -14269,8 +14520,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ponni rice"
@@ -14292,7 +14543,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu"
+    ],
     "language_names": {},
     "search_aliases": [
       "ponni rice"
@@ -14300,8 +14553,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ponni rice"
@@ -14323,7 +14576,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu"
+    ],
     "language_names": {},
     "search_aliases": [
       "ponni rice"
@@ -14331,8 +14586,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ponni rice"
@@ -14447,7 +14702,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "ragi flour"
@@ -14455,8 +14712,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ragi flour"
@@ -14478,7 +14735,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "ragi flour"
@@ -14486,8 +14745,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ragi flour"
@@ -14509,7 +14768,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "ragi flour"
@@ -14517,8 +14778,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ragi flour"
@@ -14727,7 +14988,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "चावल",
+      "Kannada": "ಅಕ್ಕಿ",
+      "Tamil": "அரிசி",
+      "Telugu": "బియ్యం",
+      "Malayalam": "അരി",
+      "Marathi": "तांदूळ",
+      "Bengali": "চাল",
+      "Gujarati": "ચોખા",
+      "Punjabi": "ਚੌਲ"
+    },
     "search_aliases": [
       "rice",
       "chawal",
@@ -14768,7 +15039,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "चावल",
+      "Kannada": "ಅಕ್ಕಿ",
+      "Tamil": "அரிசி",
+      "Telugu": "బియ్యం",
+      "Malayalam": "അരി",
+      "Marathi": "तांदूळ",
+      "Bengali": "চাল",
+      "Gujarati": "ચોખા",
+      "Punjabi": "ਚੌਲ"
+    },
     "search_aliases": [
       "rice",
       "chawal",
@@ -14809,7 +15090,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "चावल",
+      "Kannada": "ಅಕ್ಕಿ",
+      "Tamil": "அரிசி",
+      "Telugu": "బియ్యం",
+      "Malayalam": "അരി",
+      "Marathi": "तांदूळ",
+      "Bengali": "চাল",
+      "Gujarati": "ચોખા",
+      "Punjabi": "ਚੌਲ"
+    },
     "search_aliases": [
       "rice",
       "chawal",
@@ -14942,7 +15233,11 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "sona masoori rice",
@@ -14953,8 +15248,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sona masoori rice",
@@ -14979,7 +15274,11 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "sona masoori rice",
@@ -14990,8 +15289,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sona masoori rice",
@@ -15016,7 +15315,11 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "sona masoori rice",
@@ -15027,8 +15330,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sona masoori rice",
@@ -15063,8 +15366,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sona masoori rice",
@@ -15581,8 +15884,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "whole wheat atta",
@@ -16917,8 +17220,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "laundry detergent powder",
@@ -19545,7 +19848,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "coconut oil"
@@ -19553,8 +19858,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "coconut oil"
@@ -19576,7 +19881,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Kerala"
+    ],
     "language_names": {},
     "search_aliases": [
       "coconut oil"
@@ -19584,8 +19891,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "coconut oil"
@@ -20051,8 +20358,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "iodised salt",
@@ -20623,8 +20930,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sugar",
@@ -20760,8 +21067,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sunflower oil",
@@ -21177,8 +21484,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "bath soap",
@@ -23857,8 +24164,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "toothpaste",
@@ -26471,7 +26778,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "अरहर दाल",
+      "Kannada": "ತೊಗರಿ ಬೇಳೆ",
+      "Tamil": "துவரம் பருப்பு",
+      "Telugu": "కందిపప్పు",
+      "Malayalam": "തുവരപ്പരിപ്പ്",
+      "Marathi": "तूर डाळ",
+      "Bengali": "অড়হর ডাল",
+      "Gujarati": "તુવેર દાળ",
+      "Punjabi": "ਤੂਰ ਦਾਲ"
+    },
     "search_aliases": [
       "toor dal",
       "arhar dal",
@@ -26512,7 +26829,17 @@
     "price": null,
     "currency": "INR",
     "region": [],
-    "language_names": {},
+    "language_names": {
+      "Hindi": "अरहर दाल",
+      "Kannada": "ತೊಗರಿ ಬೇಳೆ",
+      "Tamil": "துவரம் பருப்பு",
+      "Telugu": "కందిపప్పు",
+      "Malayalam": "തുവരപ്പരിപ്പ്",
+      "Marathi": "तूर डाळ",
+      "Bengali": "অড়হর ডাল",
+      "Gujarati": "તુવેર દાળ",
+      "Punjabi": "ਤੂਰ ਦਾਲ"
+    },
     "search_aliases": [
       "toor dal",
       "arhar dal",
@@ -26562,8 +26889,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "toor dal",
@@ -26674,8 +27001,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "urad dal",
@@ -27194,7 +27521,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "chivda"
@@ -27202,8 +27531,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "chivda"
@@ -27225,7 +27554,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "chivda"
@@ -27233,8 +27564,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "chivda"
@@ -27256,7 +27587,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "chivda"
@@ -27264,8 +27597,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "chivda"
@@ -28310,7 +28643,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "khakhra"
@@ -28318,8 +28653,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "khakhra"
@@ -28341,7 +28676,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "khakhra"
@@ -28349,8 +28686,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "khakhra"
@@ -28372,7 +28709,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Gujarat"
+    ],
     "language_names": {},
     "search_aliases": [
       "khakhra"
@@ -28380,8 +28719,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "khakhra"
@@ -28691,8 +29030,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "marie biscuits",
@@ -28808,7 +29147,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Kerala",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "murukku"
@@ -28816,8 +29160,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "murukku"
@@ -28839,7 +29183,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Kerala",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "murukku"
@@ -28847,8 +29196,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "murukku"
@@ -28870,7 +29219,12 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Tamil Nadu",
+      "Kerala",
+      "Andhra Pradesh",
+      "Telangana"
+    ],
     "language_names": {},
     "search_aliases": [
       "murukku"
@@ -28878,8 +29232,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "murukku"
@@ -34653,8 +35007,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ruled notebook",
@@ -36538,7 +36892,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "modak"
@@ -36546,8 +36902,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "modak"
@@ -36569,7 +36925,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "modak"
@@ -36577,8 +36935,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "modak"
@@ -36600,7 +36958,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Maharashtra"
+    ],
     "language_names": {},
     "search_aliases": [
       "modak"
@@ -36608,8 +36968,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "modak"
@@ -36631,7 +36991,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "mysore pak"
@@ -36639,8 +37001,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 47,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "mysore pak"
@@ -36662,7 +37024,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "mysore pak"
@@ -36670,8 +37034,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "mysore pak"
@@ -36693,7 +37057,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "Karnataka"
+    ],
     "language_names": {},
     "search_aliases": [
       "mysore pak"
@@ -36701,8 +37067,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "mysore pak"
@@ -36910,7 +37276,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal",
+      "Odisha"
+    ],
     "language_names": {},
     "search_aliases": [
       "rasgulla"
@@ -36918,8 +37287,8 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 52,
-    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "rasgulla"
@@ -36941,7 +37310,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal",
+      "Odisha"
+    ],
     "language_names": {},
     "search_aliases": [
       "rasgulla"
@@ -36949,8 +37321,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "rasgulla"
@@ -36972,7 +37344,10 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal",
+      "Odisha"
+    ],
     "language_names": {},
     "search_aliases": [
       "rasgulla"
@@ -36980,8 +37355,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "rasgulla"
@@ -37096,7 +37471,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal"
+    ],
     "language_names": {},
     "search_aliases": [
       "sandesh"
@@ -37104,8 +37481,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sandesh"
@@ -37127,7 +37504,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal"
+    ],
     "language_names": {},
     "search_aliases": [
       "sandesh"
@@ -37135,8 +37514,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sandesh"
@@ -37158,7 +37537,9 @@
     "pack_count": 1,
     "price": null,
     "currency": "INR",
-    "region": [],
+    "region": [
+      "West Bengal"
+    ],
     "language_names": {},
     "search_aliases": [
       "sandesh"
@@ -37166,8 +37547,8 @@
     "is_generic": true,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Editorial regional-relevance label for product type; does not assert local stock or official regional availability.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "sandesh"
@@ -37384,8 +37765,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "white bread",
@@ -37603,8 +37984,8 @@
     "is_generic": false,
     "is_common": false,
     "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
-    "verification_status": "generated_taxonomy",
+    "source": "Carried forward from the original demo catalog; brand-SKU and pack details need source verification.",
+    "verification_status": "needs_review",
     "emoji": "🛍️",
     "keywords": [
       "ballpoint pen",
