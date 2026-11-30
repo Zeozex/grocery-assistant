@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check catalog.js && node --check scripts/build-sqlite.mjs && node --check scripts/import-catalog.mjs && node --check scripts/validate-catalog.mjs",
-    "lint": "node --check server.js && node --check catalog.js && node --check scripts/build-sqlite.mjs && node --check scripts/import-catalog.mjs && node --check scripts/validate-catalog.mjs",
+    "build": "node --check server.js && node --check catalog.js && node --check scripts/build-sqlite.mjs && node --check scripts/import-catalog.mjs && node --check scripts/validate-catalog.mjs && node --check scripts/check-inline-script.mjs && node scripts/check-inline-script.mjs",
+    "lint": "node --check server.js && node --check catalog.js && node --check scripts/build-sqlite.mjs && node --check scripts/import-catalog.mjs && node --check scripts/validate-catalog.mjs && node --check scripts/check-inline-script.mjs && node scripts/check-inline-script.mjs",
     "test": "node --test",
     "catalog:validate": "node scripts/validate-catalog.mjs",
     "catalog:sqlite": "node scripts/build-sqlite.mjs"
