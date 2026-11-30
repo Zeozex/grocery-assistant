@@ -42,21 +42,26 @@ export function searchCatalog(query = '', options = {}) {
     if (options.packSize && !norm(p.packSize).includes(norm(options.packSize))) continue;
     if (categoryFilter && !cat.includes(categoryFilter)) continue;
     let score = categoryFilter ? 30 : 0;
+    let matchedTokens = 0;
     if (name === q) score += 100;
     if (brand && q.includes(brand)) score += 35;
     if (name && q.includes(name)) score += 40;
     if (aliases.includes(q)) score += 20;
+    const productText = norm([name, aliases].join(' '));
+    const brandTokens = brandFilter.split(' ').filter(Boolean);
+    const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
+    if (brandFilter && requestedProductTokens.length && !requestedProductTokens.some(token => productText.split(' ').includes(token))) continue;
     for (const token of tokens) {
-      if (name.split(' ').includes(token)) score += 12;
-      else if (brand.split(' ').includes(token)) score += 15;
-      else if (aliases.split(' ').includes(token)) score += 8;
-      else if (cat.split(' ').includes(token)) score += 4;
-      else if (hay.includes(token)) score += 2;
+      if (name.split(' ').includes(token)) { score += 12; matchedTokens++; }
+      else if (brand.split(' ').includes(token)) { score += 15; matchedTokens++; }
+      else if (aliases.split(' ').includes(token)) { score += 8; matchedTokens++; }
+      else if (cat.split(' ').includes(token)) { score += 4; matchedTokens++; }
+      else if (hay.includes(token)) { score += 2; matchedTokens++; }
       else { score -= 4; }
     }
     if (options.packSize && size.includes(norm(options.packSize))) score += 20;
-    if (p.is_common) score += Math.max(0, 8 - (p.popularity_rank || 100) / 15);
-    if (score > 0) ranked.push({ p, score });
+    if (p.is_common && matchedTokens) score += Math.max(0, 8 - (p.popularity_rank || 100) / 15);
+    if (score > 0 && (matchedTokens > 0 || categoryFilter)) ranked.push({ p, score });
   }
   ranked.sort((a,b)=>b.score-a.score||(a.p.popularity_rank||99999)-(b.p.popularity_rank||99999)||a.p.name.localeCompare(b.p.name));
   return ranked.slice(0,limit).map(({p})=>toSearchResult(p));
