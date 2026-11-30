@@ -1,20 +1,73 @@
-export const PRODUCTS = [
-  { id: 'milk', name: 'Nandini Toned Milk', brand: 'Nandini', unit: '500 ml', price: 27, emoji: '🥛', keywords: ['milk', 'doodh'] },
-  { id: 'curd', name: 'Nandini Curd', brand: 'Nandini', unit: '500 g', price: 35, emoji: '🥣', keywords: ['curd', 'yogurt', 'dahi'] },
-  { id: 'rice', name: 'Sona Masoori Rice', brand: 'Local staple', unit: '1 kg', price: 72, emoji: '🍚', keywords: ['rice', 'chawal', 'sona masoori'] },
-  { id: 'toor', name: 'Toor Dal', brand: 'Tata Sampann', unit: '500 g', price: 82, emoji: '🫘', keywords: ['dal', 'toor', 'lentil', 'pigeon pea'] },
-  { id: 'oil', name: 'Sunflower Oil', brand: 'Fortune', unit: '1 L', price: 145, emoji: '🫗', keywords: ['oil', 'cooking oil', 'sunflower'] },
-  { id: 'atta', name: 'Whole Wheat Atta', brand: 'Aashirvaad', unit: '1 kg', price: 58, emoji: '🌾', keywords: ['atta', 'wheat flour', 'flour'] },
-  { id: 'onion', name: 'Onion', brand: 'Fresh produce', unit: '500 g', price: 22, emoji: '🧅', keywords: ['onion', 'onions', 'pyaaz'] },
-  { id: 'tomato', name: 'Tomato', brand: 'Fresh produce', unit: '500 g', price: 24, emoji: '🍅', keywords: ['tomato', 'tomatoes'] },
-  { id: 'potato', name: 'Potato', brand: 'Fresh produce', unit: '500 g', price: 20, emoji: '🥔', keywords: ['potato', 'potatoes', 'aloo'] },
-  { id: 'banana', name: 'Banana', brand: 'Fresh produce', unit: '6 pcs', price: 42, emoji: '🍌', keywords: ['banana', 'bananas', 'kela'] },
-  { id: 'dosa', name: 'Dosa Batter', brand: 'iD Fresh', unit: '1 kg', price: 95, emoji: '🥞', keywords: ['dosa batter', 'batter'] },
-  { id: 'urad', name: 'Urad Dal', brand: 'Tata Sampann', unit: '500 g', price: 78, emoji: '⚪', keywords: ['urad', 'urad dal'] },
-  { id: 'salt', name: 'Iodised Salt', brand: 'Tata Salt', unit: '1 kg', price: 28, emoji: '🧂', keywords: ['salt', 'namak'] },
-  { id: 'sugar', name: 'Sugar', brand: 'Madhur', unit: '1 kg', price: 48, emoji: '🍬', keywords: ['sugar', 'cheeni'] },
-  { id: 'coffee', name: 'Filter Coffee', brand: 'Cothas', unit: '200 g', price: 115, emoji: '☕', keywords: ['coffee', 'filter coffee'] },
-  { id: 'bread', name: 'White Bread', brand: 'Modern', unit: '400 g', price: 38, emoji: '🍞', keywords: ['bread'] }
-];
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const root = path.dirname(fileURLToPath(import.meta.url));
+const rawProducts = JSON.parse(fs.readFileSync(path.join(root, 'data', 'products.json'), 'utf8'));
+export const CATEGORIES = JSON.parse(fs.readFileSync(path.join(root, 'data', 'categories.json'), 'utf8'));
+
+export const PRODUCTS = rawProducts.map((p) => ({
+  ...p,
+  unit: [p.size, p.unit].filter(Boolean).join(' ').trim() || '1 unit',
+  packSize: [p.size, p.unit].filter(Boolean).join(' ').trim() || '1 unit',
+  price: p.price === null || p.price === undefined ? null : Number(p.price),
+  emoji: p.emoji || '🛍️',
+  keywords: Array.isArray(p.search_aliases) ? p.search_aliases : [],
+}));
 export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
+
+function norm(value) {
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+export function searchCatalog(query = '', options = {}) {
+  const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
+  const brandFilter = norm(options.brand || '');
+  const categoryFilter = norm(options.category || '');
+  const tokens = q.split(/\\s+/).filter(Boolean);
+  const limit = Math.max(1, Math.min(100, Number(options.limit) || 10));
+  if (!q && !categoryFilter) {
+    return PRODUCTS.filter(p => p.is_common).sort((a,b)=>(a.popularity_rank||99999)-(b.popularity_rank||99999)).slice(0,limit).map(toSearchResult);
+  }
+  const ranked = [];
+  for (const p of PRODUCTS) {
+    const name = norm(p.name);
+    const brand = norm(p.brand);
+    const cat = norm(p.category + ' ' + p.subcategory);
+    const aliases = norm((p.search_aliases || []).join(' '));
+    const size = norm(p.packSize);
+    const hay = norm([name,brand,cat,aliases,size].join(' '));
+    if (brandFilter && brand !== brandFilter && !brand.includes(brandFilter)) continue;
+    if (categoryFilter && !cat.includes(categoryFilter)) continue;
+    let score = 0;
+    if (name === q) score += 100;
+    if (brand && q.includes(brand)) score += 35;
+    if (name && q.includes(name)) score += 40;
+    if (aliases.includes(q)) score += 20;
+    for (const token of tokens) {
+      if (name.split(' ').includes(token)) score += 12;
+      else if (brand.split(' ').includes(token)) score += 15;
+      else if (aliases.split(' ').includes(token)) score += 8;
+      else if (cat.split(' ').includes(token)) score += 4;
+      else if (hay.includes(token)) score += 2;
+      else { score -= 4; }
+    }
+    if (options.packSize && size.includes(norm(options.packSize))) score += 20;
+    if (p.is_common) score += Math.max(0, 8 - (p.popularity_rank || 100) / 15);
+    if (score > 0) ranked.push({ p, score });
+  }
+  ranked.sort((a,b)=>b.score-a.score||(a.p.popularity_rank||99999)-(b.p.popularity_rank||99999)||a.p.name.localeCompare(b.p.name));
+  return ranked.slice(0,limit).map(({p})=>toSearchResult(p));
+}
+function toSearchResult(p) {
+ return {
+  ...p,
+  unit:p.packSize,
+  packSize:p.packSize,
+  price:p.price===null?null:{amount:p.price,currency:'INR',type:'catalog',source:'local catalog'},
+  sourceProvider:'local-catalog',
+  platform:{name:'Local catalog'},
+  availability:null,
+  imageUrl:null,
+  productUrl:null
+ };
+}
