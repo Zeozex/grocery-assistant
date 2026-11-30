@@ -3,7 +3,7 @@
 ## Current validated snapshot
 
 - Unique product records: **1,294**
-- Unique stable IDs: **1,295**
+- Unique stable IDs: **1,294**
 - Generic records: **1,277**
 - Brand-labelled records: **17** across **15 brand names**
 - Regional-relevance tagged records: **57**
