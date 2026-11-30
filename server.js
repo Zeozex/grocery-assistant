@@ -874,8 +874,8 @@ export async function runAssistantTurn({
   preferenceNotes = '',
   visibleProducts = [],
   history = [],
-  requestedPlatform = 'BlinkIt',
-  deliveryLocation = sanitizeDeliveryLocation(null),
+  requestedPlatform = 'Local catalog',
+  deliveryLocation = null,
 }) {
   const cartTotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
   const hasUnpricedCartItems = cartItems.some((item) => item.price === null || item.price === undefined);
