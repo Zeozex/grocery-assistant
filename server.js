@@ -874,8 +874,6 @@ export async function runAssistantTurn({
   preferenceNotes = '',
   visibleProducts = [],
   history = [],
-  requestedPlatform = 'Local catalog',
-  deliveryLocation = null,
 }) {
   const cartTotal = cartItems.reduce((sum, item) => sum + item.subtotal, 0);
   const hasUnpricedCartItems = cartItems.some((item) => item.price === null || item.price === undefined);
@@ -1039,8 +1037,6 @@ app.post('/api/assistant', async (req, res) => {
   }
 
   const message = rawMessage.trim().slice(0, 500);
-  const requestedPlatform = '';
-  const deliveryLocation = null;
   const cartItems = sanitizeCartInput(req.body?.cart);
   const preferences = sanitizePreferencesInput(req.body?.preferences);
   const preferenceNotes = typeof req.body?.preferenceNotes === 'string' ? req.body.preferenceNotes.trim().slice(0, 2000) : '';
@@ -1063,8 +1059,6 @@ app.post('/api/assistant', async (req, res) => {
       preferenceNotes,
       visibleProducts,
       history,
-      requestedPlatform,
-      deliveryLocation,
     });
     return res.json(result);
   } catch (err) {
