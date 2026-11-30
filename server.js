@@ -1008,12 +1008,66 @@ function localCartFallback(message, cartItems) {
 
   const numberWords = {one:1,a:1,an:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
   const parseQty = (context) => {
-    const matches = [...context.matchAll(/\b(\d{1,2}|one|a|an|two|three|four|five|six|seven|eight|nine|ten)\b/g)];
-    if (!matches.length) return 1;
-    const token = matches[matches.length - 1][1];
+    const match = context.match(/\b(\d{1,2}|one|a|an|two|three|four|five|six|seven|eight|nine|ten)\b/i);
+    if (!match) return 1;
+    const token = match[1].toLowerCase();
     return Math.max(1, Math.min(20, Number(token) || numberWords[token] || 1));
   };
-  const escapeRegExp = (value) => value.replace(/[.*+?^$()|[\]\\]/g, '\\app.post('/api/assistant', async (req, res) => {');
+  const escapeRegExp = (value) => value.replace(/[.*+?^$()|[\]\\]/g, ch => '\\' + ch);
+  const candidates = [];
+  for (const p of PRODUCTS) {
+    const phrases = [p.name, ...(Array.isArray(p.keywords) ? p.keywords : [])]
+      .filter(v => typeof v === 'string' && v.trim().length >= 3)
+      .map(v => v.toLowerCase().trim())
+      .sort((a,b)=>b.length-a.length);
+    for (const phrase of phrases) {
+      const re = new RegExp('\\b' + escapeRegExp(phrase) + '\\b', 'i');
+      const match = re.exec(text);
+      if (match) {
+        candidates.push({p,phrase,start:match.index,end:match.index+phrase.length,phraseLength:phrase.length});
+        break;
+      }
+    }
+  }
+  candidates.sort((a,b)=>b.phraseLength-a.phraseLength || (a.p.is_common===b.p.is_common?0:(a.p.is_common?-1:1)) || (a.p.popularity_rank||99999)-(b.p.popularity_rank||99999));
+  const chosen=[];
+  for (const c of candidates) {
+    if (chosen.some(x=>c.start < x.end && c.end > x.start)) continue;
+    const context = text.slice(Math.max(0,c.start-45),c.start);
+    let product=c.p;
+    if (/\b(litre|liter|litres|liters|1\s*l|1000\s*ml)\b/i.test(context + ' ' + text.slice(c.end,c.end+18))) {
+      const sameName=PRODUCTS.filter(x=>x.name.toLowerCase()===c.p.name.toLowerCase() && (String(x.unit).toLowerCase()==='l' || (String(x.unit).toLowerCase()==='ml' && Number(x.size)===1000)));
+      if(sameName.length) product=sameName.find(x=>x.is_common)||sameName[0];
+    } else {
+      const sizeMatch=(context+' '+text.slice(c.end,c.end+14)).match(/\b(\d{2,4})\s*(g|kg|ml|l)\b/i);
+      if(sizeMatch){
+        const wantedUnit=sizeMatch[2].toLowerCase(), wantedSize=Number(sizeMatch[1]);
+        const sameName=PRODUCTS.filter(x=>x.name.toLowerCase()===c.p.name.toLowerCase() && String(x.unit).toLowerCase()===wantedUnit && Number(x.size)===wantedSize);
+        if(sameName.length) product=sameName.find(x=>x.is_common)||sameName[0];
+      }
+    }
+    chosen.push({...c,p:product,qty:parseQty(context)});
+  }
+  if (!chosen.length) return null;
+  const operations=chosen.map(x=>({type:'add',productId:x.p.id,quantity:x.qty}));
+  const result=executeCartOperations(cartItems,operations);
+  if(!result.changed) return null;
+  const names=result.added.map(x=>x.name+' ×'+x.addedQty);
+  return {
+    reply:'Added to your cart: '+names.join(', ')+'.',
+    actions:result.appliedActions,
+    cartAttempted:true,
+    cartChanged:true,
+    cartErrors:result.errors,
+    preferenceActions:[],
+    externalResults:[],
+    pendingPriceBarcodes:[],
+    offlineCatalog:true,
+    model:'local-cart-fallback'
+  };
+}
+
+app.post('/api/assistant', async (req, res) => {');
   const candidates = [];
   for (const p of PRODUCTS) {
     const phrases = [p.name, ...(Array.isArray(p.keywords) ? p.keywords : [])]
@@ -1083,9 +1137,9 @@ app.post('/api/assistant', async (req, res) => {
 
   const ai = getGeminiClient();
   if (!ai) {
-    return res.status(500).json({
-      error: 'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets (or .env).',
-    });
+    const fallback = localCartFallback(message, cartItems);
+    if (fallback) return res.json(fallback);
+    return res.json({reply:'I’m temporarily unable to reach the AI, but your cart is safe. Try a simple request such as “add milk” again in a moment.',actions:[],cartAttempted:false,cartChanged:false,cartErrors:[],preferenceActions:[],externalResults:[],offlineCatalog:true,model:'temporary-unavailable'});
   }
 
   try {
@@ -1100,6 +1154,11 @@ app.post('/api/assistant', async (req, res) => {
     });
     return res.json(result);
   } catch (err) {
+    const fallback = localCartFallback(message, cartItems);
+    if (fallback) {
+      console.warn('[Gemini fallback] Served cart update locally after AI failure.');
+      return res.json(fallback);
+    }
     const status = Number(err?.status ?? err?.code) || 500;
     const msg = err?.message || 'Unable to reach Gemini API.';
     console.error('[Gemini /api/assistant error]', status, msg.slice(0, 240));
@@ -1118,9 +1177,8 @@ app.post('/api/assistant', async (req, res) => {
         error: 'Gemini quota or rate limit reached. If your daily request quota is exhausted, wait for its reset; short retries will not restore it. Check the model quota in AI Studio Usage & Rate Limits.',
       });
     }
-    return res.status(status >= 400 && status < 600 ? status : 500).json({
-      error: `Assistant error: ${msg}`,
-    });
+    console.error('[Gemini fallback] Request could not be completed:', status);
+    return res.json({reply:'I’m having a temporary AI connection issue. Your cart has not been changed. Please try again shortly.',actions:[],cartAttempted:false,cartChanged:false,cartErrors:[],preferenceActions:[],externalResults:[],offlineCatalog:true,model:'temporary-unavailable'});
   }
 });
 
