@@ -693,7 +693,7 @@ const TOOL_DECLARATIONS = [
               brand: { type: Type.STRING, description: 'Optional brand for a custom item.' },
               unit: { type: Type.STRING, description: 'Optional pack size or unit for a custom item.' },
               price: { type: Type.NUMBER, description: 'Known exact price only; omit or use null if unknown. Never invent.' },
-              platform: { type: Type.STRING, description: 'Store or list name, e.g. Blinkit, Amazon India, or My shopping list.' },
+              platform: { type: Type.STRING, description: 'Optional label for a custom cart item, or My shopping list.' },
               productUrl: { type: Type.STRING, description: 'Verified product URL if search returned one; otherwise omit.' },
             },
             required: ['type'],
@@ -898,11 +898,11 @@ export async function runAssistantTurn({
     : 'None loaded';
 
   const currentUserTurn = [
-    `[Context] Delivery location: ${deliveryLocation.label} | Preferred quick-commerce platform: ${requestedPlatform}`,
+    `[Context] Product catalog: bundled offline Indian everyday products. No live retailer stock or prices.`,
     `Current cart (${cartItems.length} items, ${cartTotalLabel}): ${cartSummary}`,
     `Current kitchen preferences (${preferences.length}):\n${prefsSummary}`,
     `Additional shopping guidance: ${String(preferenceNotes || '').trim().slice(0, 2000) || 'None'}`,
-    `Currently displayed Blinkit products (${visibleProducts.length}):\n${visibleSummary}`,
+    `Currently displayed local catalog products (${visibleProducts.length}):\n${visibleSummary}`,
     `User message: ${message}`,
   ].join('\n');
 
@@ -921,10 +921,7 @@ export async function runAssistantTurn({
   let cartChanged = false;
   let externalResults = [];
   let pendingPriceBarcodes = [];
-  let quickCommerceStatus = null;
-  let attribution = null;
-  let searchDurationMs = null;
-
+  let 
   let response = null;
   for (let step = 0; step < 3; step++) {
     response = await callGeminiWithRetry(ai, {
@@ -1013,7 +1010,7 @@ export async function runAssistantTurn({
     if (cartAttempted && !cartChanged && cartErrors.length) {
       reply = cartErrors.join(' ');
     } else if (externalResults.length) {
-      reply = formatProductSearchReply({ query: message }, { results: externalResults, quickCommerceStatus });
+      reply = formatProductSearchReply({ query: message }, { results: externalResults });
     } else {
       const emptyErr = new Error('Assistant returned an empty response. Please try again.');
       emptyErr.status = 502;
