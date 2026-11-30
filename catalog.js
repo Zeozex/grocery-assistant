@@ -28,7 +28,8 @@ export function searchCatalog(query = '', options = {}) {
   const allBrands=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
   const inferredBrand=allBrands.find(b=>q.includes(norm(b)));
   const brandFilter = norm(options.brand || inferredBrand || '');
-  const packMatch=String(query||'').match(/\b\d+(?:\.\d+)?\s*(?:kg|g|gm|grams?|ml|l|litres?|liters?|pcs|pieces?|pages)\b/i);
+  const naturalPackQuery=String(query||'').replace(/\bone\s+(?:kilograms?|kilos?)\b/gi,'1 kg').replace(/\bhalf\s+(?:kilograms?|kilos?)\b/gi,'500 g').replace(/\bone\s+(?:litres?|liters?)\b/gi,'1 l').replace(/\bhalf\s+(?:litres?|liters?)\b/gi,'500 ml').replace(/\btwo\s+(?:litres?|liters?)\b/gi,'2 l').replace(/\bquarter\s+(?:kilograms?|kilos?)\b/gi,'250 g');
+  const packMatch=naturalPackQuery.match(/\b\d+(?:\.\d+)?\s*(?:kg|g|gm|grams?|ml|l|litres?|liters?|pcs|pieces?|pages)\b/i);
   const packFilter=normalizePackSize(options.packSize || packMatch?.[0] || '');
   const categoryFilter = norm(options.category || '');
   const tokens = q.split(/\s+/).filter(Boolean);
