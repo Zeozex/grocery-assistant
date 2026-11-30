@@ -119,6 +119,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .prefs-empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
 .prefs-empty p{margin:0 0 14px;line-height:1.5}
 .catalog-controls{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.catalog-filters{display:flex;gap:8px;flex-wrap:wrap}.catalog-filters select{min-width:0;flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);font-size:13px}
 .catalog-search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px}
 .catalog-search:focus-within{border-color:var(--green)}
 .catalog-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:7px 10px;font-size:13px;color:var(--ink)}
@@ -322,6 +323,10 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
    <div class="section-head"><div><h3>Everyday Grocery Products</h3><p id="catalogSubtitle">Milk, bread, rice, dal and daily essentials</p></div><button class="text-btn" id="refreshCatalogBtn" type="button" onclick="loadCatalogProducts(catalogState.query)">Refresh ↻</button></div>
    <div class="catalog-controls">
     <form class="catalog-search" id="catalogSearchForm"><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="Search everyday products (e.g. milk, bread, atta, butter)…" aria-label="Search everyday products"><button type="submit">Search</button></form>
+    <div class="catalog-filters" aria-label="Filter catalog">
+     <select id="catalogCategoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+     <select id="catalogBrandFilter" aria-label="Filter by brand"><option value="">All brands</option></select>
+    </div>
     <div class="catalog-chips" id="catalogCategoryChips" role="group" aria-label="Quick catalog categories">
      <button type="button" class="catalog-chip active" data-catalog-query="grocery">Groceries</button>
      <button type="button" class="catalog-chip" data-catalog-query="milk">Milk</button>
