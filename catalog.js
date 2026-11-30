@@ -17,7 +17,7 @@ export const PRODUCTS = rawProducts.map((p) => ({
 export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 function norm(value) {
-  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 export function searchCatalog(query = '', options = {}) {
   const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
