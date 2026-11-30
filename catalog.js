@@ -19,11 +19,17 @@ export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 function norm(value) {
   return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
+function normalizePackSize(value) {
+  const expanded=String(value||'').replace(/(\d)([a-zA-Z])/g,'$1 $2').replace(/([a-zA-Z])(\d)/g,'$1 $2');
+  return norm(expanded).replace(/\b(?:gm|gram|grams)\b/g,'g').replace(/\b(?:litre|liter|litres|liters)\b/g,'l').replace(/\b(?:pcs|pieces)\b/g,'piece');
+}
 export function searchCatalog(query = '', options = {}) {
   const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
   const allBrands=[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
   const inferredBrand=allBrands.find(b=>q.includes(norm(b)));
   const brandFilter = norm(options.brand || inferredBrand || '');
+  const packMatch=String(query||'').match(/\b\d+(?:\.\d+)?\s*(?:kg|g|gm|grams?|ml|l|litres?|liters?|pcs|pieces?|pages)\b/i);
+  const packFilter=normalizePackSize(options.packSize || packMatch?.[0] || '');
   const categoryFilter = norm(options.category || '');
   const tokens = q.split(/\s+/).filter(Boolean);
   const limit = Math.max(1, Math.min(100, Number(options.limit) || 10));
@@ -36,10 +42,10 @@ export function searchCatalog(query = '', options = {}) {
     const brand = norm(p.brand);
     const cat = norm(p.category + ' ' + p.subcategory);
     const aliases = norm([...(p.search_aliases || []), ...Object.values(p.language_names || {})].join(' '));
-    const size = norm(p.packSize);
+    const size = normalizePackSize(p.packSize);
     const hay = norm([name,brand,cat,aliases,size].join(' '));
     if (brandFilter && brand !== brandFilter) continue;
-    if (options.packSize && !norm(p.packSize).includes(norm(options.packSize))) continue;
+    if (packFilter && !size.includes(packFilter)) continue;
     if (categoryFilter && !cat.includes(categoryFilter)) continue;
     let score = categoryFilter ? 30 : 0;
     let matchedTokens = 0;
@@ -59,7 +65,7 @@ export function searchCatalog(query = '', options = {}) {
       else if (hay.includes(token)) { score += 2; matchedTokens++; }
       else { score -= 4; }
     }
-    if (options.packSize && size.includes(norm(options.packSize))) score += 20;
+    if (packFilter && size.includes(packFilter)) score += 20;
     if (p.is_common && matchedTokens) score += Math.max(0, 8 - (p.popularity_rank || 100) / 15);
     if (score > 0 && (matchedTokens > 0 || categoryFilter)) ranked.push({ p, score });
   }
