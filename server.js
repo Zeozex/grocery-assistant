@@ -1196,7 +1196,7 @@ app.post('/api/speech/transcribe', (req, res) => {
     const groqApiKey = process.env.GROQ_API_KEY?.trim();
     if (!groqApiKey) {
       return res.status(500).json({
-        error: 'GROQ_API_KEY is not configured on the server. Add it in Settings > Secrets.',
+        error: 'Voice transcription is unavailable here right now. Try browser speech input or type your request.',
       });
     }
 
