@@ -43,7 +43,7 @@ for p in rows:
  p.get('pack_count',1),p.get('price'),p.get('currency','INR'),json.dumps(p.get('region',[]),ensure_ascii=False),
  json.dumps(p.get('language_names',{}),ensure_ascii=False),json.dumps(p.get('search_aliases',[]),ensure_ascii=False),
  int(p.get('is_generic',False)),int(p.get('is_common',False)),p.get('popularity_rank'),p.get('source'),p.get('verification_status','needs_review')))
- db.execute("INSERT INTO product_search VALUES (?,?,?,?,?,?)", (p['id'],p['name'],p.get('brand') or '',p['category'],p.get('subcategory') or ''," ".join(p.get('search_aliases',[]))))
+ db.execute("INSERT INTO product_search VALUES (?,?,?,?,?,?)", (p['id'],p['name'],p.get('brand') or '',p['category'],p.get('subcategory') or ''," ".join(p.get('search_aliases',[])+list(p.get('language_names',{}).values()))))
 db.commit()
 db.close()
 print(f"SQLite created: {len(rows)} rows -> {dest}")
