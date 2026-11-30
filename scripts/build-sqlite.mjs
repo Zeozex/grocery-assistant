@@ -18,6 +18,7 @@ src, dest = sys.argv[1], sys.argv[2]
 rows = json.load(open(src, encoding='utf-8'))
 db = sqlite3.connect(dest)
 db.executescript("""
+DROP TABLE IF EXISTS product_search;
 DROP TABLE IF EXISTS products;
 CREATE TABLE products (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, brand TEXT, category TEXT NOT NULL,
@@ -36,7 +37,7 @@ CREATE INDEX idx_products_rank ON products(popularity_rank);
 CREATE VIRTUAL TABLE IF NOT EXISTS product_search USING fts5(id UNINDEXED, name, brand, category, subcategory, aliases);
 """)
 for p in rows:
- db.execute("INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+ db.execute("INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
  p['id'],p['name'],p.get('brand'),p['category'],p.get('subcategory'),p.get('product_type'),
  p.get('variant'),p.get('flavour'),p.get('material'),p.get('size'),p.get('unit'),p.get('packaging'),
  p.get('pack_count',1),p.get('price'),p.get('currency','INR'),json.dumps(p.get('region',[]),ensure_ascii=False),
