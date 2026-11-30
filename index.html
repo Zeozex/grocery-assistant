@@ -304,32 +304,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
       </div>
     </div>
     <div class="quick" aria-label="Example requests"><button type="button" data-request="Buy milk and bananas">🥛 Milk & bananas</button><button type="button" data-request="Add dosa ingredients for four people">🥞 Dosa for four</button><button type="button" data-request="Make a grocery cart under 500 rupees">₹ Under ₹500</button><button type="button" data-request="Add rice, dal and cooking oil">🍚 Daily essentials</button></div>
-    <div class="context-bar" aria-label="Delivery location and store platform">
-      <div class="context-field">
-        <label for="deliveryLocationSelect">📍</label>
-        <select id="deliveryLocationSelect" aria-label="Delivery location">
-          <option value="bengaluru">Bengaluru (Indiranagar/HSR)</option>
-          <option value="mumbai">Mumbai (Bandra)</option>
-          <option value="delhi">New Delhi (Connaught Place)</option>
-          <option value="hyderabad">Hyderabad (Gachibowli)</option>
-          <option value="pune">Pune (Koregaon Park)</option>
-          <option value="chennai">Chennai (Adyar)</option>
-          <option value="custom">Custom lat, lon…</option>
-        </select>
-      </div>
-      <div class="context-field">
-        <label for="qcPlatformSelect">Store</label>
-        <select id="qcPlatformSelect" aria-label="Quick commerce platform">
-          <option value="BlinkIt">BlinkIt</option>
-          <option value="Zepto">Zepto</option>
-          <option value="Swiggy">Swiggy</option>
-          <option value="BigBasket">BigBasket</option>
-          <option value="DMart">DMart</option>
-          <option value="JioMart">JioMart</option>
-          <option value="Minutes">Minutes</option>
-        </select>
-      </div>
-    </div>
+    
     <div class="custom-loc-row" id="customLocationRow">
       <input id="customLatInput" type="number" step="0.0001" placeholder="Lat (e.g. 12.9021)" aria-label="Latitude">
       <input id="customLonInput" type="number" step="0.0001" placeholder="Lon (e.g. 77.6639)" aria-label="Longitude">
@@ -346,7 +321,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
   <div id="catalogView">
    <div class="section-head"><div><h3>Everyday Grocery Products</h3><p id="catalogSubtitle">Milk, bread, rice, dal and daily essentials</p></div><button class="text-btn" id="refreshCatalogBtn" type="button" onclick="loadCatalogProducts(catalogState.query)">Refresh ↻</button></div>
    <div class="catalog-controls">
-    <form class="catalog-search" id="catalogSearchForm"><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="Search everyday products (e.g. milk, bread, atta, butter)…" aria-label="Search catalog products"><button type="submit">Search</button></form>
+    <form class="catalog-search" id="catalogSearchForm"><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="Search everyday products (e.g. milk, bread, atta, butter)…" aria-label="Search everyday products"><button type="submit">Search</button></form>
     <div class="catalog-chips" id="catalogCategoryChips" role="group" aria-label="Quick catalog categories">
      <button type="button" class="catalog-chip active" data-catalog-query="grocery">Groceries</button>
      <button type="button" class="catalog-chip" data-catalog-query="milk">Milk</button>
@@ -363,7 +338,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
    <div class="pref-intro"><strong>Make the assistant shop the way you do</strong>Keep brands, sizes, stores, budget habits, substitutions and things to avoid here. This guides suggestions only; it never silently adds items.<textarea id="preferenceNotes" placeholder="For example: Prefer Nandini dairy, compare catalog and Amazon, choose family packs when practical…"></textarea><button type="button" class="pref-btn primary" id="savePreferenceNotes" style="margin-top:8px">Save shopping guidance</button></div><div class="prefs-card" id="prefsCard"></div>
   </div>
  </div>
- <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><form class="custom-item-form" id="customItemForm"><h4>+ Add anything to your cart</h4><p>Add any product even if it is not in the catalog. Unknown prices stay unpriced.</p><div class="custom-item-grid"><input id="customItemName" class="wide" required maxlength="120" placeholder="Item name (required)" aria-label="Item name"><input id="customItemBrand" maxlength="80" placeholder="Brand (optional)" aria-label="Brand"><input id="customItemUnit" maxlength="60" placeholder="Size / pack (e.g. 1 L)" aria-label="Pack size"><input id="customItemQty" type="number" min="1" max="20" value="1" required aria-label="Quantity"><input id="customItemPrice" type="number" min="0" step="0.01" placeholder="Price ₹ (optional)" aria-label="Price in rupees"><select id="customItemStore" aria-label="Store"><option value="My shopping list">My shopping list</option><option value="catalog">catalog</option><option value="Amazon India">Amazon India</option><option value="Zepto">Zepto</option><option value="BigBasket">BigBasket</option><option value="JioMart">JioMart</option><option value="Flipkart">Flipkart</option><option value="Other store">Other store</option></select><input id="customItemUrl" class="wide" type="url" placeholder="Product link (optional)" aria-label="Product link"><button class="wide" type="submit">Add to cart</button></div></form><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><p class="note">Planning cart only — no checkout or order is placed. Use store links to buy separately.</p></div>
+ <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><form class="custom-item-form" id="customItemForm"><h4>+ Add anything to your cart</h4><p>Add any product even if it is not in the catalog. Unknown prices stay unpriced.</p><div class="custom-item-grid"><input id="customItemName" class="wide" required maxlength="120" placeholder="Item name (required)" aria-label="Item name"><input id="customItemBrand" maxlength="80" placeholder="Brand (optional)" aria-label="Brand"><input id="customItemUnit" maxlength="60" placeholder="Size / pack (e.g. 1 L)" aria-label="Pack size"><input id="customItemQty" type="number" min="1" max="20" value="1" required aria-label="Quantity"><input id="customItemPrice" type="number" min="0" step="0.01" placeholder="Price ₹ (optional)" aria-label="Price in rupees"><select id="customItemCatalog" aria-label="Store"><option value="My shopping list">My shopping list</option><option value="catalog">catalog</option><option value="Amazon India">Amazon India</option><option value="Zepto">Zepto</option><option value="BigBasket">BigBasket</option><option value="JioMart">JioMart</option><option value="Flipkart">Flipkart</option><option value="Other store">Other store</option></select><input id="customItemUrl" class="wide" type="url" placeholder="Product link (optional)" aria-label="Product link"><button class="wide" type="submit">Add to cart</button></div></form><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><p class="note">Planning cart only — no checkout or order is placed. Use store links to buy separately.</p></div>
 </section>
 <footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
 </div><div class="toast" id="toast"></div>
@@ -840,58 +815,6 @@ async function loadCatalogProducts(rawQuery=catalogState.query){
         renderCatalog();
     }catch(err){if(requestId!==catalogState.requestId)return;catalogState.loading=false;catalogState.error=err?.message||'Could not load the local catalog.';catalogProducts=[];catalogProductsById.clear();if(sub)sub.textContent='Offline catalog error';renderCatalog();}
 }
-function loadDeliverySettings(){
-    try{
-        if(typeof localStorage==='undefined')return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
-        const raw=localStorage.getItem(SETTINGS_STORAGE_KEY);
-        if(!raw)return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
-        const parsed=JSON.parse(raw);
-        return{
-            locationKey:typeof parsed.locationKey==='string'?parsed.locationKey:'bengaluru',
-            platform:typeof parsed.platform==='string'&&parsed.platform?parsed.platform:'BlinkIt',
-            customLat:Number.isFinite(Number(parsed.customLat))?Number(parsed.customLat):12.9021,
-            customLon:Number.isFinite(Number(parsed.customLon))?Number(parsed.customLon):77.6639
-        };
-    }catch(e){
-        return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
-    }
-}
-
-function saveDeliverySettings(){
-    try{
-        if(typeof localStorage==='undefined')return;
-        const locSel=$('deliveryLocationSelect');
-        const platSel=$('qcPlatformSelect');
-        const latInp=$('customLatInput');
-        const lonInp=$('customLonInput');
-        const state={
-            locationKey:locSel?locSel.value:'bengaluru',
-            platform:platSel?platSel.value:'BlinkIt',
-            customLat:latInp&&latInp.value?Number(latInp.value):12.9021,
-            customLon:lonInp&&lonInp.value?Number(lonInp.value):77.6639
-        };
-        localStorage.setItem(SETTINGS_STORAGE_KEY,JSON.stringify(state));
-    }catch(e){}
-}
-
-function getConfiguredLocation(){
-    const locSel=$('deliveryLocationSelect');
-    const key=locSel?locSel.value:'bengaluru';
-    if(key==='custom'){
-        const lat=Number($('customLatInput')?.value);
-        const lon=Number($('customLonInput')?.value);
-        if(Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180){
-            return{lat,lon,label:`Custom (${lat.toFixed(4)}, ${lon.toFixed(4)})`};
-        }
-    }
-    return LOCATION_PRESETS[key]||LOCATION_PRESETS.bengaluru;
-}
-
-function getConfiguredPlatform(){
-    const platSel=$('qcPlatformSelect');
-    return platSel&&platSel.value?platSel.value:'BlinkIt';
-}
-
 function formatCartPrice(price){
     return typeof price==='number'&&Number.isFinite(price)?rupees(price):'Price unavailable';
 }
@@ -1593,79 +1516,9 @@ async function startVoice(){
     }
 }
 
-function initDeliveryControls(){
-    const saved=loadDeliverySettings();
-    const locSel=$('deliveryLocationSelect');
-    const platSel=$('qcPlatformSelect');
-    const customRow=$('customLocationRow');
-    const latInp=$('customLatInput');
-    const lonInp=$('customLonInput');
-
-    if(latInp)latInp.value=String(saved.customLat);
-    if(lonInp)lonInp.value=String(saved.customLon);
-    if(locSel){
-        locSel.value=saved.locationKey;
-        const syncCustomRow=()=>{
-            if(customRow)customRow.classList.toggle('visible',locSel.value==='custom');
-        };
-        syncCustomRow();
-        locSel.addEventListener('change',()=>{
-            syncCustomRow();
-            saveDeliverySettings();
-            loadCatalogProducts(catalogState.query);
-        });
-    }
-    if(platSel){
-        platSel.value=saved.platform;
-        platSel.addEventListener('change',saveDeliverySettings);
-    }
-    if(latInp)latInp.addEventListener('change',()=>{saveDeliverySettings();loadCatalogProducts(catalogState.query);});
-    if(lonInp)lonInp.addEventListener('change',()=>{saveDeliverySettings();loadCatalogProducts(catalogState.query);});
-
-    if(typeof fetch==='function'){
-        fetch(`${API_BASE}/api/config/status`)
-            .then(r=>r.ok?r.json():null)
-            .then(cfg=>{
-                if(!cfg)return;
-                if(Array.isArray(cfg.supportedPlatforms)&&cfg.supportedPlatforms.length&&platSel){
-                    const current=platSel.value;
-                    const groceryPlats=cfg.supportedPlatforms.filter(p=>['BlinkIt','Zepto','Swiggy','BigBasket','DMart','JioMart','Minutes'].includes(p));
-                    if(groceryPlats.length){
-                        platSel.innerHTML='';
-                        groceryPlats.forEach(p=>{
-                            const opt=document.createElement('option');
-                            opt.value=p;
-                            opt.textContent=p;
-                            platSel.appendChild(opt);
-                        });
-                        platSel.value=groceryPlats.includes(current)?current:groceryPlats[0];
-                    }
-                }
-                const missing=[];
-                if(!cfg.quickCommerceConfigured)missing.push('QUICKCOMMERCE_API_KEY');
-                if(!cfg.geminiConfigured)missing.push('GEMINI_API_KEY');
-                if(missing.length){
-                    const noteEl=document.querySelector('.chat-panel .note');
-                    if(noteEl){
-                        noteEl.textContent=`Set ${missing.join(' / ')} on the server to enable catalog products and AI chat.`;
-                    }
-                }
-            })
-            .catch(()=>{});
-    }
-}
-
 function initCustomItemForm(){const form=$('customItemForm');if(form)form.addEventListener('submit',addCustomCartItem);const notes=$('preferenceNotes');const save=$('savePreferenceNotes');if(save)save.addEventListener('click',()=>{preferenceNotes=String(notes&&notes.value||'').trim().slice(0,2000);try{localStorage.setItem(PREF_NOTES_KEY,preferenceNotes);}catch(e){}showToast('Shopping guidance saved');});}
-function openStoreSearch(store){
-    const query=String($('catalogSearchInput')&&$('catalogSearchInput').value||catalogState.query||'').trim();
-    if(isRestrictedShoppingItem(query)){showToast('I can help search ordinary everyday shopping items, not restricted or dangerous products.');return;}
-    if(!query||query==='grocery'){showToast('Enter a product to search in the selected store.');$('catalogSearchInput')&&$('catalogSearchInput').focus();return;}
-    const q=encodeURIComponent(query);
-    const urls={'Amazon India':`https://www.amazon.in/s?k=${q}`,'catalog':`https://catalog.com/s/?q=${q}`};
-    const url=urls[store];if(url)window.open(url,'_blank','noopener,noreferrer');
-}
 function initcatalogStorefront(){
-    document.querySelectorAll('[data-store-search]').forEach(btn=>btn.addEventListener('click',()=>openStoreSearch(btn.getAttribute('data-store-search'))));
+    
     const form=$('catalogSearchForm');
     const inp=$('catalogSearchInput');
     if(form&&inp){
@@ -1684,7 +1537,7 @@ function initcatalogStorefront(){
 }
 
 $('micBtn').addEventListener('click',startVoice);
-initDeliveryControls();
+
 initcatalogStorefront();
 initCustomItemForm();
 restoreCart();
