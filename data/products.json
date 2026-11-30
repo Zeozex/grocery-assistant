@@ -7807,7 +7807,7 @@
   },
   {
     "id": "nandini-nandini-curd-500-g",
-    "name": "Nandini Curd",
+    "name": "Curd",
     "brand": "Nandini",
     "category": "Dairy & alternatives",
     "subcategory": "Dairy & alternatives",
@@ -7826,7 +7826,9 @@
     "search_aliases": [
       "nandini curd",
       "curd",
-      "dahi"
+      "dahi",
+      "Nandini Curd",
+      "mosaru"
     ],
     "is_generic": false,
     "is_common": false,
@@ -7837,12 +7839,14 @@
     "keywords": [
       "nandini curd",
       "curd",
-      "dahi"
+      "dahi",
+      "Nandini Curd",
+      "mosaru"
     ]
   },
   {
     "id": "nandini-nandini-toned-milk-500-ml",
-    "name": "Nandini Toned Milk",
+    "name": "Toned Milk",
     "brand": "Nandini",
     "category": "Dairy & alternatives",
     "subcategory": "Dairy & alternatives",
@@ -7861,7 +7865,8 @@
     "search_aliases": [
       "nandini toned milk",
       "milk",
-      "toned milk"
+      "toned milk",
+      "Nandini Toned Milk"
     ],
     "is_generic": false,
     "is_common": false,
@@ -7872,7 +7877,8 @@
     "keywords": [
       "nandini toned milk",
       "milk",
-      "toned milk"
+      "toned milk",
+      "Nandini Toned Milk"
     ]
   },
   {
