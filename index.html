@@ -250,12 +250,31 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
 .pref-intro{padding:14px 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:#0f1728;color:var(--muted);font-size:12.5px}
 .pref-intro strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}.pref-intro textarea{width:100%;margin-top:9px;min-height:76px;resize:vertical;border:1px solid var(--line);background:#151f32;color:var(--ink);border-radius:10px;padding:10px;font:inherit;font-size:12.5px}
 @media(max-width:480px){.custom-item-grid{grid-template-columns:1fr}.custom-item-form .wide{grid-column:auto}}
+
+/* Focused visual polish: branding, hero, voice control and header cart only */
+.logo{background:#173b32;color:#f4ffe9;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.logo svg{width:25px;height:25px;display:block}
+.cart-pill{background:#b8f28c;color:#101810;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+.cart-pill span{background:rgba(255,255,255,.78);color:#101810}
+.hero-banner{background:linear-gradient(118deg,#b8f28c 0%,#d9f3b2 48%,#8ee5b5 100%);color:#102116;box-shadow:0 14px 34px rgba(58,119,72,.18)}
+.hero-banner .eyebrow{color:#245b3d}
+.hero-banner h2{color:#102116}
+.hero-banner p{color:#234632}
+.hero-tag{background:rgba(255,255,255,.48);color:#173b32;border:1px solid rgba(23,59,50,.12)}
+.hero-art{filter:drop-shadow(0 8px 8px rgba(23,59,50,.18))}
+.voice-center{border-radius:18px;background:linear-gradient(135deg,#e2f5c8 0%,#b8f28c 52%,#8ee5b5 100%);padding:16px 12px;margin:12px 0;color:#102116}
+.voice-copy strong{color:#102116}
+.voice-copy small{color:#294a35}
+.mic{background:#173b32;color:#efffe6;box-shadow:0 8px 0 #0d2920;border:1px solid rgba(255,255,255,.18)}
+.mic:active{box-shadow:0 4px 0 #0d2920}
+.mic.listening{background:#ffd9c7;color:#5a2418;box-shadow:0 8px 0 #edb39a}
+.mic.listening:active{box-shadow:0 4px 0 #edb39a}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div class="logo">🛒</div><div><h1>Grocery Voice Assistant</h1><small>Your kitchen, sorted by voice</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" focusable="false"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.6" fill="currentColor"/><circle cx="18" cy="19" r="1.6" fill="currentColor"/></svg></div><div><h1>Grocery Voice Assistant</h1><small>Your kitchen, sorted by voice</small></div></div>
   <div class="header-right"><div class="pill">🇮🇳 Made for Indian grocery shopping</div><button class="cart-pill" id="cartPill" type="button" onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})">Cart <span id="cartCount">0</span></button></div>
 </header>
 <section class="hero-banner">
@@ -325,7 +344,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
    <button class="kitchen-tab" id="tabPreferences" type="button" role="tab" aria-selected="false" onclick="setKitchenTab('preferences')">Preferences List <span id="prefsCountLabel">(0)</span></button>
   </div>
   <div id="catalogView">
-   <div class="section-head"><div><h3>Blinkit Grocery Products</h3><p id="blinkitSubtitle">Live products from Blinkit</p></div><button class="text-btn" id="refreshBlinkitBtn" type="button" onclick="loadBlinkitProducts(blinkitState.query)">Refresh ↻</button></div>
+   <div class="section-head"><div><h3>Everyday Grocery Products</h3><p id="blinkitSubtitle">Milk, bread, rice, dal and daily essentials</p></div><button class="text-btn" id="refreshBlinkitBtn" type="button" onclick="loadBlinkitProducts(blinkitState.query)">Refresh ↻</button></div>
    <div class="blinkit-controls">
     <form class="blinkit-search" id="blinkitSearchForm"><input id="blinkitSearchInput" type="search" autocomplete="off" placeholder="Search Blinkit groceries (e.g. milk, bread, atta, butter)…" aria-label="Search Blinkit products"><button type="submit">Search</button></form>
     <div class="blinkit-chips" id="blinkitCategoryChips" role="group" aria-label="Quick Blinkit categories">
@@ -335,8 +354,6 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
      <button type="button" class="blinkit-chip" data-blinkit-query="rice dal">Rice &amp; Dal</button>
      <button type="button" class="blinkit-chip" data-blinkit-query="butter cheese">Butter &amp; Cheese</button>
      <button type="button" class="blinkit-chip" data-blinkit-query="vegetables">Vegetables</button>
-     <button type="button" class="blinkit-chip" data-store-search="Amazon India">Search Amazon ↗</button>
-     <button type="button" class="blinkit-chip" data-store-search="Blinkit">Open Blinkit search ↗</button>
     </div>
    </div>
    <div class="catalog" id="catalog"></div>
