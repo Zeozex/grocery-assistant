@@ -4,12 +4,12 @@
 
 - Unique product records: **1,295**
 - Unique stable IDs: **1,295**
-- Generic records: **1,277**
-- Brand-labelled records: **18** across **16 brand names**
+- Generic records: **1,278**
+- Brand-labelled records: **17** across **15 brand names**
 - Regional-relevance tagged records: **58**
 - Language-name maps: **27 records**
 - Additional alias records: **71**
-- Needs review: **74**
+- Needs review: **73**
 - Verified branded SKU records: **0**
 - Prices known: **0** (all prices are null)
 - Top 100: **100**, category-balanced across all 16 categories
