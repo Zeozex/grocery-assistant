@@ -22,7 +22,7 @@ test('adds a custom product without inventing a price', () => {
   assert.equal(result.cart[0].qty, 2);
   assert.equal(result.cart[0].price, null);
   assert.equal(result.cart[0].subtotal, 0);
-  assert.match(result.appliedActions[0].product.productUrl, /^https:\/\/www\.amazon\.in\/s\?k=/);
+  assert.equal(result.appliedActions[0].product.productUrl, null);
 });
 
 test('custom cart actions keep item details through validation', () => {
