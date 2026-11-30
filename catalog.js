@@ -17,7 +17,7 @@ export const PRODUCTS = rawProducts.map((p) => ({
 export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 function norm(value) {
-  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 export function searchCatalog(query = '', options = {}) {
   const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
@@ -25,7 +25,7 @@ export function searchCatalog(query = '', options = {}) {
   const inferredBrand=allBrands.find(b=>q.includes(norm(b)));
   const brandFilter = norm(options.brand || inferredBrand || '');
   const categoryFilter = norm(options.category || '');
-  const tokens = q.split(/\\s+/).filter(Boolean);
+  const tokens = q.split(/\s+/).filter(Boolean);
   const limit = Math.max(1, Math.min(100, Number(options.limit) || 10));
   if (!q && !categoryFilter) {
     return PRODUCTS.filter(p => p.is_common).sort((a,b)=>(a.popularity_rank||99999)-(b.popularity_rank||99999)).slice(0,limit).map(toSearchResult);
