@@ -38,7 +38,7 @@ export function searchCatalog(query = '', options = {}) {
     const hay = norm([name,brand,cat,aliases,size].join(' '));
     if (brandFilter && brand !== brandFilter && !brand.includes(brandFilter)) continue;
     if (categoryFilter && !cat.includes(categoryFilter)) continue;
-    let score = 0;
+    let score = categoryFilter ? 30 : 0;
     if (name === q) score += 100;
     if (brand && q.includes(brand)) score += 35;
     if (name && q.includes(name)) score += 40;
