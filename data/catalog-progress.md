@@ -8,7 +8,7 @@
 - Brand-labelled records: **17** across **15 brand names**
 - Regional-relevance tagged records: **58**
 - Language-name maps: **27 records**
-- Additional alias records: **71**
+- Additional alias records: **74**
 - Needs review: **73**
 - Verified branded SKU records: **0**
 - Prices known: **0** (all prices are null)
