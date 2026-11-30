@@ -31,7 +31,7 @@ test('regional aliases match common produce and staples',()=>{
 
 test('notebook variants can be searched and distinguished',()=>{
  const found=searchCatalog('A5 ruled notebook',{limit:10});
- assert.ok(found.some(p=>/notebook/i.test(p.name)&&p.packSize.includes('A5')));
+ assert.ok(found.some(p=>/A5 notebook/i.test(p.name)));
  const ruled=searchCatalog('graph notebook',{limit:10});
  assert.ok(ruled.some(p=>/graph notebook/i.test(p.name)));
 });
