@@ -17,3 +17,5 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm test
+      - run: npm run catalog:validate
+      - run: npm run catalog:sqlite
