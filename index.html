@@ -270,6 +270,28 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
 .mic:active{box-shadow:0 4px 0 #0d2920}
 .mic.listening{background:#ffd9c7;color:#5a2418;box-shadow:0 8px 0 #edb39a}
 .mic.listening:active{box-shadow:0 4px 0 #edb39a}
+
+/* Distinct dark category and brand filters */
+#catalogCategoryFilter,
+#catalogBrandFilter {
+  color: #ffffff !important;
+  border: 1px solid #344866 !important;
+  border-radius: 12px;
+  color-scheme: dark;
+}
+#catalogCategoryFilter {
+  background-color: #17243b !important;
+}
+#catalogBrandFilter {
+  background-color: #202d48 !important;
+  border-color: #405575 !important;
+}
+#catalogCategoryFilter option,
+#catalogBrandFilter option {
+  background-color: #17243b;
+  color: #ffffff;
+}
+
 </style>
 </head>
 <body>
