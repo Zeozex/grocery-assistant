@@ -22,6 +22,7 @@ test('brand and pack-specific local search returns Nandini toned milk',()=>{
  assert.equal(found[0].brand,'Nandini');
  assert.match(found[0].name,/Toned Milk/i);
  assert.equal(found[0].price,null);
+ assert.equal(searchCatalog('Nandini toned milk 1 L',{limit:5}).length,0);
 });
 
 test('regional aliases match common produce and staples',()=>{
