@@ -58,7 +58,13 @@ export function searchCatalog(query = '', options = {}) {
     const requestedDescriptors=specificDescriptors.filter(descriptor=>q.includes(norm(descriptor)));
     if(requestedDescriptors.some(descriptor=>!productText.includes(norm(descriptor))))continue;
     const brandTokens = brandFilter.split(' ').filter(Boolean);
-    const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
+    const descriptorWords=new Set(specificDescriptors.flatMap(descriptor=>norm(descriptor).split(' ')));
+    const stopWords=new Set(['buy','get','add','need','want','please','some','a','an','the','me','one','for','of','to','my','give','show','find','search','product','products','item','items']);
+    const unitWords=new Set(['ml','l','g','kg','gm','gram','grams','kilogram','kilograms','kilo','litre','litres','liter','liters','pcs','piece','pieces','pack','pages']);
+    const primaryTokens=tokens.filter(token=>!brandTokens.includes(token)&&!/^\d/.test(token)&&!descriptorWords.has(token)&&!stopWords.has(token)&&!unitWords.has(token));
+    const matchText=norm([productText,cat].join(' ')).split(' ');
+    if(primaryTokens.length&&!primaryTokens.some(token=>matchText.includes(token)))continue;
+    const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\d/.test(token) && !unitWords.has(token) && !stopWords.has(token));
     if (brandFilter && requestedProductTokens.length && !requestedProductTokens.some(token => productText.split(' ').includes(token))) continue;
     for (const token of tokens) {
       if (name.split(' ').includes(token)) { score += 12; matchedTokens++; }
