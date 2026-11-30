@@ -6,7 +6,7 @@
 - Unique stable IDs: **1,295**
 - Generic records: **1,277**
 - Brand-labelled records: **17** across **15 brand names**
-- Regional-relevance tagged records: **58**
+- Regional-relevance tagged records: **57**
 - Language-name maps: **27 records**
 - Additional alias records: **73**
 - Needs review: **73**
