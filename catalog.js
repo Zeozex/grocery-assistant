@@ -17,7 +17,7 @@ export const PRODUCTS = rawProducts.map((p) => ({
 export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 function norm(value) {
-  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
 }
 export function searchCatalog(query = '', options = {}) {
   const q = norm([query, options.brand, options.productName, options.packSize].filter(Boolean).join(' '));
@@ -35,7 +35,7 @@ export function searchCatalog(query = '', options = {}) {
     const name = norm(p.name);
     const brand = norm(p.brand);
     const cat = norm(p.category + ' ' + p.subcategory);
-    const aliases = norm((p.search_aliases || []).join(' '));
+    const aliases = norm([...(p.search_aliases || []), ...Object.values(p.language_names || {})].join(' '));
     const size = norm(p.packSize);
     const hay = norm([name,brand,cat,aliases,size].join(' '));
     if (brandFilter && brand !== brandFilter) continue;
@@ -47,7 +47,7 @@ export function searchCatalog(query = '', options = {}) {
     if (brand && q.includes(brand)) score += 35;
     if (name && q.includes(name)) score += 40;
     if (aliases.includes(q)) score += 20;
-    const productText = norm([name, aliases].join(' '));
+    const productText = norm([name, aliases, ...Object.values(p.language_names || {})].join(' '));
     const brandTokens = brandFilter.split(' ').filter(Boolean);
     const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
     if (brandFilter && requestedProductTokens.length && !requestedProductTokens.some(token => productText.split(' ').includes(token))) continue;
