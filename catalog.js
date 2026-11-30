@@ -49,7 +49,7 @@ export function searchCatalog(query = '', options = {}) {
     if (aliases.includes(q)) score += 20;
     const productText = norm([name, aliases].join(' '));
     const brandTokens = brandFilter.split(' ').filter(Boolean);
-    const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
+    const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
     if (brandFilter && requestedProductTokens.length && !requestedProductTokens.some(token => productText.split(' ').includes(token))) continue;
     for (const token of tokens) {
       if (name.split(' ').includes(token)) { score += 12; matchedTokens++; }
