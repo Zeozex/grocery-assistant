@@ -788,7 +788,7 @@ app.get('/api/products', (_req,res) => {
   res.json({ products: PRODUCTS.filter(p=>p.is_common).sort((a,b)=>(a.popularity_rank||99999)-(b.popularity_rank||99999)).slice(0,100) });
 });
 
-app.get('/api/catalog/categories', (_req,res) => res.json({ categories:CATEGORIES }));
+app.get('/api/catalog/categories', (_req,res) => res.json({ categories:CATEGORIES, brands:[...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))].sort() }));
 app.get('/api/catalog/products', (req,res) => {
   const rawLimit=Number(req.query.limit);
   const limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(100,Math.round(rawLimit))):100;
