@@ -340,7 +340,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
  </div>
  <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><form class="custom-item-form" id="customItemForm"><h4>+ Add anything to your cart</h4><p>Add any product even if it is not in the catalog. Unknown prices stay unpriced.</p><div class="custom-item-grid"><input id="customItemName" class="wide" required maxlength="120" placeholder="Item name (required)" aria-label="Item name"><input id="customItemBrand" maxlength="80" placeholder="Brand (optional)" aria-label="Brand"><input id="customItemUnit" maxlength="60" placeholder="Size / pack (e.g. 1 L)" aria-label="Pack size"><input id="customItemQty" type="number" min="1" max="20" value="1" required aria-label="Quantity"><input id="customItemPrice" type="number" min="0" step="0.01" placeholder="Price ₹ (optional)" aria-label="Price in rupees"><select id="customItemCatalog" aria-label="Store"><option value="My shopping list">My shopping list</option><option value="Other store">Other store</option></select><input id="customItemUrl" class="wide" type="url" placeholder="Product link (optional)" aria-label="Product link"><button class="wide" type="submit">Add to cart</button></div></form><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><p class="note">Planning cart only — no checkout, retailer search, or order is launched.</p></div>
 </section>
-<footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
+<footer>Grocery Voice Assistant · Offline catalog · Prices and availability are not live</footer>
 </div><div class="toast" id="toast"></div>
 <script>
 const API_BASE='https://grocery-assistant-dc2b.onrender.com';
@@ -1098,7 +1098,7 @@ function formatProductPriceLine(price,pricePending){
     if(pricePending){
         return 'Price unavailable';
     }
-    return 'Price: Not reported';
+    return 'Price unavailable';
 }
 
 function addBubble(text,who='bot',extraResults=null){
