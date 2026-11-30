@@ -16,7 +16,7 @@ A voice-first Indian everyday-shopping assistant with a bundled, offline product
 
 ## Catalog data
 
-- `data/products.json`: 1,295 product records in the first release.
+- `data/products.json`: 1,294 product records in the first release.
 - `data/categories.json`: 16 categories and their product-type hierarchy.
 - Stable IDs, unique product variants, brand/generic distinction, aliases, null prices, and provenance status are included.
 - 100 records are ranked as the initial category-balanced catalog; this is estimated general-use relevance, not sales data.
