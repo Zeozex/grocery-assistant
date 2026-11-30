@@ -807,20 +807,50 @@ function renderCatalog(){
     });
 }
 async function loadCatalogProducts(rawQuery=catalogState.query){
-    const query=String(rawQuery||'').trim();const requestId=++catalogState.requestId;catalogState.query=query;catalogState.loading=true;catalogState.error='';syncCatalogChips();renderCatalog();
-    const sub=$('catalogSubtitle');if(sub)sub.textContent='Loading products from the offline catalog…';
+    const query=String(rawQuery||'').trim();
+    const requestId=++catalogState.requestId;
+    catalogState.query=query;
+    catalogState.loading=true;
+    catalogState.error='';
+    syncCatalogChips();
+    renderCatalog();
+    const sub=$('catalogSubtitle');
+    if(sub)sub.textContent='Loading products from the offline catalog…';
     try{
-        const url=query&&query.toLowerCase()!=='grocery'
-            ?(query.toLowerCase()==='vegetables'? `${API_BASE}/api/catalog/search?category=${encodeURIComponent('Fresh produce')}&limit=50`:`${API_BASE}/api/catalog/search?q=${encodeURIComponent(query)}&limit=50`)
-            :`${API_BASE}/api/catalog/products?limit=100`;
-        const res=await fetch(url);const data=await res.json().catch(()=>({}));if(requestId!==catalogState.requestId)return;
+        let searchText=query.toLowerCase()==='grocery'?'':query;
+        let category=$('catalogCategoryFilter')?.value||'';
+        const brand=$('catalogBrandFilter')?.value||'';
+        if(searchText.toLowerCase()==='vegetables'){searchText='';category=category||'Fresh produce';}
+        const defaultView=!searchText&&!category&&!brand;
+        const params=new URLSearchParams();
+        if(searchText)params.set('q',searchText);
+        if(category)params.set('category',category);
+        if(brand)params.set('brand',brand);
+        params.set('limit',defaultView?'100':'50');
+        const url=defaultView?`${API_BASE}/api/catalog/products?limit=100`:`${API_BASE}/api/catalog/search?${params.toString()}`;
+        const res=await fetch(url);
+        const data=await res.json().catch(()=>({}));
+        if(requestId!==catalogState.requestId)return;
         const items=Array.isArray(data.products)?data.products:Array.isArray(data.results)?data.results:[];
-        catalogState.loading=false;catalogState.error='';catalogProducts=items.map(item=>({...item,packSize:item.packSize||item.unit||'Size varies',price:item.price&&typeof item.price==='object'?item.price:null,platform:'Local catalog',imageUrl:null,productUrl:null}));
-        catalogProductsById.clear();catalogProducts.forEach(item=>{if(item.id)catalogProductsById.set(String(item.id),item);});
+        catalogState.loading=false;
+        catalogState.error='';
+        catalogProducts=items.map(item=>({...item,packSize:item.packSize||item.unit||'Size varies',price:item.price&&typeof item.price==='object'?item.price:null,platform:'Local catalog',imageUrl:null,productUrl:null}));
+        catalogProductsById.clear();
+        catalogProducts.forEach(item=>{if(item.id)catalogProductsById.set(String(item.id),item);});
         if(!res.ok)throw new Error(data.error||'Catalog request failed.');
-        if(sub)sub.textContent=query&&query.toLowerCase()!=='grocery'?`Found ${catalogProducts.length} local matches · prices and stock are not live`:`Top 100 common everyday products · ${data.total||'Local'} catalog records · no live prices`;
+        if(sub)sub.textContent=defaultView
+            ?`Top 100 common everyday products · ${data.total||'Local'} catalog records · no live prices`
+            :`Found ${catalogProducts.length} local matches${category?' · '+category:''}${brand?' · '+brand:''} · prices and stock are not live`;
         renderCatalog();
-    }catch(err){if(requestId!==catalogState.requestId)return;catalogState.loading=false;catalogState.error=err?.message||'Could not load the local catalog.';catalogProducts=[];catalogProductsById.clear();if(sub)sub.textContent='Offline catalog error';renderCatalog();}
+    }catch(err){
+        if(requestId!==catalogState.requestId)return;
+        catalogState.loading=false;
+        catalogState.error=err?.message||'Could not load the local catalog.';
+        catalogProducts=[];
+        catalogProductsById.clear();
+        if(sub)sub.textContent='Offline catalog error';
+        renderCatalog();
+    }
 }
 function formatCartPrice(price){
     return typeof price==='number'&&Number.isFinite(price)?rupees(price):'Price unavailable';
@@ -1520,24 +1550,33 @@ async function startVoice(){
 
 function initCustomItemForm(){const form=$('customItemForm');if(form)form.addEventListener('submit',addCustomCartItem);const notes=$('preferenceNotes');const save=$('savePreferenceNotes');if(save)save.addEventListener('click',()=>{preferenceNotes=String(notes&&notes.value||'').trim().slice(0,2000);try{localStorage.setItem(PREF_NOTES_KEY,preferenceNotes);}catch(e){}showToast('Shopping guidance saved');});}
 function initCatalogStorefront(){
-    
     const form=$('catalogSearchForm');
-    const inp=$('catalogSearchInput');
-    if(form&&inp){
-        form.addEventListener('submit',e=>{
-            e.preventDefault();
-            loadCatalogProducts(inp.value||'grocery');
-        });
-    }
-    document.querySelectorAll('[data-catalog-query]').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-            const q=btn.getAttribute('data-catalog-query')||'grocery';
-            if(inp)inp.value=q==='grocery'?'':q;
-            loadCatalogProducts(q);
-        });
-    });
+    const input=$('catalogSearchInput');
+    const category=$('catalogCategoryFilter');
+    const brand=$('catalogBrandFilter');
+    if(form&&input)form.addEventListener('submit',event=>{event.preventDefault();loadCatalogProducts(input.value||'');});
+    document.querySelectorAll('[data-catalog-query]').forEach(button=>button.addEventListener('click',()=>{
+        const q=button.getAttribute('data-catalog-query')||'grocery';
+        if(input)input.value=q==='grocery'?'':q;
+        loadCatalogProducts(q);
+    }));
+    const onFilterChange=()=>loadCatalogProducts(catalogState.query.toLowerCase()==='grocery'?'':catalogState.query);
+    if(category)category.addEventListener('change',onFilterChange);
+    if(brand)brand.addEventListener('change',onFilterChange);
+    fetch(`${API_BASE}/api/catalog/categories`).then(response=>response.ok?response.json():null).then(data=>{
+        if(!data)return;
+        if(category&&Array.isArray(data.categories)){
+            const current=category.value;
+            data.categories.forEach(item=>{const option=document.createElement('option');option.value=item.name;option.textContent=item.name;category.appendChild(option);});
+            category.value=current;
+        }
+        if(brand&&Array.isArray(data.brands)){
+            const current=brand.value;
+            data.brands.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name+' · review';brand.appendChild(option);});
+            brand.value=current;
+        }
+    }).catch(()=>{});
 }
-
 $('micBtn').addEventListener('click',startVoice);
 
 initCatalogStorefront();
