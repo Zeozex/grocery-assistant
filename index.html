@@ -909,7 +909,9 @@ function normalizeCartProduct(productOrId){
     }
     if(typeof productOrId==='object'){
         const id=typeof productOrId.id==='string'?productOrId.id.trim():'';
-        const name=typeof productOrId.name==='string'?productOrId.name.trim():'';
+        const rawName=typeof productOrId.name==='string'?productOrId.name.trim():'';
+        const brand=productOrId.brand&&productOrId.brand!=='Brand not listed'?String(productOrId.brand).trim():'';
+        const name=brand&&!rawName.toLowerCase().startsWith(brand.toLowerCase())?`${brand} ${rawName}`:rawName;
         if(!id||!name)return null;
         const rawAmount=productOrId.price&&typeof productOrId.price==='object'
             ?productOrId.price.amount
@@ -924,7 +926,7 @@ function normalizeCartProduct(productOrId){
         return{
             id,
             name,
-            brand:productOrId.brand&&productOrId.brand!=='Brand not listed'?productOrId.brand:'',
+            brand,
             unit:String(productOrId.packSize||productOrId.unit||'1 unit').trim()||'1 unit',
             price:verifiedPrice,
             emoji:productOrId.emoji||(false?'🛒':'🛍️'),
