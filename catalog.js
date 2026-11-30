@@ -17,7 +17,7 @@ export const PRODUCTS = rawProducts.map((p) => ({
 export const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 function norm(value) {
-  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
 function normalizePackSize(value) {
   const expanded=String(value||'').replace(/(\d)([a-zA-Z])/g,'$1 $2').replace(/([a-zA-Z])(\d)/g,'$1 $2');
