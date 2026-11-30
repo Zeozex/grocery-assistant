@@ -350,6 +350,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
 <script>
 const API_BASE='https://grocery-assistant-dc2b.onrender.com';
 let catalogProducts=[];
+let speechRecognition=null;
 const catalogProductsById=new Map();
 const catalogState={query:'grocery',loading:false,error:'',requestId:0};
 
@@ -1440,8 +1441,8 @@ async function transcribeAudioBlob(blob){
         const input=$('requestInput');
         input.value=transcript;
         if(typeof input.focus==='function')input.focus();
-        resetVoiceUI('Transcript ready — review and press Enter or click Add ↗');
-        showToast('Transcript ready to review');
+        resetVoiceUI('Transcript captured — adding to your cart…');
+        processRequest(transcript);
     }catch(err){
         isTranscribing=false;
         const netMsg='Could not reach the transcription server. Please check your connection.';
@@ -1453,6 +1454,11 @@ async function transcribeAudioBlob(blob){
 async function startVoice(){
     if(isTranscribing)return;
 
+    if(listening&&speechRecognition){
+        try{speechRecognition.stop();}catch(e){}
+        return;
+    }
+
     if(listening&&mediaRecorder){
         try{
             if(mediaRecorder.state==='recording'){
@@ -1463,6 +1469,56 @@ async function startVoice(){
             resetVoiceUI();
         }
         return;
+    }
+
+    const SpeechApi=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SpeechApi){
+        try{
+            const recognition=new SpeechApi();
+            speechRecognition=recognition;
+            recognition.lang='en-IN';
+            recognition.interimResults=false;
+            recognition.maxAlternatives=1;
+            recognition.onstart=()=>{
+                listening=true;
+                $('micBtn').classList.add('listening');
+                $('micBtn').setAttribute('aria-label','Stop voice input');
+                $('voiceStatus').textContent='● Listening';
+                $('voiceTitle').textContent='Listening… tap to stop';
+                $('voiceHint').textContent='Speak your grocery request; it will be added automatically';
+            };
+            recognition.onresult=event=>{
+                const transcript=event.results&&event.results[0]&&event.results[0][0]?String(event.results[0][0].transcript||'').trim():'';
+                listening=false;
+                speechRecognition=null;
+                if(!transcript){
+                    const msg='No speech detected. Please try again or type your request.';
+                    showToast(msg);resetVoiceUI(msg);return;
+                }
+                resetVoiceUI('Heard you — adding to your cart…');
+                processRequest(transcript);
+            };
+            recognition.onerror=event=>{
+                listening=false;
+                speechRecognition=null;
+                const msg=event&&event.error==='not-allowed'
+                    ?'Microphone permission denied. Allow microphone access or type your request.'
+                    :'Could not recognize speech. Please try again or type your request.';
+                showToast(msg);resetVoiceUI(msg);
+            };
+            recognition.onend=()=>{
+                if(speechRecognition===recognition){
+                    speechRecognition=null;
+                    listening=false;
+                    resetVoiceUI();
+                }
+            };
+            recognition.start();
+            return;
+        }catch(e){
+            speechRecognition=null;
+            listening=false;
+        }
     }
 
     if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'||typeof MediaRecorder==='undefined'){
