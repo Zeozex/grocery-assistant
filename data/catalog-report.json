@@ -1,0 +1,38 @@
+{
+  "dataset": "Indian Everyday Products Catalog",
+  "release": "validated-first-release",
+  "target_records": {
+    "min": 8000,
+    "max": 10000
+  },
+  "actual_unique_records": 1295,
+  "unique_ids": 1295,
+  "distinct_brand_names": 16,
+  "brand_labelled_records": 18,
+  "generic_records": 1277,
+  "regional_relevance_tagged_records": 58,
+  "language_name_map_records": 27,
+  "records_with_additional_aliases": 74,
+  "records_needing_review": 74,
+  "verified_records": 0,
+  "source_imported_records": 0,
+  "generated_taxonomy_records": 1221,
+  "top_100": {
+    "count": 100,
+    "categories": 16,
+    "ranking": "estimated category-balanced general-use ranking; not sales data"
+  },
+  "prices": {
+    "known": 0,
+    "unknown": 1295
+  },
+  "images": 0,
+  "limitations": [
+    "First release is 1,295 records, below 8,000–10,000 target.",
+    "Most records are generic product-type and pack-size taxonomy, not verified branded SKUs.",
+    "All brand-labelled records were carried forward from prior demo data and need source-backed SKU review.",
+    "Regional relevance tags are editorial and do not assert local stock or official availability.",
+    "Language maps and aliases cover only a small subset of products and languages.",
+    "No live prices, inventory, product images, retailer URLs, or certifications are included."
+  ]
+}
