@@ -891,7 +891,6 @@ export async function runAssistantTurn({
   let cartChanged = false;
   let externalResults = [];
   let pendingPriceBarcodes = [];
-  let 
   let response = null;
   for (let step = 0; step < 3; step++) {
     response = await callGeminiWithRetry(ai, {
