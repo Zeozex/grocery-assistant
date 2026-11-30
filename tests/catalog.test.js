@@ -27,6 +27,7 @@ test('brand and pack-specific local search returns Nandini toned milk',()=>{
 test('regional aliases match common produce and staples',()=>{
  assert.ok(searchCatalog('eerulli',{limit:5}).some(p=>/onion/i.test(p.name)));
  assert.ok(searchCatalog('akki',{limit:5}).some(p=>/rice/i.test(p.name)));
+ assert.ok(searchCatalog('ಹಾಲು',{limit:5}).some(p=>/milk/i.test(p.name)));
 });
 
 test('notebook variants can be searched and distinguished',()=>{
