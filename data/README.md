@@ -32,6 +32,6 @@ Validation checks IDs, category references, null prices, duplicates, provenance 
 
 ## Current dataset scope
 
-Current count: 1,295 unique product records; 1,277 generic records; 18 brand-labelled records across 16 brand names; 58 regional-relevance tagged records; 27 records with language-name maps; 74 records marked `needs_review`. All 1,295 prices are null. These counts describe the committed first release.
+Current count: 1,295 unique product records; 1,278 generic records; 17 brand-labelled records across 15 brand names; 58 regional-relevance tagged records; 27 records with language-name maps; 73 records marked `needs_review`. All 1,295 prices are null. These counts describe the committed first release.
 
 This is a first validated offline release, not a claim that 8,000–10,000 verified Indian SKUs have been assembled. The seed emphasizes useful generic product types and common pack-size variants. Branded regional SKU coverage and language-specific aliases need further source-backed batches. No generated entry should be represented as verified brand availability.
