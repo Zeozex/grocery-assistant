@@ -103,7 +103,7 @@ function sanitizeCartInput(rawCart) {
     if (product) {
       clean.push({
         id: product.id,
-        name: product.name,
+        name: product.brand && !product.name.toLowerCase().startsWith(product.brand.toLowerCase()) ? `${product.brand} ${product.name}` : product.name,
         unit: product.unit,
         price: product.price,
         qty,
