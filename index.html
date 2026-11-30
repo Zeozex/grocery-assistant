@@ -292,7 +292,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
   <div class="chat-panel">
     <div class="panel-head"><h3>Assistant conversation</h3><span class="panel-sub">Gemini AI · Live cart</span></div>
     <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble bot"><span class="bubble-text">Hi! Tell me what you need for your kitchen. I can help build your grocery cart. 🥕</span></div></div>
-    <div class="note">Live catalog grocery catalog via QuickCommerceAPI · Powered by Gemini AI.</div>
+    <div class="note">Offline everyday product catalog · Powered by Gemini AI when available.</div>
   </div>
   <div class="assistant-card">
     <div class="assistant-top"><h3>Talk to your assistant</h3><span class="status" id="voiceStatus">● Ready</span></div>
@@ -925,8 +925,8 @@ function normalizeCartProduct(productOrId){
             brand:productOrId.brand&&productOrId.brand!=='Brand not listed'?productOrId.brand:'',
             unit:String(productOrId.packSize||productOrId.unit||'1 unit').trim()||'1 unit',
             price:verifiedPrice,
-            emoji:productOrId.emoji||(productOrId.sourceProvider==='quickcommerce'||platformName==='BlinkIt'?'🛒':'🛍️'),
-            platform:platformName||(productOrId.sourceProvider==='quickcommerce'?'BlinkIt':''),
+            emoji:productOrId.emoji||(false?'🛒':'🛍️'),
+            platform:platformName||'Local catalog',
             imageUrl:isSafeHttpUrl(productOrId.imageUrl)?productOrId.imageUrl:null,
             productUrl:isSafeHttpUrl(productOrId.productUrl)?productOrId.productUrl:null
         };
@@ -1251,8 +1251,8 @@ async function processRequest(raw){
                 preferenceNotes,
                 visibleProducts:catalogProducts.slice(0,20),
                 history:conversationHistory.slice(-6),
-                platform:getConfiguredPlatform(),
-                location:getConfiguredLocation()
+                platform:'Local catalog',
+                location:null
             })
         });
         const data=await res.json().catch(()=>({}));
