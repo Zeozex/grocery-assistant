@@ -18,16 +18,26 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ],
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 1,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ]
   },
   {
@@ -49,16 +59,22 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ],
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 2,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ]
   },
   {
@@ -85,7 +101,7 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 3,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -116,7 +132,7 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 4,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -147,7 +163,7 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 5,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -178,7 +194,7 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 6,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -209,7 +225,7 @@
     "is_generic": true,
     "is_common": true,
     "popularity_rank": 7,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -238,8 +254,8 @@
       "matta rice"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 8,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -269,8 +285,8 @@
       "wheat"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 9,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -297,16 +313,22 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 10,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ]
   },
   {
@@ -331,8 +353,8 @@
       "maida"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 11,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -362,8 +384,8 @@
       "multigrain atta"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 12,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -393,8 +415,8 @@
       "rice flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 13,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -424,8 +446,8 @@
       "ragi flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 14,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -455,8 +477,8 @@
       "jowar flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 15,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -486,8 +508,8 @@
       "bajra flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 16,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -517,8 +539,8 @@
       "besan"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 17,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -548,8 +570,8 @@
       "rava"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 18,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -579,8 +601,8 @@
       "sooji"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 19,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -610,8 +632,8 @@
       "poha"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 20,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -641,8 +663,8 @@
       "thick poha"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 21,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -672,8 +694,8 @@
       "thin poha"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 22,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -703,8 +725,8 @@
       "puffed rice"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 23,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -734,8 +756,8 @@
       "oats"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 24,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -765,8 +787,8 @@
       "barley"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 25,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -796,8 +818,8 @@
       "corn flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 26,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -827,8 +849,8 @@
       "millet flour"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 27,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -858,8 +880,8 @@
       "dalia"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 28,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -889,8 +911,8 @@
       "broken wheat"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 29,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -917,16 +939,26 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 30,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 8,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ]
   },
   {
@@ -948,16 +980,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 31,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 9,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ]
   },
   {
@@ -983,8 +1023,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 32,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 10,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1010,16 +1050,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 33,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 11,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ]
   },
   {
@@ -1045,8 +1093,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 34,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 12,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1076,8 +1124,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 35,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 13,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1107,8 +1155,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 36,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 14,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1137,8 +1185,8 @@
       "masoor whole"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 37,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1168,8 +1216,8 @@
       "kabuli chana"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 38,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1199,8 +1247,8 @@
       "kala chana"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 39,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1230,8 +1278,8 @@
       "rajma"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 40,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1261,8 +1309,8 @@
       "lobia"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 41,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1292,8 +1340,8 @@
       "green peas dried"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 42,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1323,8 +1371,8 @@
       "white peas"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 43,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1354,8 +1402,8 @@
       "horse gram"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 44,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1385,8 +1433,8 @@
       "moth beans"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 45,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1416,8 +1464,8 @@
       "soybeans"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 46,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1447,8 +1495,8 @@
       "cowpea"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 47,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1478,8 +1526,8 @@
       "chickpeas"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 48,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1510,8 +1558,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 49,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 15,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1541,8 +1589,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 50,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 16,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1572,8 +1620,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 51,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 17,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1603,8 +1651,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 52,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 18,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1634,8 +1682,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 53,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 19,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1665,8 +1713,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 54,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 20,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1696,8 +1744,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 55,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 21,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -1726,8 +1774,8 @@
       "lactose-free milk"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 56,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1757,8 +1805,8 @@
       "milk powder"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 57,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1785,16 +1833,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 58,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ]
   },
   {
@@ -1819,8 +1875,8 @@
       "plain yogurt"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 59,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1850,8 +1906,8 @@
       "buttermilk"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 60,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1881,8 +1937,8 @@
       "lassi"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 61,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1912,8 +1968,8 @@
       "paneer"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 62,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1943,8 +1999,8 @@
       "cheddar cheese"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 63,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -1974,8 +2030,8 @@
       "processed cheese"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 64,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2005,8 +2061,8 @@
       "butter"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 65,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2036,8 +2092,8 @@
       "ghee"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 66,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2067,8 +2123,8 @@
       "fresh cream"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 67,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2098,8 +2154,8 @@
       "condensed milk"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 68,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2129,8 +2185,8 @@
       "flavoured milk"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 69,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2160,8 +2216,8 @@
       "soy beverage"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 70,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2191,8 +2247,8 @@
       "oat beverage"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 71,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2223,8 +2279,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 72,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 22,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2254,8 +2310,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 73,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 23,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2285,8 +2341,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 74,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 24,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2316,8 +2372,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 75,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 25,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2347,8 +2403,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 76,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 26,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2378,8 +2434,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 77,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 27,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2409,8 +2465,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 78,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 28,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -2439,8 +2495,8 @@
       "olive oil"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 79,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2470,8 +2526,8 @@
       "palmolein oil"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 80,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2501,8 +2557,8 @@
       "vegetable oil"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 81,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2532,8 +2588,8 @@
       "iodised salt"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 82,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2563,8 +2619,8 @@
       "rock salt"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 83,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2591,16 +2647,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 84,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ]
   },
   {
@@ -2625,8 +2689,8 @@
       "brown sugar"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 85,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2656,8 +2720,8 @@
       "jaggery"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 86,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2687,8 +2751,8 @@
       "honey"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 87,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2718,8 +2782,8 @@
       "vinegar"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 88,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2749,8 +2813,8 @@
       "tamarind"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 89,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2780,8 +2844,8 @@
       "dry coconut"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 90,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2811,8 +2875,8 @@
       "desiccated coconut"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 91,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2842,8 +2906,8 @@
       "baking soda"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 92,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2873,8 +2937,8 @@
       "baking powder"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 93,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2904,8 +2968,8 @@
       "corn starch"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 94,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2935,8 +2999,8 @@
       "custard powder"
     ],
     "is_generic": true,
-    "is_common": true,
-    "popularity_rank": 95,
+    "is_common": false,
+    "popularity_rank": null,
     "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
@@ -2963,16 +3027,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 96,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 29,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ]
   },
   {
@@ -2994,16 +3066,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 97,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 30,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ]
   },
   {
@@ -3029,8 +3109,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 98,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 31,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3060,8 +3140,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 99,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 32,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3091,8 +3171,8 @@
     ],
     "is_generic": true,
     "is_common": true,
-    "popularity_rank": 100,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "popularity_rank": 33,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3121,9 +3201,9 @@
       "aa battery"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 89,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3214,9 +3294,9 @@
       "aaa battery"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 90,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3586,9 +3666,9 @@
       "led bulb"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 91,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3679,9 +3759,9 @@
       "led tube light"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 92,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -3772,9 +3852,9 @@
       "matchbox"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 93,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -4795,9 +4875,9 @@
       "wax candle"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 94,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -5353,9 +5433,9 @@
       "cola soft drink"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 55,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -5944,9 +6024,9 @@
       "lemon soft drink"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 56,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -6037,9 +6117,9 @@
       "mango drink"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 58,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -6316,9 +6396,9 @@
       "orange soft drink"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 57,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -6409,9 +6489,9 @@
       "packaged drinking water"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 53,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -6502,9 +6582,9 @@
       "soda water"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 54,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -7057,7 +7137,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -7066,7 +7150,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ]
   },
   {
@@ -7088,7 +7176,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -7097,7 +7189,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "curd"
+      "curd",
+      "dahi",
+      "mosaru",
+      "thayir",
+      "perugu"
     ]
   },
   {
@@ -8399,7 +8495,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -8408,7 +8508,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ]
   },
   {
@@ -8430,7 +8534,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -8439,7 +8547,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ]
   },
   {
@@ -8461,7 +8573,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -8470,7 +8586,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "banana"
+      "banana",
+      "kela",
+      "baale hannu",
+      "vazhai pazham",
+      "arati pandu"
     ]
   },
   {
@@ -8774,9 +8894,9 @@
       "brinjal"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 38,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -8867,9 +8987,9 @@
       "cabbage"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 40,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -11006,9 +11126,9 @@
       "okra"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 39,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -11096,16 +11216,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 36,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ]
   },
   {
@@ -11127,7 +11255,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ],
     "is_generic": true,
     "is_common": false,
@@ -11136,7 +11268,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ]
   },
   {
@@ -11158,7 +11294,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ],
     "is_generic": true,
     "is_common": false,
@@ -11167,7 +11307,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "onion"
+      "onion",
+      "pyaaz",
+      "eerulli",
+      "vengayam",
+      "ullipaya"
     ]
   },
   {
@@ -11654,16 +11798,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 35,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ]
   },
   {
@@ -11685,7 +11837,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ],
     "is_generic": true,
     "is_common": false,
@@ -11694,7 +11850,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ]
   },
   {
@@ -11716,7 +11876,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ],
     "is_generic": true,
     "is_common": false,
@@ -11725,7 +11889,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato"
+      "potato",
+      "aloo",
+      "aalugadde",
+      "urulai kizhangu",
+      "bangaladumpa"
     ]
   },
   {
@@ -12398,16 +12566,24 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 37,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ]
   },
   {
@@ -12429,7 +12605,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ],
     "is_generic": true,
     "is_common": false,
@@ -12438,7 +12618,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ]
   },
   {
@@ -12460,7 +12644,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ],
     "is_generic": true,
     "is_common": false,
@@ -12469,7 +12657,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "tomato"
+      "tomato",
+      "tamatar",
+      "tomato hannu",
+      "thakkali",
+      "tomata"
     ]
   },
   {
@@ -14537,7 +14729,12 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14546,7 +14743,12 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ]
   },
   {
@@ -14568,7 +14770,12 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14577,7 +14784,12 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ]
   },
   {
@@ -14599,7 +14811,12 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14608,7 +14825,12 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "rice"
+      "rice",
+      "chawal",
+      "akki",
+      "arisi",
+      "biyyam",
+      "चावल"
     ]
   },
   {
@@ -14723,7 +14945,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14732,7 +14957,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ]
   },
   {
@@ -14754,7 +14982,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14763,7 +14994,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ]
   },
   {
@@ -14785,7 +15019,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ],
     "is_generic": true,
     "is_common": false,
@@ -14794,7 +15031,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sona masoori rice"
+      "sona masoori rice",
+      "sona masoori",
+      "akki",
+      "சோனா மசூரி அரிசி"
     ]
   },
   {
@@ -15223,7 +15463,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ],
     "is_generic": true,
     "is_common": false,
@@ -15232,7 +15475,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ]
   },
   {
@@ -15254,7 +15500,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ],
     "is_generic": true,
     "is_common": false,
@@ -15263,7 +15512,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ]
   },
   {
@@ -15285,7 +15537,10 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ],
     "is_generic": true,
     "is_common": false,
@@ -15294,7 +15549,10 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "whole wheat atta"
+      "whole wheat atta",
+      "atta",
+      "gehun ka atta",
+      "गेहूं का आटा"
     ]
   },
   {
@@ -15726,9 +15984,9 @@
       "dishwashing bar"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 80,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -15819,9 +16077,9 @@
       "dishwashing liquid"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 81,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -16005,9 +16263,9 @@
       "fabric softener"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 79,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -16377,9 +16635,9 @@
       "kitchen scrubber"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 82,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -16470,9 +16728,9 @@
       "laundry detergent liquid"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 78,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -16563,9 +16821,9 @@
       "laundry detergent powder"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 77,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -17247,9 +17505,9 @@
       "aluminium foil"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 88,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -17805,9 +18063,9 @@
       "food storage container"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 83,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -18084,9 +18342,9 @@
       "kitchen towel"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 87,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -18177,9 +18435,9 @@
       "lunch box"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 84,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -18549,9 +18807,9 @@
       "reusable water bottle"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 86,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -18921,9 +19179,9 @@
       "tiffin box"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 85,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -20317,7 +20575,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ],
     "is_generic": true,
     "is_common": false,
@@ -20326,7 +20588,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ]
   },
   {
@@ -20349,7 +20615,10 @@
     "language_names": {},
     "search_aliases": [
       "sugar",
-      "cheeni"
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ],
     "is_generic": false,
     "is_common": false,
@@ -20359,8 +20628,10 @@
     "emoji": "🛍️",
     "keywords": [
       "sugar",
-      "sugar",
-      "cheeni"
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ]
   },
   {
@@ -20382,7 +20653,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ],
     "is_generic": true,
     "is_common": false,
@@ -20391,7 +20666,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "sugar"
+      "sugar",
+      "cheeni",
+      "sakkare",
+      "sarkkarai",
+      "panchadara"
     ]
   },
   {
@@ -20787,7 +21066,9 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ],
     "is_generic": true,
     "is_common": false,
@@ -20796,7 +21077,9 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ]
   },
   {
@@ -20818,7 +21101,9 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ],
     "is_generic": true,
     "is_common": false,
@@ -20827,7 +21112,9 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ]
   },
   {
@@ -20849,7 +21136,9 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ],
     "is_generic": true,
     "is_common": false,
@@ -20858,7 +21147,9 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "bath soap"
+      "bath soap",
+      "sabun",
+      "soap"
     ]
   },
   {
@@ -22311,9 +22602,9 @@
       "herbal toothpaste"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 63,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -22404,9 +22695,9 @@
       "medium toothbrush"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 61,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -23148,9 +23439,9 @@
       "soft toothbrush"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 60,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -23424,16 +23715,20 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 59,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ]
   },
   {
@@ -23455,7 +23750,9 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ],
     "is_generic": true,
     "is_common": false,
@@ -23464,7 +23761,9 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ]
   },
   {
@@ -23486,7 +23785,9 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ],
     "is_generic": true,
     "is_common": false,
@@ -23495,7 +23796,9 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toothbrush"
+      "toothbrush",
+      "brush",
+      "tooth brush"
     ]
   },
   {
@@ -23520,9 +23823,9 @@
       "toothpaste"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 62,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -23646,9 +23949,9 @@
       "toothpowder"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 64,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -23925,9 +24228,9 @@
       "dry cat food"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 96,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -24018,9 +24321,9 @@
       "dry dog food"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 95,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -24390,9 +24693,9 @@
       "pet food bowl"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 97,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -24483,9 +24786,9 @@
       "pet shampoo"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 99,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -24576,9 +24879,9 @@
       "pet waste bags"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 100,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -24669,9 +24972,9 @@
       "pet water bowl"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 98,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -25844,7 +26147,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -25853,7 +26160,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ]
   },
   {
@@ -25875,7 +26186,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -25884,7 +26199,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "moong dal"
+      "moong dal",
+      "moong",
+      "hesaru bele",
+      "paasi paruppu",
+      "pesara pappu"
     ]
   },
   {
@@ -26154,7 +26473,12 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -26163,7 +26487,12 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ]
   },
   {
@@ -26185,7 +26514,12 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -26194,7 +26528,12 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "tuvar dal",
+      "togari bele",
+      "thuvaram paruppu",
+      "kandi pappu"
     ]
   },
   {
@@ -26251,7 +26590,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -26260,7 +26603,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ]
   },
   {
@@ -26282,7 +26629,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -26291,7 +26642,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "urad dal"
+      "urad dal",
+      "urad",
+      "uddina bele",
+      "ulutham paruppu",
+      "minapa pappu"
     ]
   },
   {
@@ -27031,9 +27386,9 @@
       "cookies"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 45,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -27217,9 +27572,9 @@
       "cream biscuits"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 43,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -27310,9 +27665,9 @@
       "digestive biscuits"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 44,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -27496,9 +27851,9 @@
       "glucose biscuits"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 42,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -28240,9 +28595,9 @@
       "marie biscuits"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 41,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -29200,16 +29555,18 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 46,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ]
   },
   {
@@ -29231,7 +29588,8 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ],
     "is_generic": true,
     "is_common": false,
@@ -29240,7 +29598,8 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ]
   },
   {
@@ -29262,7 +29621,8 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ],
     "is_generic": true,
     "is_common": false,
@@ -29271,7 +29631,8 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "potato chips"
+      "potato chips",
+      "chips"
     ]
   },
   {
@@ -30753,9 +31114,9 @@
       "cumin powder"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 34,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -31804,7 +32165,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ],
     "is_generic": true,
     "is_common": false,
@@ -31813,7 +32178,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ]
   },
   {
@@ -31835,7 +32204,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ],
     "is_generic": true,
     "is_common": false,
@@ -31844,7 +32217,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "red chilli powder"
+      "red chilli powder",
+      "lal mirch",
+      "menasin pudi",
+      "milagai podi",
+      "karam"
     ]
   },
   {
@@ -31959,7 +32336,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -31968,7 +32349,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ]
   },
   {
@@ -31990,7 +32375,11 @@
     "region": [],
     "language_names": {},
     "search_aliases": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ],
     "is_generic": true,
     "is_common": false,
@@ -31999,7 +32388,11 @@
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
-      "turmeric powder"
+      "turmeric powder",
+      "haldi",
+      "arishina pudi",
+      "manjal podi",
+      "pasupu"
     ]
   },
   {
@@ -32768,9 +33161,9 @@
       "four-line notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 69,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -32861,9 +33254,9 @@
       "graph notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 70,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -33605,9 +33998,9 @@
       "plain notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 67,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -34163,9 +34556,9 @@
       "ruled notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 65,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -34570,9 +34963,9 @@
       "single-line notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 68,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -35035,9 +35428,9 @@
       "unruled notebook"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 66,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -35872,9 +36265,9 @@
       "kaju katli"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 50,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -36058,9 +36451,9 @@
       "laddoo"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 51,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -36244,9 +36637,9 @@
       "mysore pak"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 47,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -36430,9 +36823,9 @@
       "peda"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 48,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -36523,9 +36916,9 @@
       "rasgulla"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 52,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -36802,9 +37195,9 @@
       "soan papdi"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 49,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -37114,9 +37507,9 @@
       "ballpoint pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 71,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -37333,9 +37726,9 @@
       "black ballpoint pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 73,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -37426,9 +37819,9 @@
       "blue ballpoint pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 72,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -38263,9 +38656,9 @@
       "fountain pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 76,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -38356,9 +38749,9 @@
       "gel pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 75,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
@@ -39379,9 +39772,9 @@
       "red ballpoint pen"
     ],
     "is_generic": true,
-    "is_common": false,
-    "popularity_rank": null,
-    "source": "curated generic taxonomy based on everyday Indian household product types; no brand or price claims",
+    "is_common": true,
+    "popularity_rank": 74,
+    "source": "curated category-balanced top-100 candidate; estimated general-use ranking, not sales data",
     "verification_status": "generated_taxonomy",
     "emoji": "🛍️",
     "keywords": [
