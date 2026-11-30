@@ -3,19 +3,12 @@ import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
-import { PRODUCTS, PRODUCT_MAP } from './catalog.js';
-import { ProductSearchService } from './providers/productSearchService.js';
-import { OpenFoodFactsProvider } from './providers/openFoodFactsProvider.js';
-import { DemoCatalogueProvider } from './providers/demoCatalogueProvider.js';
-import {
-  QuickCommerceProvider,
-  detectPlatformFromQuery,
-  normalizePlatformName,
-  sanitizeDeliveryLocation,
-  sanitizeHttpUrl,
-  FALLBACK_SEARCH_PLATFORMS,
-} from './providers/quickCommerceProvider.js';
-import { parseUserProductQuery } from './providers/types.js';
+import { PRODUCTS, PRODUCT_MAP, CATEGORIES, searchCatalog } from './catalog.js';
+
+function sanitizeHttpUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+  try { const u = new URL(rawUrl.trim()); return ['https:','http:'].includes(u.protocol) ? u.toString() : null; } catch { return null; }
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,12 +52,6 @@ const audioUpload = multer({
   },
 });
 
-const quickCommerceProvider = new QuickCommerceProvider();
-const productSearchService = new ProductSearchService();
-productSearchService.registerProductProvider(quickCommerceProvider);
-productSearchService.registerProductProvider(new OpenFoodFactsProvider());
-productSearchService.registerProductProvider(new DemoCatalogueProvider());
-
 const allowedOrigins = new Set([
   'https://zeozex.github.io',
 ]);
@@ -99,9 +86,9 @@ function getGeminiClient() {
 }
 
 function buildCatalogPrompt() {
-  return PRODUCTS.map(
-    (p) => `- id: "${p.id}" | ${p.name} (${p.brand}) | unit: ${p.unit} | price: ₹${p.price} | terms: ${p.keywords.join(', ')}`
-  ).join('\n');
+  return PRODUCTS.filter((p) => p.is_common).sort((a,b)=>(a.popularity_rank||99999)-(b.popularity_rank||99999)).slice(0,100)
+    .map((p) => `- id: "${p.id}" | ${p.brand ? p.brand+' ' : ''}${p.name} | pack: ${p.packSize} | price: unknown | category: ${p.category} | aliases: ${p.keywords.join(', ')}`)
+    .join('\n');
 }
 
 function sanitizeCartInput(rawCart) {
@@ -719,7 +706,7 @@ const TOOL_DECLARATIONS = [
   {
     name: 'search_products',
     description:
-      'Search the configured QuickCommerceAPI store/platform and Open Food Facts, with a clearly labeled demo fallback. Search any consumer product category when possible; report only returned data and clearly mark unavailable prices/stock.',
+      'Search the bundled offline Indian everyday-products catalog. It contains generic product types and some demo-brand records; do not claim live stock, current prices, or retailer availability.',
     parameters: {
       type: Type.OBJECT,
       properties: {
@@ -741,7 +728,7 @@ const TOOL_DECLARATIONS = [
         },
         platform: {
           type: Type.STRING,
-          description: 'Optional single store platform (BlinkIt, Zepto, Swiggy, BigBasket, DMart, JioMart, Minutes).',
+          description: 'Optional brand or category context. No retailer API is queried.',
         },
       },
       required: ['query'],
@@ -785,54 +772,13 @@ function stripPlatformPhrase(text) {
 }
 
 export function formatProductSearchReply(criteria, searchOutput) {
-  const results = Array.isArray(searchOutput?.results) ? searchOutput.results : [];
-  const qcStatus = searchOutput?.quickCommerceStatus;
-  const labelQuery =
-    [criteria?.brand, criteria?.productName, criteria?.packSize].filter(Boolean).join(' ').trim() ||
-    criteria?.query ||
-    'your request';
-
-  const qcNote =
-    qcStatus && !qcStatus.configured
-      ? ' Live quick-commerce prices require QUICKCOMMERCE_API_KEY on the server.'
-      : qcStatus?.error && !results.some((r) => r.sourceProvider === 'quickcommerce')
-        ? ` (${qcStatus.error})`
-        : '';
-
-  if (!results.length) {
-    return `No matching product was found for "${labelQuery}"${qcStatus?.platform ? ` on ${qcStatus.platform}` : ''}.${qcNote} Try a simpler product name or verify the brand and pack size.`;
-  }
-
-  const top = results[0];
-  const moreCount = results.length - 1;
-  let priceDesc;
-  if (top.price?.type === 'live' && typeof top.price.amount === 'number') {
-    const cur = top.price.currency === 'INR' ? '₹' : `${top.price.currency || ''} `;
-    priceDesc = `live price ${cur}${top.price.amount}${top.price.mrp ? ` (MRP ${cur}${top.price.mrp})` : ''}`;
-  } else if (top.price?.type === 'reported' && typeof top.price.amount === 'number') {
-    const cur = top.price.currency === 'INR' ? '₹' : `${top.price.currency || ''} `;
-    priceDesc = `reported price ${cur}${top.price.amount} (reported source, checked ${top.price.lastChecked || 'recently'})`;
-  } else if (top.price?.type === 'estimated' && typeof top.price.amount === 'number') {
-    priceDesc = `sample demo price ₹${top.price.amount}`;
-  } else if (top.pricePending) {
-    priceDesc = 'checking price data in the background';
-  } else {
-    priceDesc = 'price unavailable';
-  }
-
-  const sourceNote =
-    top.sourceProvider === 'quickcommerce'
-      ? `${top.platform?.name || qcStatus?.platform || 'QuickCommerce'} via QuickCommerceAPI`
-      : top.sourceProvider === 'demo-catalogue'
-        ? 'Demo catalogue fallback'
-        : 'Open Food Facts';
-
-  const stockNote = top.availability?.verified
-    ? top.availability.note
-    : 'Live store availability is unverified';
-
-  const moreNote = moreCount > 0 ? ` Showing ${results.length} matches below—tap "+ Add to cart" on a specific item to add it.` : ' Tap "+ Add to cart" below to confirm adding it.';
-  return `Top match from ${sourceNote}: ${top.name} (${top.brand}, ${top.packSize}) — ${priceDesc}. ${stockNote}.${moreNote}${top.sourceProvider !== 'quickcommerce' ? qcNote : ''}`;
+  const results=Array.isArray(searchOutput?.results)?searchOutput.results:[];
+  const label=[criteria?.brand,criteria?.productName,criteria?.packSize].filter(Boolean).join(' ').trim()||criteria?.query||'your request';
+  if(!results.length)return `No matching product was found for "${label}". Try a simpler product name or check the brand and pack size.`;
+  const top=results[0];
+  const brand=top.brand?top.brand+' ':'';
+  const price=typeof top.price?.amount==='number'?('₹'+top.price.amount):'price unavailable';
+  return `Local catalog match: ${brand}${top.name} (${top.packSize||top.unit||'pack size not specified'}) — ${price}. The catalog does not confirm live stock or retailer pricing. Showing ${results.length} match(es); choose a specific item before adding it to your cart.`;
 }
 
 async function callGeminiWithRetry(ai, params, maxRetries = 1) {
@@ -862,132 +808,44 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/config/status', async (_req, res) => {
-  const platforms = await quickCommerceProvider.getSupportedPlatforms();
-  res.json({
-    ok: true,
-    geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
-    groqConfigured: Boolean(process.env.GROQ_API_KEY?.trim()),
-    quickCommerceConfigured: quickCommerceProvider.isConfigured(),
-    supportedPlatforms: platforms.search || FALLBACK_SEARCH_PLATFORMS,
-  });
+app.get('/api/config/status', (_req, res) => {
+  res.json({ ok:true, geminiConfigured:Boolean(process.env.GEMINI_API_KEY?.trim()), groqConfigured:Boolean(process.env.GROQ_API_KEY?.trim()), localCatalog:true, productCount:PRODUCTS.length });
 });
 
-app.get('/api/products', (_req, res) => {
-  res.json({ products: PRODUCTS });
+app.get('/api/products', (_req,res) => {
+  res.json({ products: PRODUCTS.filter(p=>p.is_common).sort((a,b)=>(a.popularity_rank||99999)-(b.popularity_rank||99999)).slice(0,100) });
 });
 
-app.get('/api/products/blinkit', async (req, res) => {
-  const rawQuery = typeof req.query.q === 'string' ? req.query.q.trim() : '';
-  const query = rawQuery || 'grocery';
-  const location = sanitizeDeliveryLocation({
-    lat: req.query.lat,
-    lon: req.query.lon,
-    label: req.query.locationLabel,
-  });
-  const rawLimit = Number(req.query.limit);
-  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(20, Math.round(rawLimit))) : 12;
-
-  try {
-    const result = await quickCommerceProvider.search({
-      query,
-      platform: 'BlinkIt',
-      location,
-    });
-    if (!result.configured) {
-      return res.status(503).json({
-        ok: false,
-        configured: false,
-        platform: 'BlinkIt',
-        location: result.location,
-        query,
-        products: [],
-        error: result.error || 'QUICKCOMMERCE_API_KEY is not configured on the server.',
-      });
-    }
-    if (result.error) {
-      return res.status(502).json({
-        ok: false,
-        configured: true,
-        platform: 'BlinkIt',
-        location: result.location,
-        query,
-        products: [],
-        error: result.error,
-      });
-    }
-    return res.json({
-      ok: true,
-      configured: true,
-      platform: 'BlinkIt',
-      location: result.location,
-      query,
-      products: (Array.isArray(result.items) ? result.items : []).slice(0, limit),
-      cacheHit: Boolean(result.cacheHit),
-      attribution: 'Live product data from BlinkIt via QuickCommerceAPI',
-    });
-  } catch (err) {
-    return res.status(502).json({
-      ok: false,
-      configured: quickCommerceProvider.isConfigured(),
-      platform: 'BlinkIt',
-      location,
-      query,
-      products: [],
-      error: `Failed to fetch Blinkit products: ${err?.message || 'Unknown error'}`,
-    });
-  }
+app.get('/api/catalog/categories', (_req,res) => res.json({ categories:CATEGORIES }));
+app.get('/api/catalog/products', (req,res) => {
+  const rawLimit=Number(req.query.limit);
+  const limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(100,Math.round(rawLimit))):100;
+  const offset=Math.max(0,Number(req.query.offset)||0);
+  const category=typeof req.query.category==='string'?req.query.category.trim():'';
+  const products=searchCatalog('',{category,limit:Math.min(100,limit+offset)}).slice(offset,offset+limit);
+  res.json({products,total:PRODUCTS.length,shown:products.length,offline:true});
 });
 
-app.get('/api/products/platforms', async (_req, res) => {
-  const platforms = await quickCommerceProvider.getSupportedPlatforms();
-  res.json(platforms);
+app.get('/api/catalog/search', (req,res) => {
+  const q=typeof req.query.q==='string'?req.query.q.trim():'';
+  const category=typeof req.query.category==='string'?req.query.category.trim():'';
+  const brand=typeof req.query.brand==='string'?req.query.brand.trim():'';
+  const rawLimit=Number(req.query.limit);
+  const limit=Number.isFinite(rawLimit)?Math.max(1,Math.min(50,Math.round(rawLimit))):20;
+  if(!q&&!category&&!brand)return res.status(400).json({error:'Provide a search query, category, or brand.'});
+  const results=searchCatalog(q,{category,brand,limit});
+  res.json({query:q,results,total:results.length,offline:true});
 });
 
-app.get('/api/products/search', async (req, res) => {
-  const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
-  const brand = typeof req.query.brand === 'string' ? req.query.brand.trim() : '';
-  const productName = typeof req.query.productName === 'string' ? req.query.productName.trim() : '';
-  const packSize = typeof req.query.packSize === 'string' ? req.query.packSize.trim() : '';
-  const platform = normalizePlatformName(req.query.platform || detectPlatformFromQuery(q));
-  const location = sanitizeDeliveryLocation({
-    lat: req.query.lat,
-    lon: req.query.lon,
-    label: req.query.locationLabel,
-  });
-  const includeDemoFallback = req.query.includeDemo !== 'false';
-  const waitForPrices = req.query.waitForPrices === 'true';
-  const rawLimit = Number(req.query.limit);
-  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(10, Math.round(rawLimit))) : 5;
-
-  if (!q && !brand && !productName) {
-    return res.status(400).json({ error: 'Provide at least q, brand, or productName to search.' });
-  }
-
-  const parsed = q ? parseUserProductQuery(stripPlatformPhrase(q)) : { brand: '', productName: '', packSize: '' };
-  const resolvedBrand = brand || parsed.brand;
-  const resolvedProductName = productName || parsed.productName;
-  const resolvedPackSize = packSize || parsed.packSize;
-
-  try {
-    const searchResult = await productSearchService.search({
-      query: q,
-      brand: resolvedBrand,
-      productName: resolvedProductName,
-      packSize: resolvedPackSize,
-      platform,
-      location,
-      includeDemoFallback,
-      limit,
-      waitForPrices,
-    });
-    return res.json({
-      query: { q, brand: resolvedBrand, productName: resolvedProductName, packSize: resolvedPackSize, platform, location },
-      ...searchResult,
-    });
-  } catch (err) {
-    return res.status(502).json({ error: `Product search failed: ${err?.message || 'Unknown error'}` });
-  }
+app.get('/api/products/search', (req,res) => {
+  const q=typeof req.query.q==='string'?req.query.q.trim():'';
+  const brand=typeof req.query.brand==='string'?req.query.brand.trim():'';
+  const productName=typeof req.query.productName==='string'?req.query.productName.trim():'';
+  const packSize=typeof req.query.packSize==='string'?req.query.packSize.trim():'';
+  const category=typeof req.query.category==='string'?req.query.category.trim():'';
+  if(!q&&!brand&&!productName)return res.status(400).json({error:'Provide at least q, brand, or productName to search.'});
+  const results=searchCatalog(q,{brand,productName,packSize,category,limit:Math.max(1,Math.min(10,Number(req.query.limit)||5))});
+  res.json({query:{q,brand,productName,packSize},results,pendingPriceBarcodes:[],providersQueried:[{provider:'local-catalog',count:results.length}],attribution:'Bundled local catalog; prices and availability are not provided',offline:true});
 });
 
 function buildGeminiHistoryContents(history) {
@@ -1113,65 +971,15 @@ export async function runAssistantTurn({
           },
         });
       } else if (name === 'search_products') {
-        const searchText = [args.query, args.brand, args.productName, args.packSize].filter(Boolean).join(' ');
-        if (isRestrictedShoppingItem(searchText)) {
-          functionResponseParts.push({ functionResponse: { ...(call.id ? { id: call.id } : {}), name: 'search_products', response: { ok: false, error: 'I can help with ordinary everyday shopping items, but not restricted or dangerous products.' } } });
+        const searchText=[args.query,args.brand,args.productName,args.packSize].filter(Boolean).join(' ');
+        if(isRestrictedShoppingItem(searchText)){
+          functionResponseParts.push({functionResponse:{...(call.id?{id:call.id}:{}),name:'search_products',response:{ok:false,error:'I can help with ordinary everyday shopping items, but not restricted or dangerous products.'}}});
           continue;
         }
-        const searchPlatform = normalizePlatformName(args.platform || requestedPlatform);
-        const searchOutput = await productSearchService.search({
-          query: typeof args.query === 'string' ? args.query : message,
-          brand: typeof args.brand === 'string' ? args.brand : '',
-          productName: typeof args.productName === 'string' ? args.productName : '',
-          packSize: typeof args.packSize === 'string' ? args.packSize : '',
-          platform: searchPlatform,
-          location: deliveryLocation,
-          includeDemoFallback: true,
-          limit: 4,
-          waitForPrices: false,
-        });
-        externalResults = searchOutput.results;
-        knownProducts = [
-          ...knownProducts,
-          ...searchOutput.results.map((item) => ({
-            id: item.id,
-            name: item.name,
-            brand: item.brand,
-            unit: item.packSize,
-            price: item.price?.amount ?? null,
-            platform: item.platform?.name || '',
-            imageUrl: item.imageUrl || null,
-            productUrl: item.productUrl || null,
-          })),
-        ];
-        pendingPriceBarcodes = searchOutput.pendingPriceBarcodes;
-        quickCommerceStatus = searchOutput.quickCommerceStatus;
-        attribution = searchOutput.attribution;
-        searchDurationMs = searchOutput.searchDurationMs;
-
-        functionResponseParts.push({
-          functionResponse: {
-            ...(call.id ? { id: call.id } : {}),
-            name: 'search_products',
-            response: {
-              quickCommerceStatus,
-              attribution,
-              results: searchOutput.results.map((item) => ({
-                id: item.id,
-                name: item.name,
-                brand: item.brand,
-                packSize: item.packSize,
-                sourceProvider: item.sourceProvider,
-                platform: item.platform?.name || null,
-                sla: item.platform?.sla || null,
-                price: item.price,
-                pricePending: Boolean(item.pricePending),
-                availability: item.availability,
-                hasStoreLink: Boolean(item.productUrl),
-              })),
-            },
-          },
-        });
+        const searchOutput={results:searchCatalog(typeof args.query==='string'?args.query:message,{brand:typeof args.brand==='string'?args.brand:'',productName:typeof args.productName==='string'?args.productName:'',packSize:typeof args.packSize==='string'?args.packSize:'',limit:4})};
+        externalResults=searchOutput.results;
+        knownProducts=[...knownProducts,...searchOutput.results.map(item=>({id:item.id,name:item.name,brand:item.brand,unit:item.packSize,price:null,platform:'Local catalog',imageUrl:null,productUrl:null}))];
+        functionResponseParts.push({functionResponse:{...(call.id?{id:call.id}:{}),name:'search_products',response:{offline:true,results:searchOutput.results.map(item=>({id:item.id,name:item.name,brand:item.brand,packSize:item.packSize,sourceProvider:'local-catalog',price:null,pricePending:false,availability:null,hasStoreLink:false}))}}});
       } else if (name === 'manage_preferences') {
         const prefResult = executePreferenceOperations(workingPrefs, args.operations);
         workingPrefs = prefResult.preferences;
@@ -1221,10 +1029,8 @@ export async function runAssistantTurn({
     cartErrors,
     preferenceActions: appliedPreferenceActions,
     externalResults,
-    pendingPriceBarcodes,
-    ...(quickCommerceStatus ? { quickCommerceStatus } : {}),
-    ...(attribution ? { attribution } : {}),
-    ...(searchDurationMs !== null ? { searchDurationMs } : {}),
+    pendingPriceBarcodes:[],
+    offlineCatalog:true,
     model: GEMINI_MODEL,
   };
 }
@@ -1236,10 +1042,8 @@ app.post('/api/assistant', async (req, res) => {
   }
 
   const message = rawMessage.trim().slice(0, 500);
-  const requestedPlatform = normalizePlatformName(
-    detectPlatformFromQuery(message) || req.body?.platform
-  );
-  const deliveryLocation = sanitizeDeliveryLocation(req.body?.location);
+  const requestedPlatform = '';
+  const deliveryLocation = null;
   const cartItems = sanitizeCartInput(req.body?.cart);
   const preferences = sanitizePreferencesInput(req.body?.preferences);
   const preferenceNotes = typeof req.body?.preferenceNotes === 'string' ? req.body.preferenceNotes.trim().slice(0, 2000) : '';
