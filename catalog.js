@@ -54,6 +54,9 @@ export function searchCatalog(query = '', options = {}) {
     if (name && q.includes(name)) score += 40;
     if (aliases.includes(q)) score += 20;
     const productText = norm([name, aliases, ...Object.values(p.language_names || {})].join(' '));
+    const specificDescriptors=['a3','a4','a5','a6','long','short','ruled','unruled','graph','spiral','hardbound','softbound','plain','single line','four line','king size','letter size','pocket','practical','lab record','full cream','double toned','toned','standardised','uht','lactose free','cow','buffalo','white','brown','whole wheat','instant','filter','blue','black','red','gel','mechanical','herbal','anti dandruff'];
+    const requestedDescriptors=specificDescriptors.filter(descriptor=>q.includes(norm(descriptor)));
+    if(requestedDescriptors.some(descriptor=>!productText.includes(norm(descriptor))))continue;
     const brandTokens = brandFilter.split(' ').filter(Boolean);
     const requestedProductTokens = tokens.filter(token => !brandTokens.includes(token) && !/^\d/.test(token) && !['ml','l','g','kg','gm','pcs','piece','pieces','pack'].includes(token));
     if (brandFilter && requestedProductTokens.length && !requestedProductTokens.some(token => productText.split(' ').includes(token))) continue;
