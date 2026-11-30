@@ -118,15 +118,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 .prefs-empty{padding:28px 20px;text-align:center;color:var(--muted);font-size:13.5px}
 .prefs-empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
 .prefs-empty p{margin:0 0 14px;line-height:1.5}
-.blinkit-controls{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
-.blinkit-search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px}
-.blinkit-search:focus-within{border-color:var(--green)}
-.blinkit-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:7px 10px;font-size:13px;color:var(--ink)}
-.blinkit-search button{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
-.blinkit-chips{display:flex;gap:7px;flex-wrap:wrap}
-.blinkit-chip{background:#f8f9f5;border:1px solid var(--line);padding:6px 11px;border-radius:999px;color:#465247;font-size:12px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
-.blinkit-chip:hover{border-color:#9bbda0;background:#eef6eb}
-.blinkit-chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.catalog-controls{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.catalog-search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px}
+.catalog-search:focus-within{border-color:var(--green)}
+.catalog-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:7px 10px;font-size:13px;color:var(--ink)}
+.catalog-search button{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.catalog-chips{display:flex;gap:7px;flex-wrap:wrap}
+.catalog-chip{background:#f8f9f5;border:1px solid var(--line);padding:6px 11px;border-radius:999px;color:#465247;font-size:12px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.catalog-chip:hover{border-color:#9bbda0;background:#eef6eb}
+.catalog-chip.active{background:var(--green);border-color:var(--green);color:#fff}
 .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .catalog-state{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;color:var(--muted);font-size:13.5px}
 .catalog-state strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
@@ -233,8 +233,8 @@ footer{margin-top:28px;text-align:center;color:#90988f;font-size:11.5px}
 body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);color:var(--ink)}
 .pill,.search-card,.prefs-card,.product,.panel,.chat-panel,.assistant-card,.catalog-state{background:var(--card);border-color:var(--line);color:var(--ink)}
 .bubble.bot{background:#1a2639;color:var(--ink)}.search-card-title,.product h4,.cart-info strong,.prefs-empty strong{color:var(--ink)}
-.context-field,.custom-loc-row input,.input-row,.blinkit-search,.prefs-table input,.quick button,.blinkit-chip,.kitchen-tabs,.prefs-table th,.prefs-table td{background:#151f32;color:var(--ink);border-color:var(--line)}
-.context-field select,.input-row input,.blinkit-search input,.prefs-table input{color:var(--ink)}
+.context-field,.custom-loc-row input,.input-row,.catalog-search,.prefs-table input,.quick button,.catalog-chip,.kitchen-tabs,.prefs-table th,.prefs-table td{background:#151f32;color:var(--ink);border-color:var(--line)}
+.context-field select,.input-row input,.catalog-search input,.prefs-table input{color:var(--ink)}
 .input-row:focus-within,.prefs-table input:focus{background:#18243a}.kitchen-tab.active{background:#24364d;color:#b8f28c}
 .product-visual,.cart-emoji{background:#1b2940}.product:nth-child(4n+2) .product-visual,.product:nth-child(4n+3) .product-visual,.product:nth-child(4n+4) .product-visual{background:#1b2940}
 .prefs-error{background:#40242b;color:#ffc0c0;border-color:#65313b}.prefs-empty{color:var(--muted)}
@@ -292,7 +292,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
   <div class="chat-panel">
     <div class="panel-head"><h3>Assistant conversation</h3><span class="panel-sub">Gemini AI · Live cart</span></div>
     <div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble bot"><span class="bubble-text">Hi! Tell me what you need for your kitchen. I can help build your grocery cart. 🥕</span></div></div>
-    <div class="note">Live Blinkit grocery catalog via QuickCommerceAPI · Powered by Gemini AI.</div>
+    <div class="note">Live catalog grocery catalog via QuickCommerceAPI · Powered by Gemini AI.</div>
   </div>
   <div class="assistant-card">
     <div class="assistant-top"><h3>Talk to your assistant</h3><span class="status" id="voiceStatus">● Ready</span></div>
@@ -340,38 +340,38 @@ body{background:radial-gradient(ellipse at 15% 0%,#17233b 0%,var(--bg) 45%);colo
 <section class="storefront">
  <div class="catalog-section">
   <div class="kitchen-tabs" role="tablist" aria-label="Kitchen views">
-   <button class="kitchen-tab active" id="tabCatalog" type="button" role="tab" aria-selected="true" onclick="setKitchenTab('catalog')">Blinkit Groceries</button>
+   <button class="kitchen-tab active" id="tabCatalog" type="button" role="tab" aria-selected="true" onclick="setKitchenTab('catalog')">Everyday Products</button>
    <button class="kitchen-tab" id="tabPreferences" type="button" role="tab" aria-selected="false" onclick="setKitchenTab('preferences')">Preferences List <span id="prefsCountLabel">(0)</span></button>
   </div>
   <div id="catalogView">
-   <div class="section-head"><div><h3>Everyday Grocery Products</h3><p id="blinkitSubtitle">Milk, bread, rice, dal and daily essentials</p></div><button class="text-btn" id="refreshBlinkitBtn" type="button" onclick="loadBlinkitProducts(blinkitState.query)">Refresh ↻</button></div>
-   <div class="blinkit-controls">
-    <form class="blinkit-search" id="blinkitSearchForm"><input id="blinkitSearchInput" type="search" autocomplete="off" placeholder="Search Blinkit groceries (e.g. milk, bread, atta, butter)…" aria-label="Search Blinkit products"><button type="submit">Search</button></form>
-    <div class="blinkit-chips" id="blinkitCategoryChips" role="group" aria-label="Quick Blinkit categories">
-     <button type="button" class="blinkit-chip active" data-blinkit-query="grocery">Groceries</button>
-     <button type="button" class="blinkit-chip" data-blinkit-query="milk">Milk</button>
-     <button type="button" class="blinkit-chip" data-blinkit-query="bread">Bread</button>
-     <button type="button" class="blinkit-chip" data-blinkit-query="rice dal">Rice &amp; Dal</button>
-     <button type="button" class="blinkit-chip" data-blinkit-query="butter cheese">Butter &amp; Cheese</button>
-     <button type="button" class="blinkit-chip" data-blinkit-query="vegetables">Vegetables</button>
+   <div class="section-head"><div><h3>Everyday Grocery Products</h3><p id="catalogSubtitle">Milk, bread, rice, dal and daily essentials</p></div><button class="text-btn" id="refreshCatalogBtn" type="button" onclick="loadCatalogProducts(catalogState.query)">Refresh ↻</button></div>
+   <div class="catalog-controls">
+    <form class="catalog-search" id="catalogSearchForm"><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="Search everyday products (e.g. milk, bread, atta, butter)…" aria-label="Search catalog products"><button type="submit">Search</button></form>
+    <div class="catalog-chips" id="catalogCategoryChips" role="group" aria-label="Quick catalog categories">
+     <button type="button" class="catalog-chip active" data-catalog-query="grocery">Groceries</button>
+     <button type="button" class="catalog-chip" data-catalog-query="milk">Milk</button>
+     <button type="button" class="catalog-chip" data-catalog-query="bread">Bread</button>
+     <button type="button" class="catalog-chip" data-catalog-query="rice dal">Rice &amp; Dal</button>
+     <button type="button" class="catalog-chip" data-catalog-query="butter cheese">Butter &amp; Cheese</button>
+     <button type="button" class="catalog-chip" data-catalog-query="vegetables">Vegetables</button>
     </div>
    </div>
    <div class="catalog" id="catalog"></div>
   </div>
   <div id="preferencesView" hidden>
    <div class="section-head"><div><h3>Kitchen Preferences List</h3><p>Your preferred categories, brands, and products — separate from your shopping cart</p></div><button class="add-pref-btn" id="addPrefBtn" type="button" onclick="startAddPreference()">+ Add Preference</button></div>
-   <div class="pref-intro"><strong>Make the assistant shop the way you do</strong>Keep brands, sizes, stores, budget habits, substitutions and things to avoid here. This guides suggestions only; it never silently adds items.<textarea id="preferenceNotes" placeholder="For example: Prefer Nandini dairy, compare Blinkit and Amazon, choose family packs when practical…"></textarea><button type="button" class="pref-btn primary" id="savePreferenceNotes" style="margin-top:8px">Save shopping guidance</button></div><div class="prefs-card" id="prefsCard"></div>
+   <div class="pref-intro"><strong>Make the assistant shop the way you do</strong>Keep brands, sizes, stores, budget habits, substitutions and things to avoid here. This guides suggestions only; it never silently adds items.<textarea id="preferenceNotes" placeholder="For example: Prefer Nandini dairy, compare catalog and Amazon, choose family packs when practical…"></textarea><button type="button" class="pref-btn primary" id="savePreferenceNotes" style="margin-top:8px">Save shopping guidance</button></div><div class="prefs-card" id="prefsCard"></div>
   </div>
  </div>
- <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><form class="custom-item-form" id="customItemForm"><h4>+ Add anything to your cart</h4><p>Add any product even if it is not in the catalog. Unknown prices stay unpriced.</p><div class="custom-item-grid"><input id="customItemName" class="wide" required maxlength="120" placeholder="Item name (required)" aria-label="Item name"><input id="customItemBrand" maxlength="80" placeholder="Brand (optional)" aria-label="Brand"><input id="customItemUnit" maxlength="60" placeholder="Size / pack (e.g. 1 L)" aria-label="Pack size"><input id="customItemQty" type="number" min="1" max="20" value="1" required aria-label="Quantity"><input id="customItemPrice" type="number" min="0" step="0.01" placeholder="Price ₹ (optional)" aria-label="Price in rupees"><select id="customItemStore" aria-label="Store"><option value="My shopping list">My shopping list</option><option value="Blinkit">Blinkit</option><option value="Amazon India">Amazon India</option><option value="Zepto">Zepto</option><option value="BigBasket">BigBasket</option><option value="JioMart">JioMart</option><option value="Flipkart">Flipkart</option><option value="Other store">Other store</option></select><input id="customItemUrl" class="wide" type="url" placeholder="Product link (optional)" aria-label="Product link"><button class="wide" type="submit">Add to cart</button></div></form><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><p class="note">Planning cart only — no checkout or order is placed. Use store links to buy separately.</p></div>
+ <div class="panel" id="cartPanel"><h3>Your cart <span style="color:var(--muted);font-weight:500;font-size:12px" id="cartSubtitle">· Nothing added yet</span></h3><div class="cart-list" id="cartList"><div class="empty">Your cart is waiting for its first item.</div></div><form class="custom-item-form" id="customItemForm"><h4>+ Add anything to your cart</h4><p>Add any product even if it is not in the catalog. Unknown prices stay unpriced.</p><div class="custom-item-grid"><input id="customItemName" class="wide" required maxlength="120" placeholder="Item name (required)" aria-label="Item name"><input id="customItemBrand" maxlength="80" placeholder="Brand (optional)" aria-label="Brand"><input id="customItemUnit" maxlength="60" placeholder="Size / pack (e.g. 1 L)" aria-label="Pack size"><input id="customItemQty" type="number" min="1" max="20" value="1" required aria-label="Quantity"><input id="customItemPrice" type="number" min="0" step="0.01" placeholder="Price ₹ (optional)" aria-label="Price in rupees"><select id="customItemStore" aria-label="Store"><option value="My shopping list">My shopping list</option><option value="catalog">catalog</option><option value="Amazon India">Amazon India</option><option value="Zepto">Zepto</option><option value="BigBasket">BigBasket</option><option value="JioMart">JioMart</option><option value="Flipkart">Flipkart</option><option value="Other store">Other store</option></select><input id="customItemUrl" class="wide" type="url" placeholder="Product link (optional)" aria-label="Product link"><button class="wide" type="submit">Add to cart</button></div></form><div class="cart-total"><span>Estimated total</span><span id="cartTotal">₹0</span></div><p class="note">Planning cart only — no checkout or order is placed. Use store links to buy separately.</p></div>
 </section>
 <footer>Grocery Voice Assistant · Demo experience · Sample prices may vary</footer>
 </div><div class="toast" id="toast"></div>
 <script>
 const API_BASE='https://grocery-assistant-dc2b.onrender.com';
-let blinkitProducts=[];
-const blinkitProductsById=new Map();
-const blinkitState={query:'grocery',loading:false,error:'',requestId:0};
+let catalogProducts=[];
+const catalogProductsById=new Map();
+const catalogState={query:'grocery',loading:false,error:'',requestId:0};
 
 const PREFS_STORAGE_KEY='grocery_kitchen_preferences_v1';
 const CART_STORAGE_KEY='grocery_cart_v2';
@@ -798,207 +798,48 @@ function isSafeHttpUrl(url){
     return typeof url==='string'&&(url.startsWith('https://')||url.startsWith('http://'));
 }
 
-function syncBlinkitChips(){
-    const q=blinkitState.query.trim().toLowerCase();
-    document.querySelectorAll('[data-blinkit-query]').forEach(btn=>{
-        const target=String(btn.getAttribute('data-blinkit-query')||'').trim().toLowerCase();
+function syncCatalogChips(){
+    const q=catalogState.query.trim().toLowerCase();
+    document.querySelectorAll('[data-catalog-query]').forEach(btn=>{
+        const target=String(btn.getAttribute('data-catalog-query')||'').trim().toLowerCase();
         btn.classList.toggle('active',target===q);
     });
 }
 
-function renderBlinkitCatalog(){
-    const grid=$('catalog');
-    if(!grid)return;
-    grid.innerHTML='';
-
-    if(blinkitState.loading){
-        const box=document.createElement('div');
-        box.className='catalog-state';
-        const title=document.createElement('strong');
-        title.textContent='Loading Blinkit products…';
-        const copy=document.createElement('p');
-        copy.textContent=`Fetching live items for "${blinkitState.query}" from Blinkit.`;
-        box.appendChild(title);
-        box.appendChild(copy);
-        grid.appendChild(box);
-        return;
-    }
-
-    if(blinkitState.error){
-        const box=document.createElement('div');
-        box.className='catalog-state';
-        const title=document.createElement('strong');
-        title.textContent='Unable to load Blinkit products';
-        const copy=document.createElement('p');
-        copy.textContent=blinkitState.error;
-        const retry=document.createElement('button');
-        retry.type='button';
-        retry.className='catalog-retry';
-        retry.textContent='Retry';
-        retry.onclick=()=>loadBlinkitProducts(blinkitState.query);
-        box.appendChild(title);
-        box.appendChild(copy);
-        box.appendChild(retry);
-        grid.appendChild(box);
-        return;
-    }
-
-    if(!blinkitProducts.length){
-        const box=document.createElement('div');
-        box.className='catalog-state';
-        const title=document.createElement('strong');
-        title.textContent='No Blinkit products found';
-        const copy=document.createElement('p');
-        copy.textContent=`Blinkit returned no products for "${blinkitState.query}". Try a different product name.`;
-        const resetBtn=document.createElement('button');
-        resetBtn.type='button';
-        resetBtn.className='catalog-retry';
-        resetBtn.textContent='Show Groceries';
-        resetBtn.onclick=()=>{
-            if($('blinkitSearchInput'))$('blinkitSearchInput').value='';
-            loadBlinkitProducts('grocery');
-        };
-        box.appendChild(title);
-        box.appendChild(copy);
-        box.appendChild(resetBtn);
-        grid.appendChild(box);
-        return;
-    }
-
-    blinkitProducts.forEach(item=>{
-        const card=document.createElement('article');
-        card.className='product';
-
-        const visual=document.createElement('div');
-        visual.className='product-visual';
-        if(isSafeHttpUrl(item.imageUrl)){
-            const img=document.createElement('img');
-            img.src=item.imageUrl;
-            img.alt=item.name||'Grocery product';
-            img.loading='lazy';
-            img.onerror=()=>{
-                visual.textContent='🛒';
-            };
-            visual.appendChild(img);
-        }else{
-            visual.textContent='🛒';
-        }
-        card.appendChild(visual);
-
-        const title=document.createElement('h4');
-        title.textContent=item.name||'Unnamed product';
-        card.appendChild(title);
-
-        const meta=document.createElement('div');
-        meta.className='meta';
-        const brandPart=item.brand&&item.brand!=='Brand not listed'?item.brand:'';
-        const packPart=item.packSize||'';
-        meta.textContent=[brandPart,packPart].filter(Boolean).join(' · ')||'Pack size not listed';
-        card.appendChild(meta);
-
-        if(item.availability&&item.availability.verified){
-            const stock=document.createElement('div');
-            const isOut=item.availability.status==='out_of_stock';
-            stock.className='product-stock'+(isOut?' out':'');
-            stock.textContent=isOut?'Out of stock':(item.availability.note||'In stock');
-            card.appendChild(stock);
-        }
-
-        const bottom=document.createElement('div');
-        bottom.className='product-bottom';
-
-        const priceWrap=document.createElement('div');
-        priceWrap.className='price-wrap';
-        const priceEl=document.createElement('span');
-        priceEl.className='price';
-        const amount=item.price&&typeof item.price.amount==='number'&&Number.isFinite(item.price.amount)
-            ?item.price.amount
-            :null;
-        priceEl.textContent=amount!==null?rupees(amount):'Price unavailable';
-        priceWrap.appendChild(priceEl);
-        if(amount!==null&&typeof item.price?.mrp==='number'&&Number.isFinite(item.price.mrp)&&item.price.mrp>amount){
-            const mrpEl=document.createElement('span');
-            mrpEl.className='price-mrp';
-            mrpEl.textContent=`MRP ${rupees(item.price.mrp)}`;
-            priceWrap.appendChild(mrpEl);
-        }
-        bottom.appendChild(priceWrap);
-
-        const addBtn=document.createElement('button');
-        addBtn.type='button';
-        addBtn.className='add-cart-btn';
-        const isOutOfStock=item.availability?.status==='out_of_stock';
-        addBtn.disabled=isOutOfStock;
-        addBtn.setAttribute('aria-label',`Add ${item.name||'product'} to cart`);
-        addBtn.textContent=isOutOfStock?'Out of stock':'Add to Cart';
-        addBtn.onclick=()=>addProduct(item,1,true);
-        bottom.appendChild(addBtn);
-
-        card.appendChild(bottom);
-        grid.appendChild(card);
+function syncCatalogChips(){
+    const q=catalogState.query.trim().toLowerCase();
+    document.querySelectorAll('[data-catalog-query]').forEach(btn=>{
+        const target=String(btn.getAttribute('data-catalog-query')||'').trim().toLowerCase();
+        btn.classList.toggle('active',target===q);
     });
 }
-
-async function loadBlinkitProducts(rawQuery=blinkitState.query){
-    const query=String(rawQuery||'').trim()||'grocery';
-    const requestId=++blinkitState.requestId;
-    blinkitState.query=query;
-    blinkitState.loading=true;
-    blinkitState.error='';
-    syncBlinkitChips();
-
-    const loc=getConfiguredLocation();
-    const sub=$('blinkitSubtitle');
-    if(sub)sub.textContent=`Loading Blinkit products for ${loc.label}…`;
-    renderBlinkitCatalog();
-
-    try{
-        const params=new URLSearchParams({
-            q:query,
-            lat:String(loc.lat),
-            lon:String(loc.lon),
-            locationLabel:loc.label,
-            limit:'12'
-        });
-        const res=await fetch(`${API_BASE}/api/products/blinkit?${params.toString()}`);
-        const data=await res.json().catch(()=>({}));
-        if(requestId!==blinkitState.requestId)return;
-
-        blinkitState.loading=false;
-        if(!res.ok||!data||data.ok!==true||!Array.isArray(data.products)){
-            blinkitProducts=[];
-            blinkitProductsById.clear();
-            blinkitState.error=(data&&typeof data.error==='string'&&data.error.trim())
-                ?data.error.trim()
-                :`Could not load Blinkit products (HTTP ${res.status}).`;
-            if(sub)sub.textContent='Blinkit API unavailable';
-            renderBlinkitCatalog();
-            return;
-        }
-
-        blinkitProducts=data.products;
-        blinkitProductsById.clear();
-        blinkitProducts.forEach(item=>{
-            if(item&&item.id)blinkitProductsById.set(String(item.id),item);
-        });
-        blinkitState.error='';
-        if(sub){
-            sub.textContent=blinkitProducts.length
-                ?`Showing ${blinkitProducts.length} live Blinkit ${blinkitProducts.length===1?'product':'products'} · ${loc.label}`
-                :`No Blinkit products found for "${query}" · ${loc.label}`;
-        }
-        renderBlinkitCatalog();
-    }catch(err){
-        if(requestId!==blinkitState.requestId)return;
-        blinkitState.loading=false;
-        blinkitProducts=[];
-        blinkitProductsById.clear();
-        blinkitState.error='Could not reach the server to load Blinkit products. Please try again.';
-        if(sub)sub.textContent='Blinkit API unreachable';
-        renderBlinkitCatalog();
-    }
+function renderCatalog(){
+    const grid=$('catalog');if(!grid)return;grid.innerHTML='';
+    if(catalogState.loading){const box=document.createElement('div');box.className='catalog-state';const title=document.createElement('strong');title.textContent='Loading local catalog…';const copy=document.createElement('p');copy.textContent='Searching bundled everyday products.';box.append(title,copy);grid.appendChild(box);return;}
+    if(catalogState.error||!catalogProducts.length){const box=document.createElement('div');box.className='catalog-state';const title=document.createElement('strong');title.textContent=catalogState.error?'Catalog could not be loaded':'No matching products';const copy=document.createElement('p');copy.textContent=catalogState.error||'Try another product name or category.';const reset=document.createElement('button');reset.type='button';reset.className='catalog-retry';reset.textContent='Show common products';reset.onclick=()=>loadCatalogProducts('');box.append(title,copy,reset);grid.appendChild(box);return;}
+    catalogProducts.forEach(item=>{
+        const card=document.createElement('article');card.className='product';
+        const visual=document.createElement('div');visual.className='product-visual';visual.textContent=item.emoji||'🛍️';card.appendChild(visual);
+        const title=document.createElement('h4');title.textContent=item.name||'Product';card.appendChild(title);
+        const meta=document.createElement('div');meta.className='meta';meta.textContent=[item.brand&&item.brand!=='Brand not listed'?item.brand:'',item.packSize||item.unit||'Pack size varies',item.category||''].filter(Boolean).join(' · ');card.appendChild(meta);
+        const bottom=document.createElement('div');bottom.className='product-bottom';const priceWrap=document.createElement('div');priceWrap.className='price-wrap';const priceEl=document.createElement('span');priceEl.className='price';const amount=item.price&&typeof item.price.amount==='number'&&Number.isFinite(item.price.amount)?item.price.amount:null;priceEl.textContent=amount!==null?rupees(amount):'Price unavailable';priceWrap.appendChild(priceEl);bottom.appendChild(priceWrap);
+        const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-cart-btn';addBtn.setAttribute('aria-label',`Add ${item.name||'product'} to cart`);addBtn.textContent='Add to Cart';addBtn.onclick=()=>addProduct(item,1,true);bottom.appendChild(addBtn);card.appendChild(bottom);grid.appendChild(card);
+    });
 }
-
+async function loadCatalogProducts(rawQuery=catalogState.query){
+    const query=String(rawQuery||'').trim();const requestId=++catalogState.requestId;catalogState.query=query;catalogState.loading=true;catalogState.error='';syncCatalogChips();renderCatalog();
+    const sub=$('catalogSubtitle');if(sub)sub.textContent='Loading products from the offline catalog…';
+    try{
+        const url=query&&query.toLowerCase()!=='grocery'? `${API_BASE}/api/catalog/search?q=${encodeURIComponent(query)}&limit=50`:`${API_BASE}/api/catalog/products?limit=100`;
+        const res=await fetch(url);const data=await res.json().catch(()=>({}));if(requestId!==catalogState.requestId)return;
+        const items=Array.isArray(data.products)?data.products:Array.isArray(data.results)?data.results:[];
+        catalogState.loading=false;catalogState.error='';catalogProducts=items.map(item=>({...item,packSize:item.packSize||item.unit||'Size varies',price:item.price&&typeof item.price==='object'?item.price:null,platform:'Local catalog',imageUrl:null,productUrl:null}));
+        catalogProductsById.clear();catalogProducts.forEach(item=>{if(item.id)catalogProductsById.set(String(item.id),item);});
+        if(!res.ok)throw new Error(data.error||'Catalog request failed.');
+        if(sub)sub.textContent=query&&query.toLowerCase()!=='grocery'?`Found ${catalogProducts.length} local matches · prices and stock are not live`:`Top 100 common everyday products · ${data.total||'Local'} catalog records · no live prices`;
+        renderCatalog();
+    }catch(err){if(requestId!==catalogState.requestId)return;catalogState.loading=false;catalogState.error=err?.message||'Could not load the local catalog.';catalogProducts=[];catalogProductsById.clear();if(sub)sub.textContent='Offline catalog error';renderCatalog();}
+}
 function loadDeliverySettings(){
     try{
         if(typeof localStorage==='undefined')return{locationKey:'bengaluru',platform:'BlinkIt',customLat:12.9021,customLon:77.6639};
@@ -1138,7 +979,7 @@ function normalizeCartProduct(productOrId){
         const id=productOrId.trim();
         if(!id)return null;
         if(cart[id]&&cart[id].product)return cart[id].product;
-        const listed=blinkitProductsById.get(id);
+        const listed=catalogProductsById.get(id);
         return listed?normalizeCartProduct(listed):null;
     }
     if(typeof productOrId==='object'){
@@ -1205,7 +1046,7 @@ function addConfirmedExternalProduct(item){
     return addProduct(item,1,true);
 }
 function isRestrictedShoppingItem(text){return /\b(?:firearms?|guns?|ammunition|ammo|weapons?|explosives?|bombs?|dangerous knives|switchblades?|tasers?|pepper spray|narcotics?|recreational drugs?|cannabis|marijuana|thc|vapes?|nicotine|alcohol|liquor|beer|wine|gambling|sports betting|casino|prediction markets)\b/i.test(String(text||''));}
-function makeStoreSearchUrl(store,query){if(isRestrictedShoppingItem(query))return '';const q=encodeURIComponent(String(query||'').trim());const routes={'Amazon India':`https://www.amazon.in/s?k=${q}`,'Blinkit':`https://blinkit.com/s/?q=${q}`,'Zepto':`https://www.zepto.com/search?query=${q}`,'BigBasket':`https://www.bigbasket.com/ps/?q=${q}`,'JioMart':`https://www.jiomart.com/search/${q}`,'Flipkart':`https://www.flipkart.com/search?q=${q}`};return routes[store]||'';}
+function makeStoreSearchUrl(store,query){if(isRestrictedShoppingItem(query))return '';const q=encodeURIComponent(String(query||'').trim());const routes={'Amazon India':`https://www.amazon.in/s?k=${q}`,'catalog':`https://catalog.com/s/?q=${q}`,'Zepto':`https://www.zepto.com/search?query=${q}`,'BigBasket':`https://www.bigbasket.com/ps/?q=${q}`,'JioMart':`https://www.jiomart.com/search/${q}`,'Flipkart':`https://www.flipkart.com/search?q=${q}`};return routes[store]||'';}
 function addCustomCartItem(event){event.preventDefault();const name=normPrefField($('customItemName').value).slice(0,120);if(!name)return;if(isRestrictedShoppingItem(name)){showToast('I can help add ordinary everyday shopping items, not restricted or dangerous products.');return;}const brand=normPrefField($('customItemBrand').value).slice(0,80);const unit=normPrefField($('customItemUnit').value).slice(0,60)||'1 unit';const qty=clampQty($('customItemQty').value||1);const priceText=$('customItemPrice').value.trim();const price=priceText===''?null:Number(priceText);if(price!==null&&(!Number.isFinite(price)||price<0)){showToast('Enter a valid price or leave it blank.');return;}const store=$('customItemStore').value||'My shopping list';const typedUrl=$('customItemUrl').value.trim();const productUrl=isSafeHttpUrl(typedUrl)?typedUrl:makeStoreSearchUrl(store,`${brand} ${name} ${unit}`.trim());const id=`custom-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;const product={id,name:`${brand?brand+' ':''}${name}`,brand,unit,price,platform:store,emoji:'🛍️',imageUrl:null,productUrl};addProduct(product,qty,true);$('customItemForm').reset();$('customItemQty').value='1';$('customItemStore').value='My shopping list';}
 
 
@@ -1485,7 +1326,7 @@ async function processRequest(raw){
                 cart:cartPayload,
                 preferences:prefsPayload,
                 preferenceNotes,
-                visibleProducts:blinkitProducts.slice(0,20),
+                visibleProducts:catalogProducts.slice(0,20),
                 history:conversationHistory.slice(-6),
                 platform:getConfiguredPlatform(),
                 location:getConfiguredLocation()
@@ -1771,15 +1612,15 @@ function initDeliveryControls(){
         locSel.addEventListener('change',()=>{
             syncCustomRow();
             saveDeliverySettings();
-            loadBlinkitProducts(blinkitState.query);
+            loadCatalogProducts(catalogState.query);
         });
     }
     if(platSel){
         platSel.value=saved.platform;
         platSel.addEventListener('change',saveDeliverySettings);
     }
-    if(latInp)latInp.addEventListener('change',()=>{saveDeliverySettings();loadBlinkitProducts(blinkitState.query);});
-    if(lonInp)lonInp.addEventListener('change',()=>{saveDeliverySettings();loadBlinkitProducts(blinkitState.query);});
+    if(latInp)latInp.addEventListener('change',()=>{saveDeliverySettings();loadCatalogProducts(catalogState.query);});
+    if(lonInp)lonInp.addEventListener('change',()=>{saveDeliverySettings();loadCatalogProducts(catalogState.query);});
 
     if(typeof fetch==='function'){
         fetch(`${API_BASE}/api/config/status`)
@@ -1806,7 +1647,7 @@ function initDeliveryControls(){
                 if(missing.length){
                     const noteEl=document.querySelector('.chat-panel .note');
                     if(noteEl){
-                        noteEl.textContent=`Set ${missing.join(' / ')} on the server to enable live Blinkit products and AI chat.`;
+                        noteEl.textContent=`Set ${missing.join(' / ')} on the server to enable catalog products and AI chat.`;
                     }
                 }
             })
@@ -1816,41 +1657,41 @@ function initDeliveryControls(){
 
 function initCustomItemForm(){const form=$('customItemForm');if(form)form.addEventListener('submit',addCustomCartItem);const notes=$('preferenceNotes');const save=$('savePreferenceNotes');if(save)save.addEventListener('click',()=>{preferenceNotes=String(notes&&notes.value||'').trim().slice(0,2000);try{localStorage.setItem(PREF_NOTES_KEY,preferenceNotes);}catch(e){}showToast('Shopping guidance saved');});}
 function openStoreSearch(store){
-    const query=String($('blinkitSearchInput')&&$('blinkitSearchInput').value||blinkitState.query||'').trim();
+    const query=String($('catalogSearchInput')&&$('catalogSearchInput').value||catalogState.query||'').trim();
     if(isRestrictedShoppingItem(query)){showToast('I can help search ordinary everyday shopping items, not restricted or dangerous products.');return;}
-    if(!query||query==='grocery'){showToast('Enter a product to search in the selected store.');$('blinkitSearchInput')&&$('blinkitSearchInput').focus();return;}
+    if(!query||query==='grocery'){showToast('Enter a product to search in the selected store.');$('catalogSearchInput')&&$('catalogSearchInput').focus();return;}
     const q=encodeURIComponent(query);
-    const urls={'Amazon India':`https://www.amazon.in/s?k=${q}`,'Blinkit':`https://blinkit.com/s/?q=${q}`};
+    const urls={'Amazon India':`https://www.amazon.in/s?k=${q}`,'catalog':`https://catalog.com/s/?q=${q}`};
     const url=urls[store];if(url)window.open(url,'_blank','noopener,noreferrer');
 }
-function initBlinkitStorefront(){
+function initcatalogStorefront(){
     document.querySelectorAll('[data-store-search]').forEach(btn=>btn.addEventListener('click',()=>openStoreSearch(btn.getAttribute('data-store-search'))));
-    const form=$('blinkitSearchForm');
-    const inp=$('blinkitSearchInput');
+    const form=$('catalogSearchForm');
+    const inp=$('catalogSearchInput');
     if(form&&inp){
         form.addEventListener('submit',e=>{
             e.preventDefault();
-            loadBlinkitProducts(inp.value||'grocery');
+            loadCatalogProducts(inp.value||'grocery');
         });
     }
-    document.querySelectorAll('[data-blinkit-query]').forEach(btn=>{
+    document.querySelectorAll('[data-catalog-query]').forEach(btn=>{
         btn.addEventListener('click',()=>{
-            const q=btn.getAttribute('data-blinkit-query')||'grocery';
+            const q=btn.getAttribute('data-catalog-query')||'grocery';
             if(inp)inp.value=q==='grocery'?'':q;
-            loadBlinkitProducts(q);
+            loadCatalogProducts(q);
         });
     });
 }
 
 $('micBtn').addEventListener('click',startVoice);
 initDeliveryControls();
-initBlinkitStorefront();
+initcatalogStorefront();
 initCustomItemForm();
 restoreCart();
 renderPreferences();
 setKitchenTab('catalog');
 renderCart();
-loadBlinkitProducts('grocery');
+loadCatalogProducts('grocery');
 
 </script>
 </body>
