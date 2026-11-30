@@ -1,63 +1,62 @@
 # Grocery Voice Assistant
 
-A voice-first, dark-themed shopping planner for everyday products in India. Ask naturally, search connected product data, keep a flexible cart, and save shopping preferences.
+A voice-first Indian everyday-shopping assistant with a bundled, offline product catalog, flexible planning cart, and saved shopping preferences.
 
-## What it does
+## Features
 
-- **Gemini shopping assistant** — understands natural-language requests, asks clarifying questions when important, helps plan quantities and budgets, and can manage the cart and Preferences List.
-- **Blinkit live search** — uses QuickCommerceAPI when a valid server key is configured. Live availability and prices are only shown when returned by the connected provider.
-- **Product fallback** — Open Food Facts can provide product details; the small demo catalogue is clearly labelled as sample data. No separate Open Prices enrichment service is used.
-- **Flexible planning cart** — add products from search results or create a custom item with any ordinary product name, optional brand, pack size, price, store and product link. Unknown prices remain unpriced; the cart persists in this browser.
-- **Retailer search shortcuts** — Amazon India and Blinkit search links open the retailer in a separate tab. These are search links, not a live Amazon API or retailer checkout integration.
-- **Preferences List** — save Category / Brand / Product combinations plus free-form shopping guidance for pack sizes, preferred stores, substitutions and other shopping habits. Preferences guide the assistant but never add products automatically.
-- **Voice input** — browser recording is transcribed through Groq Whisper when configured. The transcript is placed in the input for review before sending.
-- **No fake checkout** — the cart is a planning list only. It does not place orders, take payment, or claim retailer fulfillment.
-- **No-key startup** — the server can start without credentials; connected services show a setup message and the app still supports manual list planning.
+- **Offline product catalog:** bundled JSON records with generic product types, pack-size variants, categories, and search aliases. No QuickCommerceAPI, Blinkit product API, Open Food Facts, or external product API is required for catalog browsing.
+- **Top 100 view:** initial catalog shows a category-balanced estimated top 100. Search explores the full bundled dataset.
+- **Local product search:** searches names, brands, categories, pack sizes, and aliases on the server.
+- **Gemini assistant:** optional natural-language understanding, clarifications, cart and preferences actions. Catalog browse/search still works without Gemini.
+- **Voice input:** browser recording can be transcribed through Groq Whisper when configured; the transcript is shown for review before sending.
+- **Flexible planning cart:** add catalog products or ordinary custom items, optional brand/pack size, and known price. Unknown prices remain unpriced; cart persists in this browser.
+- **Preferences List:** preferences guide the assistant but never add products automatically.
+- **No fake checkout:** cart is a planning list only; it does not place orders, take payment, or claim retailer fulfillment.
+- **No images/live stock:** the local catalog has no product images, live retailer inventory, or current prices. All unknown prices are null.
 
-## APIs and data sources
+## Catalog data
 
-| Service | Purpose | Required server variable |
-|---|---|---|
-| Gemini | Natural-language assistant and cart/preferences tools | `GEMINI_API_KEY` |
-| QuickCommerceAPI | Live Blinkit / supported quick-commerce product data | `QUICKCOMMERCE_API_KEY` |
-| Open Food Facts | Product information fallback | No key |
-| Groq Whisper | Speech-to-text | `GROQ_API_KEY` |
+- `data/products.json`: 1,289 product records in the first release.
+- `data/categories.json`: 16 categories and their product-type hierarchy.
+- Stable IDs, unique product variants, brand/generic distinction, aliases, null prices, and provenance status are included.
+- 100 records are ranked as the initial category-balanced catalog; this is estimated general-use relevance, not sales data.
+- The 18 brand-labelled records were carried over from the original sample catalog and marked `needs_review`; brand-SKU availability and pack details require source-backed review.
+- Most records are generated generic taxonomy entries with meaningful size variants. This is not yet the requested 8,000–10,000 verified SKU coverage. Regional brand breadth and additional language aliases remain incomplete; do not treat generated generic taxonomy as a verified branded SKU.
 
-The app does **not** claim direct Amazon product, price, inventory or checkout API access. Amazon search is an external retailer link. API availability, supported stores and rate limits depend on the provider and your account.
-
-## Environment
-
-Copy `.env.example` to `.env` and add keys on your own machine or hosting dashboard. Never commit secrets.
-
-```env
-PORT=3000
-GEMINI_API_KEY=
-GROQ_API_KEY=
-QUICKCOMMERCE_API_KEY=
-```
+See [data/README.md](data/README.md) for data provenance and scripts.
 
 ## Run locally
 
-```bash
+```sh
 npm install
 npm start
 ```
 
 Open `http://localhost:3000`.
 
-## Run with Docker Compose
+## Docker Compose
 
-```bash
+```sh
 docker compose up --build
 ```
 
-The app is exposed on port 3000.
+## Checks and catalog tools
 
-## Checks
-
-```bash
+```sh
 npm run build
 npm test
+npm run catalog:validate
+npm run catalog:sqlite
 ```
 
-The tests cover custom cart item validation and unpriced custom item handling.
+The SQLite export is optional; the app runs from JSON without a database service. `catalog:sqlite` requires Python 3 with its built-in sqlite3 module and creates `data/products.db`.
+
+## Environment
+
+```env
+PORT=3000
+GEMINI_API_KEY=
+GROQ_API_KEY=
+```
+
+The server starts without API keys. Gemini and speech transcription are optional integrations; product browsing and search are local.
