@@ -297,19 +297,6 @@ export function validatePreferenceActions(rawPrefActions) {
   return valid;
 }
 
-function buildStoreSearchUrl(platform, query) {
-  if (isRestrictedShoppingItem(query)) return null;
-  const q = encodeURIComponent(String(query || '').trim());
-  const store = String(platform || '').toLowerCase();
-  if (store.includes('amazon')) return `https://www.amazon.in/s?k=${q}`;
-  if (store.includes('blink')) return `https://blinkit.com/s/?q=${q}`;
-  if (store.includes('zepto')) return `https://www.zepto.com/search?query=${q}`;
-  if (store.includes('bigbasket')) return `https://www.bigbasket.com/ps/?q=${q}`;
-  if (store.includes('jiomart')) return `https://www.jiomart.com/search/${q}`;
-  if (store.includes('flipkart')) return `https://www.flipkart.com/search?q=${q}`;
-  return null;
-}
-
 function buildCartSnapshot(cartMap) {
   const items = [];
   let total = 0;
@@ -444,7 +431,7 @@ export function executeCartOperations(currentCartItems, rawOperations, knownProd
         const rawPrice = op.price;
         const price = rawPrice !== null && rawPrice !== undefined && Number.isFinite(Number(rawPrice)) && Number(rawPrice) >= 0 ? Number(rawPrice) : null;
         const platform = typeof op.platform === 'string' && op.platform.trim() ? op.platform.trim().slice(0, 40) : 'My shopping list';
-        const productUrl = sanitizeHttpUrl(op.productUrl) || buildStoreSearchUrl(platform, `${brand} ${name} ${unit}`.trim());
+        const productUrl = sanitizeHttpUrl(op.productUrl);
         targetProduct = { id: productId, name: brand ? `${brand} ${name}` : name, brand, unit, price, emoji: '🛍️', platform, imageUrl: null, productUrl };
         knownMap.set(productId, targetProduct);
       }
