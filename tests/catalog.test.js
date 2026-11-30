@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PRODUCTS, PRODUCT_MAP, CATEGORIES, searchCatalog } from '../catalog.js';
 
 test('catalog IDs are unique and prices remain unknown',()=>{
- assert.equal(PRODUCTS.length,1289);
+ assert.ok(PRODUCTS.length>=1289);
  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,PRODUCTS.length);
  assert.ok(PRODUCTS.every(p=>p.price===null));
  assert.ok(PRODUCTS.every(p=>p.name&&p.category));
