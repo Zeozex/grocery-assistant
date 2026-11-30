@@ -20,7 +20,7 @@ A voice-first Indian everyday-shopping assistant with a bundled, offline product
 - `data/categories.json`: 16 categories and their product-type hierarchy.
 - Stable IDs, unique product variants, brand/generic distinction, aliases, null prices, and provenance status are included.
 - 100 records are ranked as the initial category-balanced catalog; this is estimated general-use relevance, not sales data.
-- The 18 brand-labelled records were carried over from the original sample catalog and marked `needs_review`; brand-SKU availability and pack details require source-backed review.
+- The 17 brand-labelled records were carried over from the original sample catalog and marked `needs_review`; brand-SKU availability and pack details require source-backed review.
 - Most records are generated generic taxonomy entries with meaningful size variants. This is not yet the requested 8,000–10,000 verified SKU coverage. Regional brand breadth and additional language aliases remain incomplete; do not treat generated generic taxonomy as a verified branded SKU.
 
 See [data/README.md](data/README.md) for data provenance and scripts, [catalog-report.json](data/catalog-report.json) for actual metrics, and [catalog-progress.md](data/catalog-progress.md) for completed work and gaps.
