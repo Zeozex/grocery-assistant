@@ -1082,15 +1082,15 @@ function formatProductPriceLine(price,pricePending){
     if(price&&price.type==='live'&&typeof price.amount==='number'){
         const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
         const mrpPart=typeof price.mrp==='number'&&price.mrp>price.amount?` (MRP ${cur}${price.mrp})`:'';
-        return `Live price: ${cur}${price.amount}${mrpPart} · ${price.source||'QuickCommerceAPI'}`;
+        return `Live price: ${cur}${price.amount}${mrpPart} · ${price.source||'local catalog'}`;
     }
     if(price&&price.type==='reported'&&typeof price.amount==='number'){
         const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
         const datePart=price.lastChecked?` (${price.lastChecked})`:'';
-        return `Price: ${cur}${price.amount} · Open Prices${datePart}`;
+        return `Price: ${cur}${price.amount} · reported price data${datePart}`;
     }
     if(price&&price.type==='estimated'&&typeof price.amount==='number'){
-        return `Price: ₹${price.amount} · Demo catalogue sample`;
+        return `Price: ₹${price.amount} · recorded price`;
     }
     if(pricePending){
         return 'Price: Checking Open Prices…';
@@ -1120,13 +1120,7 @@ function addBubble(text,who='bot',extraResults=null){
 
             const meta=document.createElement('div');
             meta.className='search-card-meta';
-            const src=item.sourceProvider==='quickcommerce'
-                ?(item.platform?.name||'QuickCommerce')
-                :(item.sourceProvider==='demo-catalogue'?'Demo catalogue fallback':'Open Food Facts');
-            const avail=item.availability?.verified
-                ?(item.availability.note||(item.availability.status==='out_of_stock'?'Out of stock':'In stock'))
-                :'Availability unverified';
-            meta.textContent=`${item.brand||'Brand not listed'} · ${src} · ${avail}`;
+            meta.textContent=${item.brand||'Generic product'} · Local catalog · Live availability not provided;
             card.appendChild(meta);
 
             const priceEl=document.createElement('div');
@@ -1517,7 +1511,7 @@ async function startVoice(){
 }
 
 function initCustomItemForm(){const form=$('customItemForm');if(form)form.addEventListener('submit',addCustomCartItem);const notes=$('preferenceNotes');const save=$('savePreferenceNotes');if(save)save.addEventListener('click',()=>{preferenceNotes=String(notes&&notes.value||'').trim().slice(0,2000);try{localStorage.setItem(PREF_NOTES_KEY,preferenceNotes);}catch(e){}showToast('Shopping guidance saved');});}
-function initcatalogStorefront(){
+function initCatalogStorefront(){
     
     const form=$('catalogSearchForm');
     const inp=$('catalogSearchInput');
