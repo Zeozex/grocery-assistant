@@ -35,8 +35,10 @@ test('regional aliases match common produce and staples',()=>{
 test('notebook variants can be searched and distinguished',()=>{
  const found=searchCatalog('A5 ruled notebook',{limit:10});
  assert.ok(found.some(p=>/A5 notebook/i.test(p.name)));
+ assert.ok(found.every(p=>/A5 notebook/i.test(p.name)));
  const ruled=searchCatalog('graph notebook',{limit:10});
  assert.ok(ruled.some(p=>/graph notebook/i.test(p.name)));
+ assert.ok(ruled.every(p=>/graph notebook/i.test(p.name)));
 });
 
 test('category-only search works without Gemini or external services',()=>{
