@@ -87,7 +87,7 @@ function toSearchResult(p) {
   ...p,
   unit:p.packSize,
   packSize:p.packSize,
-  price:p.price===null?null:{amount:p.price,currency:'INR',type:'catalog',source:'local catalog'},
+  price:p.price===null?null:{amount:p.price,currency:'INR',type:'estimated',source:'Approximate Indian retail estimate; not live'},
   sourceProvider:'local-catalog',
   platform:{name:'Local catalog'},
   availability:null,
