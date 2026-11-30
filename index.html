@@ -802,7 +802,7 @@ function renderCatalog(){
         const visual=document.createElement('div');visual.className='product-visual';visual.textContent=item.emoji||'🛍️';card.appendChild(visual);
         const title=document.createElement('h4');title.textContent=item.name||'Product';card.appendChild(title);
         const meta=document.createElement('div');meta.className='meta';meta.textContent=[item.brand&&item.brand!=='Brand not listed'?item.brand:'',item.packSize||item.unit||'Pack size varies',item.category||''].filter(Boolean).join(' · ');card.appendChild(meta);
-        const bottom=document.createElement('div');bottom.className='product-bottom';const priceWrap=document.createElement('div');priceWrap.className='price-wrap';const priceEl=document.createElement('span');priceEl.className='price';const amount=item.price&&typeof item.price.amount==='number'&&Number.isFinite(item.price.amount)?item.price.amount:null;priceEl.textContent=amount!==null?rupees(amount):'Price unavailable';priceWrap.appendChild(priceEl);bottom.appendChild(priceWrap);
+        const bottom=document.createElement('div');bottom.className='product-bottom';const priceWrap=document.createElement('div');priceWrap.className='price-wrap';const priceEl=document.createElement('span');priceEl.className='price';const amount=item.price&&typeof item.price.amount==='number'&&Number.isFinite(item.price.amount)?item.price.amount:null;priceEl.textContent=amount!==null?`Est. ${rupees(amount)}`:'Price unavailable';priceWrap.appendChild(priceEl);bottom.appendChild(priceWrap);
         const addBtn=document.createElement('button');addBtn.type='button';addBtn.className='add-cart-btn';addBtn.setAttribute('aria-label',`Add ${item.name||'product'} to cart`);addBtn.textContent='Add to Cart';addBtn.onclick=()=>addProduct(item,1,true);bottom.appendChild(addBtn);card.appendChild(bottom);grid.appendChild(card);
     });
 }
@@ -840,7 +840,7 @@ async function loadCatalogProducts(rawQuery=catalogState.query){
         if(!res.ok)throw new Error(data.error||'Catalog request failed.');
         if(sub)sub.textContent=defaultView
             ?`Top 100 common everyday products · ${data.total||'Local'} catalog records · no live prices`
-            :`Found ${catalogProducts.length} local matches${category?' · '+category:''}${brand?' · '+brand:''} · prices and stock are not live`;
+            :`Found ${catalogProducts.length} local matches${category?' · '+category:''}${brand?' · '+brand:''} · estimated prices only; stock is not live`;
         renderCatalog();
     }catch(err){
         if(requestId!==catalogState.requestId)return;
@@ -853,7 +853,7 @@ async function loadCatalogProducts(rawQuery=catalogState.query){
     }
 }
 function formatCartPrice(price){
-    return typeof price==='number'&&Number.isFinite(price)?rupees(price):'Price unavailable';
+    return typeof price==='number'&&Number.isFinite(price)?`Est. ${rupees(price)}`:'Price unavailable';
 }
 
 function saveCart(){try{localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(Object.values(cart).map(x=>({product:x.product,qty:x.qty}))));}catch(e){}}
@@ -924,7 +924,7 @@ function renderCart(){
     }
     const pricedTotal=items.reduce((s,x)=>s+(typeof x.product.price==='number'&&Number.isFinite(x.product.price)?x.product.price*x.qty:0),0);
     const hasUnpriced=items.some(x=>typeof x.product.price!=='number'||!Number.isFinite(x.product.price));
-    $('cartTotal').textContent=hasUnpriced?(pricedTotal>0?`${rupees(pricedTotal)} + unpriced`:'Price unavailable'):rupees(pricedTotal);
+    $('cartTotal').textContent=hasUnpriced?(pricedTotal>0?`Est. ${rupees(pricedTotal)} + unpriced`:'Price unavailable'):`Est. ${rupees(pricedTotal)}`;
 }
 
 function clampQty(qty){
@@ -1128,7 +1128,7 @@ function formatProductPriceLine(price,pricePending){
         return `Recorded price: ${cur}${price.amount}${datePart}`;
     }
     if(price&&price.type==='estimated'&&typeof price.amount==='number'){
-        return `Recorded price: ₹${price.amount}`;
+        return `Estimated price: ₹${price.amount}`;
     }
     if(pricePending){
         return 'Price unavailable';
