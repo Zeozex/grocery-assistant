@@ -1162,21 +1162,6 @@ app.post('/api/assistant', async (req, res) => {
     const status = Number(err?.status ?? err?.code) || 500;
     const msg = err?.message || 'Unable to reach Gemini API.';
     console.error('[Gemini /api/assistant error]', status, msg.slice(0, 240));
-    if (status === 400 || status === 403) {
-      return res.status(status).json({
-        error: 'Gemini API key is invalid or unauthorized. Please check Settings > Secrets.',
-      });
-    }
-    if (status === 404) {
-      return res.status(404).json({
-        error: `Configured Gemini model (${GEMINI_MODEL}) was not found or is unavailable.`,
-      });
-    }
-    if (status === 429) {
-      return res.status(429).json({
-        error: 'Gemini quota or rate limit reached. If your daily request quota is exhausted, wait for its reset; short retries will not restore it. Check the model quota in AI Studio Usage & Rate Limits.',
-      });
-    }
     console.error('[Gemini fallback] Request could not be completed:', status);
     return res.json({reply:'I’m having a temporary AI connection issue. Your cart has not been changed. Please try again shortly.',actions:[],cartAttempted:false,cartChanged:false,cartErrors:[],preferenceActions:[],externalResults:[],offlineCatalog:true,model:'temporary-unavailable'});
   }
