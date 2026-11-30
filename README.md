@@ -6,7 +6,7 @@ A voice-first Indian everyday-shopping assistant with a bundled, offline product
 
 - **Offline product catalog:** bundled JSON records with generic product types, pack-size variants, categories, and search aliases. No QuickCommerceAPI, Blinkit product API, Open Food Facts, or external product API is required for catalog browsing.
 - **Top 100 view:** initial catalog shows a category-balanced estimated top 100. Search explores the full bundled dataset.
-- **Local product search:** searches names, brands, categories, pack sizes, and aliases on the server.
+- **Local product search:** searches names, brands, categories, pack sizes, aliases, and native-script names on the server; category and brand dropdown filters are included.
 - **Gemini assistant:** optional natural-language understanding, clarifications, cart and preferences actions. Catalog browse/search still works without Gemini.
 - **Voice input:** browser recording can be transcribed through Groq Whisper when configured; the transcript is shown for review before sending.
 - **Flexible planning cart:** add catalog products or ordinary custom items, optional brand/pack size, and known price. Unknown prices remain unpriced; cart persists in this browser.
