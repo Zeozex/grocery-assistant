@@ -897,7 +897,7 @@ function renderCart(){
             sub.textContent=`${formatCartPrice(x.product.price)} · ${x.product.unit||'1 unit'}${platNote}`;
             info.appendChild(title);
             info.appendChild(sub);
-            if(x.product.productUrl&&isSafeHttpUrl(x.product.productUrl)){const link=document.createElement('a');link.className='cart-store-link';link.href=x.product.productUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open store search ↗';info.appendChild(link);}
+            if(x.product.productUrl&&isSafeHttpUrl(x.product.productUrl)){const link=document.createElement('a');link.className='cart-store-link';link.href=x.product.productUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open product link ↗';info.appendChild(link);}
             row.appendChild(info);
 
             const qtyBox=document.createElement('div');
