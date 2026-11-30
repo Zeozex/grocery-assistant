@@ -1268,15 +1268,44 @@ function showToast(text){
     showToast.timer=setTimeout(()=>t.style.display='none',2400);
 }
 
-function speak(text){
-    if(!('speechSynthesis'in window))return;
+async function speak(text){
+    if(!text)return;
+    if(speak.currentAudio){
+        speak.currentAudio.pause();
+        speak.currentAudio = null;
+    }
+    const useBrowserVoice=()=>{
+        if(!('speechSynthesis'in window))return;
+        try{
+            speechSynthesis.cancel();
+            const u=new SpeechSynthesisUtterance(text);
+            u.lang='en-IN';
+            u.rate=0.96;
+            u.pitch=1;
+            const voices=speechSynthesis.getVoices();
+            const indian=voices.filter(v=>/^en-IN/i.test(v.lang));
+            const preferred=indian.find(v=>/natural|neural|premium|google|microsoft/i.test(v.name))||indian[0]||voices.find(v=>/^en/i.test(v.lang));
+            if(preferred)u.voice=preferred;
+            speechSynthesis.speak(u);
+        }catch(e){}
+    };
     try{
-        speechSynthesis.cancel();
-        const u=new SpeechSynthesisUtterance(text);
-        u.lang='en-IN';
-        u.rate=1;
-        speechSynthesis.speak(u);
-    }catch(e){}
+        const response=await fetch(`${API_BASE}/api/speech/synthesize`,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({text:text.slice(0,1200)})
+        });
+        if(!response.ok)throw new Error('ElevenLabs speech unavailable');
+        const audioUrl=URL.createObjectURL(await response.blob());
+        const audio=new Audio(audioUrl);
+        speak.currentAudio=audio;
+        audio.addEventListener('ended',()=>URL.revokeObjectURL(audioUrl),{once:true});
+        audio.addEventListener('error',()=>URL.revokeObjectURL(audioUrl),{once:true});
+        await audio.play();
+    }catch(e){
+        speak.currentAudio=null;
+        useBrowserVoice();
+    }
 }
 
 async function processRequest(raw){
