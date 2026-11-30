@@ -63,6 +63,7 @@
     "id": "cat-03",
     "name": "Dairy & alternatives",
     "product_types": [
+      "Milk",
       "Toned milk",
       "Full cream milk",
       "Double toned milk",
@@ -249,6 +250,7 @@
     "id": "cat-08",
     "name": "Sweets & bakery",
     "product_types": [
+      "Bread",
       "Mysore pak",
       "Peda",
       "Soan papdi",
