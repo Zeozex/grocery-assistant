@@ -805,7 +805,9 @@ async function loadCatalogProducts(rawQuery=catalogState.query){
     const query=String(rawQuery||'').trim();const requestId=++catalogState.requestId;catalogState.query=query;catalogState.loading=true;catalogState.error='';syncCatalogChips();renderCatalog();
     const sub=$('catalogSubtitle');if(sub)sub.textContent='Loading products from the offline catalog…';
     try{
-        const url=query&&query.toLowerCase()!=='grocery'? `${API_BASE}/api/catalog/search?q=${encodeURIComponent(query)}&limit=50`:`${API_BASE}/api/catalog/products?limit=100`;
+        const url=query&&query.toLowerCase()!=='grocery'
+            ?(query.toLowerCase()==='vegetables'? `${API_BASE}/api/catalog/search?category=${encodeURIComponent('Fresh produce')}&limit=50`:`${API_BASE}/api/catalog/search?q=${encodeURIComponent(query)}&limit=50`)
+            :`${API_BASE}/api/catalog/products?limit=100`;
         const res=await fetch(url);const data=await res.json().catch(()=>({}));if(requestId!==catalogState.requestId)return;
         const items=Array.isArray(data.products)?data.products:Array.isArray(data.results)?data.results:[];
         catalogState.loading=false;catalogState.error='';catalogProducts=items.map(item=>({...item,packSize:item.packSize||item.unit||'Size varies',price:item.price&&typeof item.price==='object'?item.price:null,platform:'Local catalog',imageUrl:null,productUrl:null}));
@@ -1082,12 +1084,12 @@ function formatProductPriceLine(price,pricePending){
     if(price&&price.type==='live'&&typeof price.amount==='number'){
         const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
         const mrpPart=typeof price.mrp==='number'&&price.mrp>price.amount?` (MRP ${cur}${price.mrp})`:'';
-        return `Live price: ${cur}${price.amount}${mrpPart} · ${price.source||'local catalog'}`;
+        return `Recorded price: ${cur}${price.amount}${mrpPart}`;
     }
     if(price&&price.type==='reported'&&typeof price.amount==='number'){
         const cur=price.currency==='INR'?'₹':`${price.currency||''} `;
         const datePart=price.lastChecked?` (${price.lastChecked})`:'';
-        return `Price: ${cur}${price.amount} · reported price data${datePart}`;
+        return `Recorded price: ${cur}${price.amount}${datePart}`;
     }
     if(price&&price.type==='estimated'&&typeof price.amount==='number'){
         return `Price: ₹${price.amount} · recorded price`;
@@ -1532,7 +1534,7 @@ function initCatalogStorefront(){
 
 $('micBtn').addEventListener('click',startVoice);
 
-initcatalogStorefront();
+initCatalogStorefront();
 initCustomItemForm();
 restoreCart();
 renderPreferences();
