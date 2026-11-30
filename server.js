@@ -1135,6 +1135,9 @@ app.post('/api/assistant', async (req, res) => {
   const visibleProducts = sanitizeVisibleProducts(req.body?.visibleProducts);
   const history = sanitizeHistory(req.body?.history);
 
+  const directCartFallback = localCartFallback(message, cartItems);
+  if (directCartFallback) return res.json(directCartFallback);
+
   const ai = getGeminiClient();
   if (!ai) {
     const fallback = localCartFallback(message, cartItems);
