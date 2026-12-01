@@ -1527,7 +1527,10 @@ async function startVoice(){
     }
 
     const SpeechApi=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(SpeechApi){
+    const recorderAvailable=!!(navigator.mediaDevices&&typeof navigator.mediaDevices.getUserMedia==='function'&&typeof MediaRecorder!=='undefined');
+    // Prefer server-side Groq Whisper for better grocery, brand, and multilingual recognition.
+    // Keep browser speech recognition only as a compatibility fallback on older browsers.
+    if(SpeechApi&&!recorderAvailable){
         try{
             const recognition=new SpeechApi();
             speechRecognition=recognition;
@@ -1540,7 +1543,7 @@ async function startVoice(){
                 $('micBtn').setAttribute('aria-label','Stop voice input');
                 $('voiceStatus').textContent='● Listening';
                 $('voiceTitle').textContent='Listening… tap to stop';
-                $('voiceHint').textContent='Speak your grocery request; it will be added automatically';
+                $('voiceHint').textContent='Speak your grocery request; Groq will transcribe it when you stop';
             };
             recognition.onresult=event=>{
                 const transcript=event.results&&event.results[0]&&event.results[0][0]?String(event.results[0][0].transcript||'').trim():'';
@@ -1642,7 +1645,7 @@ async function startVoice(){
         $('micBtn').setAttribute('aria-label','Stop voice recording');
         $('voiceStatus').textContent='● Recording';
         $('voiceTitle').textContent='Listening… tap to stop';
-        $('voiceHint').textContent='Speak clearly, then tap the mic again when done';
+        $('voiceHint').textContent='Speak naturally, then tap the mic again; Groq Whisper will transcribe it';
 
         recordingTimer=setTimeout(()=>{
             if(listening&&mediaRecorder&&mediaRecorder.state==='recording'){
