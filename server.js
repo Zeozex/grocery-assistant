@@ -1141,6 +1141,9 @@ export async function transcribeWithGroq({
   const audioBlob = new Blob([buffer], { type: cleanMimeType });
   formData.append('file', audioBlob, filename);
   formData.append('model', GROQ_WHISPER_MODEL);
+  // Grocery-specific context helps Whisper recognize Indian product names and quantities.
+  formData.append('prompt', 'Indian grocery shopping voice request. Common products and brands include Nandini, Amul, Aashirvaad, Tata, Fortune, Britannia, Parle, Mother Dairy, Dabur, Surf Excel, Vim, and Dettol. Grocery items include milk, curd, rice, atta, dal, oil, sugar, salt, spices, fruits, and vegetables. Preserve quantities, numbers, pack sizes, and brand names. Transcribe the spoken words as accurately as possible; do not translate.');
+  formData.append('temperature', '0');
 
   const response = await fetchFn(GROQ_TRANSCRIBE_URL, {
     method: 'POST',
