@@ -16,8 +16,9 @@ COPY . .
 
 ENV NODE_ENV=production
 ENV PORT=3000
-ENV WHISPER_MODEL_SIZE=small
-ENV WHISPER_CPU_THREADS=4
+# Use tiny on memory-constrained Render instances to avoid restarts during model load.
+ENV WHISPER_MODEL_SIZE=tiny
+ENV WHISPER_CPU_THREADS=2
 
 EXPOSE 3000
 
