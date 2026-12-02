@@ -9,7 +9,7 @@ A voice-powered grocery shopping assistant designed to make everyday Indian groc
 Users can speak naturally to add grocery items to their cart, explore products, and interact with the assistant through voice.
 
 🌐 **Try the live website:**  
-[PASTE THE LIVE WEBSITE LINK HERE]
+[https://zeozex.github.io/grocery-assistant/]
 
 🎥 **Project Demo:**  
 https://youtu.be/zYFA1V4DfOk
