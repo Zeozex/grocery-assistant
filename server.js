@@ -1228,67 +1228,39 @@ app.post('/api/speech/synthesize', async (req, res) => {
 app.post('/api/speech/transcribe', (req, res) => {
   audioUpload.single('file')(req, res, async (uploadErr) => {
     if (uploadErr) {
-      if (uploadErr instanceof multer.MulterError) {
-        if (uploadErr.code === 'LIMIT_FILE_SIZE') {
-          return res.status(413).json({
-            error: 'Recording is too large. Please keep voice requests under 10 MB.',
-          });
-        }
-        return res.status(400).json({
-          error: 'Invalid audio upload. Please record your voice and try again.',
-        });
+      if (uploadErr instanceof multer.MulterError && uploadErr.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({ error: 'Recording is too large. Please keep voice requests under 10 MB.' });
       }
-      const status = Number(uploadErr?.status) || 400;
-      return res.status(status).json({
-        error: uploadErr?.message || 'Invalid audio file.',
+      return res.status(Number(uploadErr?.status) || 400).json({
+        error: uploadErr?.message || 'Invalid audio upload. Please record your voice and try again.',
       });
     }
 
     if (!req.file || !req.file.buffer || req.file.size < 44) {
-      return res.status(400).json({
-        error: 'Recording was empty. Please speak into your microphone and try again.',
-      });
-    }
-
-    const groqApiKey = process.env.GROQ_API_KEY?.trim();
-    if (!groqApiKey) {
-      return res.status(500).json({
-        error: 'Voice transcription is unavailable here right now. Try browser speech input or type your request.',
-      });
+      return res.status(400).json({ error: 'Recording was empty. Please speak into your microphone and try again.' });
     }
 
     try {
-      const result = await transcribeWithGroq({
-        buffer: req.file.buffer,
-        mimeType: req.file.mimetype,
-        originalname: req.file.originalname,
-        apiKey: groqApiKey,
+      const formData = new FormData();
+      formData.append('file', new Blob([req.file.buffer], { type: req.file.mimetype || 'application/octet-stream' }),
+        req.file.originalname || 'recording.webm');
+      const response = await fetch('http://127.0.0.1:8000/transcribe', {
+        method: 'POST',
+        body: formData,
+        signal: AbortSignal.timeout(180000),
       });
-      return res.json(result);
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message = typeof payload?.detail === 'string' ? payload.detail : 'Local speech transcription failed.';
+        return res.status(response.status).json({ error: message });
+      }
+      return res.json(payload);
     } catch (err) {
-      const status = Number(err?.status) || 502;
-      if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
-        return res.status(504).json({
-          error: 'Voice transcription timed out. Please try a shorter recording.',
-        });
-      }
-      if (status === 401 || status === 403) {
-        return res.status(502).json({
-          error: 'Speech transcription API key is invalid or unauthorized. Please check GROQ_API_KEY in Settings > Secrets.',
-        });
-      }
-      if (status === 429) {
-        return res.status(429).json({
-          error: 'Voice transcription rate limit reached. Please wait a moment and try again.',
-        });
-      }
-      if (status >= 400 && status < 500) {
-        return res.status(400).json({
-          error: 'Could not process the recorded audio. Please speak clearly and try again.',
-        });
-      }
-      return res.status(502).json({
-        error: 'Unable to reach the speech transcription service. Please try again.',
+      const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+      return res.status(timedOut ? 504 : 503).json({
+        error: timedOut
+          ? 'Local speech transcription took too long. Please try a shorter recording.'
+          : 'Local speech service is starting or unavailable. Please wait a moment and try again.',
       });
     }
   });
