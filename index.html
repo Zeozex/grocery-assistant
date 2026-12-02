@@ -1367,30 +1367,57 @@ function showToast(text){
 
 async function speak(text){
     if(!text)return;
+    // Invalidate any older synthesis request immediately, even if its audio has not arrived yet.
+    const requestId=(speak.requestId||0)+1;
+    speak.requestId=requestId;
+    if(speak.requestController){
+        speak.requestController.abort();
+        speak.requestController=null;
+    }
     if(speak.currentAudio){
-        speak.currentAudio.pause();
-        speak.currentAudio = null;
+        const previousAudio=speak.currentAudio;
+        speak.currentAudio=null;
+        previousAudio.pause();
+        previousAudio.currentTime=0;
     }
     try{
+        const controller=new AbortController();
+        speak.requestController=controller;
         const response=await fetch(`${API_BASE}/api/speech/synthesize`,{
             method:'POST',
             headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({text:text.slice(0,1200)})
+            body:JSON.stringify({text:text.slice(0,1200)}),
+            signal:controller.signal
         });
+        if(requestId!==speak.requestId)return;
+        if(speak.requestController===controller)speak.requestController=null;
         if(!response.ok){
             const detail=await response.json().catch(()=>({}));
+            if(requestId!==speak.requestId)return;
             const message=detail.error||`Speech generation failed (${response.status})`;
             console.error('Ryan TTS error:',message);
             showToast(message);
             return;
         }
-        const audioUrl=URL.createObjectURL(await response.blob());
+        const audioBlob=await response.blob();
+        if(requestId!==speak.requestId)return;
+        const audioUrl=URL.createObjectURL(audioBlob);
         const audio=new Audio(audioUrl);
         speak.currentAudio=audio;
-        audio.addEventListener('ended',()=>{URL.revokeObjectURL(audioUrl);speak.currentAudio=null;},{once:true});
-        audio.addEventListener('error',()=>{URL.revokeObjectURL(audioUrl);speak.currentAudio=null;showToast('Could not play the generated voice audio.');},{once:true});
+        const cleanup=()=>{
+            URL.revokeObjectURL(audioUrl);
+            if(speak.currentAudio===audio)speak.currentAudio=null;
+        };
+        audio.addEventListener('ended',cleanup,{once:true});
+        audio.addEventListener('error',()=>{
+            cleanup();
+            if(requestId===speak.requestId)showToast('Could not play the generated voice audio.');
+        },{once:true});
         await audio.play();
     }catch(e){
+        if(e&&e.name==='AbortError')return;
+        if(requestId!==speak.requestId)return;
+        speak.requestController=null;
         speak.currentAudio=null;
         console.error('Ryan TTS request failed:',e);
         showToast('Could not reach the voice service. Please check the backend and try again.');
