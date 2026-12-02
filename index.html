@@ -1283,7 +1283,7 @@ async function speak(text){
         if(!response.ok){
             const detail=await response.json().catch(()=>({}));
             const message=detail.error||`Speech generation failed (${response.status})`;
-            console.error('ElevenLabs TTS error:',message);
+            console.error('Ryan TTS error:',message);
             showToast(message);
             return;
         }
@@ -1295,7 +1295,7 @@ async function speak(text){
         await audio.play();
     }catch(e){
         speak.currentAudio=null;
-        console.error('ElevenLabs TTS request failed:',e);
+        console.error('Ryan TTS request failed:',e);
         showToast('Could not reach the voice service. Please check the backend and try again.');
     }
 }
