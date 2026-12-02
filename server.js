@@ -1171,6 +1171,19 @@ export async function transcribeWithGroq({
   return { text, model: GROQ_WHISPER_MODEL };
 }
 
+app.get('/api/speech/health', async (_req, res) => {
+  try {
+    const response = await fetch('http://127.0.0.1:8000/health', {
+      signal: AbortSignal.timeout(5000),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) return res.status(503).json({ ok: false, error: 'Speech service is not healthy.' });
+    return res.json(payload);
+  } catch {
+    return res.status(503).json({ ok: false, error: 'Local speech service is unavailable.' });
+  }
+});
+
 app.post('/api/speech/synthesize', async (req, res) => {
   const text = typeof req.body?.text === 'string' ? req.body.text.trim().slice(0, 1200) : '';
   if (!text) return res.status(400).json({ error: 'Text to speak is required.' });
