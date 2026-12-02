@@ -2,6 +2,22 @@
 
 A voice-first Indian everyday-shopping assistant with a bundled, offline product catalog, flexible planning cart, and saved shopping preferences.
 
+**Wispr x Scalar Hackathon — Grocery Voice Assistant**
+
+A voice-powered grocery shopping assistant designed to make everyday Indian grocery shopping faster, easier, and more accessible.
+
+Users can speak naturally to add grocery items to their cart, explore products, and interact with the assistant through voice.
+
+🌐 **Try the live website:**  
+[PASTE THE LIVE WEBSITE LINK HERE]
+
+🎥 **Project Demo:**  
+https://youtu.be/zYFA1V4DfOk
+
+💻 **GitHub Repository:**  
+https://github.com/Zeozex/grocery-assistant
+
+
 ## Features
 
 - **Offline product catalog:** bundled JSON records with generic product types, pack-size variants, categories, and search aliases. No QuickCommerceAPI, Blinkit product API, Open Food Facts, or external product API is required for catalog browsing.
