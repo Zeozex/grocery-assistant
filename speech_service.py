@@ -2,26 +2,78 @@ import os
 import subprocess
 import tempfile
 from pathlib import Path
+from threading import Lock
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from faster_whisper import WhisperModel
+from starlette.concurrency import run_in_threadpool
 
 app = FastAPI()
-MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "base")
+# "small" is more accurate than "base" for short requests and accents.
+# Set WHISPER_MODEL_SIZE=base on a low-memory host if needed.
+MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "small")
+CPU_THREADS = max(1, int(os.getenv("WHISPER_CPU_THREADS", str(os.cpu_count() or 2))))
 _model = None
+_model_lock = Lock()
+_transcription_lock = Lock()
 
 GROCERY_PROMPT = (
-    "Indian English grocery shopping. Common brands: Nandini, Amul, Aashirvaad, "
-    "Tata, Fortune, Britannia, Parle, Mother Dairy, Dabur, Surf Excel, Vim, Dettol. "
-    "Items: milk, curd, rice, atta, dal, oil, sugar, salt, spices, fruits, vegetables. "
-    "Preserve quantities, numbers, brands and pack sizes. Do not translate."
+    "Indian grocery shopping conversation in Indian English or Hindi. "
+    "Names and words: Nandini, Amul, Aashirvaad, Tata, Fortune, Britannia, "
+    "Parle, Mother Dairy, Dabur, Surf Excel, Vim, Dettol; doodh, dahi, chawal, "
+    "atta, dal, tel, namak, cheeni, pyaaz, aloo, kela. "
+    "Accurately preserve spoken quantities, numbers, brands, and pack sizes. "
+    "Transcribe the speech as spoken; do not summarize or add words."
 )
 
 def get_model():
     global _model
     if _model is None:
-        _model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
+        with _model_lock:
+            if _model is None:
+                _model = WhisperModel(
+                    MODEL_SIZE,
+                    device="cpu",
+                    compute_type="int8",
+                    cpu_threads=CPU_THREADS,
+                    num_workers=1,
+                )
     return _model
+
+def transcribe_file(wav_path: str):
+    model = get_model()
+    # Serialize inference to avoid memory spikes from simultaneous requests.
+    with _transcription_lock:
+        segments, info = model.transcribe(
+            wav_path,
+            beam_size=5,
+            patience=1.5,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 350, "speech_pad_ms": 250},
+            condition_on_previous_text=False,
+            initial_prompt=GROCERY_PROMPT,
+            temperature=[0.0, 0.2, 0.4],
+            no_speech_threshold=0.6,
+            log_prob_threshold=-1.0,
+            compression_ratio_threshold=2.4,
+        )
+        text = " ".join(segment.text.strip() for segment in segments).strip()
+
+        # Very short or quiet recordings can be removed by VAD. Retry once without VAD.
+        if not text:
+            segments, info = model.transcribe(
+                wav_path,
+                beam_size=7,
+                vad_filter=False,
+                condition_on_previous_text=False,
+                initial_prompt=GROCERY_PROMPT,
+                temperature=[0.0, 0.2, 0.4],
+                no_speech_threshold=0.5,
+                log_prob_threshold=-1.2,
+                compression_ratio_threshold=2.6,
+            )
+            text = " ".join(segment.text.strip() for segment in segments).strip()
+    return text, info.language
 
 @app.get("/health")
 def health():
@@ -41,9 +93,12 @@ async def transcribe(file: UploadFile = File(...)):
         source.write_bytes(raw)
         try:
             converted = subprocess.run(
-                ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-                 "-i", str(source), "-vn", "-ac", "1", "-ar", "16000",
-                 "-af", "loudnorm", str(wav)],
+                [
+                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+                    "-i", str(source), "-vn", "-ac", "1", "-ar", "16000",
+                    "-af", "highpass=f=70,lowpass=f=7600,loudnorm=I=-16:TP=-1.5:LRA=11",
+                    str(wav),
+                ],
                 capture_output=True, text=True, timeout=30, check=False,
             )
         except subprocess.TimeoutExpired:
@@ -52,16 +107,10 @@ async def transcribe(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="Audio format could not be decoded. Please record again.")
 
         try:
-            model = get_model()
-            segments, info = model.transcribe(
-                str(wav),
-                beam_size=5,
-                vad_filter=True,
-                condition_on_previous_text=False,
-                initial_prompt=GROCERY_PROMPT,
-            )
-            text = " ".join(segment.text.strip() for segment in segments).strip()
+            text, language = await run_in_threadpool(transcribe_file, str(wav))
         except Exception as exc:
-            raise HTTPException(status_code=503, detail="Local speech model failed to transcribe. Please retry.") from exc
+            # Keep internal details out of the public response, but log for Render diagnostics.
+            print(f"Local Whisper transcription error: {type(exc).__name__}: {exc}", flush=True)
+            raise HTTPException(status_code=503, detail="Local speech model failed. Check service logs and retry.") from exc
 
-    return {"text": text, "model": f"faster-whisper-{MODEL_SIZE}", "language": info.language}
+    return {"text": text, "model": f"faster-whisper-{MODEL_SIZE}", "language": language}
