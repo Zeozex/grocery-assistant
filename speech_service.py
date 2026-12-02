@@ -1,10 +1,13 @@
 import os
+import asyncio
 import subprocess
 import tempfile
 from pathlib import Path
 from threading import Lock
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+import edge_tts
+from fastapi import FastAPI, File, HTTPException, UploadFile, Response
+from pydantic import BaseModel
 from faster_whisper import WhisperModel
 from starlette.concurrency import run_in_threadpool
 
@@ -114,3 +117,25 @@ async def transcribe(file: UploadFile = File(...)):
             raise HTTPException(status_code=503, detail="Local speech model failed. Check service logs and retry.") from exc
 
     return {"text": text, "model": f"faster-whisper-{MODEL_SIZE}", "language": language}
+
+
+TTS_VOICE = os.getenv("TTS_VOICE", "en-GB-RyanNeural")
+
+class SpeechRequest(BaseModel):
+    text: str
+
+@app.post("/synthesize")
+async def synthesize(request: SpeechRequest):
+    text = request.text.strip()[:1200]
+    if not text:
+        raise HTTPException(status_code=400, detail="Text to speak is required.")
+    try:
+        communicate = edge_tts.Communicate(text, TTS_VOICE)
+        with tempfile.TemporaryDirectory(prefix="grocery-tts-") as temp_dir:
+            audio_path = Path(temp_dir) / "speech.mp3"
+            await communicate.save(str(audio_path))
+            audio = audio_path.read_bytes()
+        return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+    except Exception as exc:
+        print(f"Edge TTS synthesis error: {type(exc).__name__}: {exc}", flush=True)
+        raise HTTPException(status_code=502, detail="Edge TTS could not generate speech right now.") from exc
