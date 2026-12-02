@@ -80,7 +80,7 @@ def transcribe_file(wav_path: str):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "model": MODEL_SIZE, "loaded": _model is not None}
+    return {"ok": True, "model": MODEL_SIZE, "loaded": _model is not None, "tts_provider": "edge-tts", "tts_voice": TTS_VOICE}
 
 @app.post("/transcribe")
 async def transcribe(file: UploadFile = File(...)):
@@ -119,7 +119,7 @@ async def transcribe(file: UploadFile = File(...)):
     return {"text": text, "model": f"faster-whisper-{MODEL_SIZE}", "language": language}
 
 
-TTS_VOICE = os.getenv("TTS_VOICE", "en-GB-RyanNeural")
+TTS_VOICE = "en-GB-RyanNeural"
 
 class SpeechRequest(BaseModel):
     text: str
