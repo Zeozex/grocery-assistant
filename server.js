@@ -1175,52 +1175,27 @@ app.post('/api/speech/synthesize', async (req, res) => {
   const text = typeof req.body?.text === 'string' ? req.body.text.trim().slice(0, 1200) : '';
   if (!text) return res.status(400).json({ error: 'Text to speak is required.' });
 
-  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
-  const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim();
-  if (!apiKey || !voiceId) {
-    return res.status(503).json({ error: 'ElevenLabs speech is not configured.' });
-  }
-
   try {
-    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
+    const response = await fetch('http://127.0.0.1:8000/synthesize', {
       method: 'POST',
-      headers: {
-        'xi-api-key': apiKey,
-        'Content-Type': 'application/json',
-        'Accept': 'audio/mpeg',
-      },
-      body: JSON.stringify({
-        text,
-        model_id: 'eleven_multilingual_v2',
-        voice_settings: {
-          stability: 0.42,
-          similarity_boost: 0.78,
-          style: 0.25,
-          use_speaker_boost: true,
-        },
-      }),
-      signal: AbortSignal.timeout(30000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(45000),
     });
-
     if (!response.ok) {
-      const status = response.status;
-      if (status === 401 || status === 403) {
-        return res.status(502).json({ error: 'ElevenLabs authentication failed. Check the API key in Render.' });
-      }
-      if (status === 429) {
-        return res.status(429).json({ error: 'ElevenLabs usage limit reached. Please try again later.' });
-      }
-      return res.status(502).json({ error: 'ElevenLabs could not generate speech right now.' });
+      const payload = await response.json().catch(() => ({}));
+      return res.status(response.status).json({
+        error: typeof payload?.detail === 'string' ? payload.detail : 'Edge TTS could not generate speech.',
+      });
     }
-
     const audio = Buffer.from(await response.arrayBuffer());
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Cache-Control', 'no-store');
     return res.send(audio);
   } catch (err) {
     const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
-    return res.status(timedOut ? 504 : 502).json({
-      error: timedOut ? 'Speech generation timed out. Please try again.' : 'Unable to reach ElevenLabs right now.',
+    return res.status(timedOut ? 504 : 503).json({
+      error: timedOut ? 'Speech generation timed out. Please try again.' : 'Edge TTS service is starting or unavailable.',
     });
   }
 });
